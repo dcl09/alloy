@@ -1,51 +1,72 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
   <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Classes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header class="main-header">
-      <a href="index.html" class="logo">GYM</a>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="classes.html">Classes</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <a href="profile.html" class="btn-privada">Personal Area</a>
+    <nav class="main-header glass-nav">
+      <div class="header-container">
+        <a href="index.html" class="logo">GYM</a>
+
+        <div class="main-nav">
+          <a href="index.html" class="active">Home</a>
+          <a href="classes.html">Group Classes</a>
+        </div>
+
+        <div class="header-actions">
+          <a href="profile.html" class="btn-privada">Private Area</a>
+          <span class="material-symbols-outlined icon-user" aria-label="Profile"
+            >person</span
+          >
+        </div>
       </div>
-    </header>
-    <main class="main-content"></main>
+    </nav>
+
     <footer class="main-footer">
       <div class="footer-container">
         <div class="footer-brand">
-          <h2 class="footer-logo">GYM</h2>
+          <p class="footer-logo">GYM</p>
           <p class="footer-desc">
-            The largest network of health and fitness clubs in Portugal
+            The leading fitness club network in Portugal, focused on delivering
+            premium training experiences and real results
           </p>
         </div>
 
-        <div class="footer-nav">
+        <nav class="footer-nav" aria-label="Explore">
           <h3 class="footer-title">Explore</h3>
           <ul>
-            <li><a href="#">Locations</a></li>
-            <li><a href="#">Group Classes</a></li>
-            <li><a href="#">Personal Training</a></li>
+            <li><a href="#">Gyms</a></li>
+            <li><a href="classes.html">Group Classes</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <div class="footer-legal">
-          <p class="copyright">© 2024 GYM<br />All rights reserved.</p>
-          <ul class="legal-links">
+        <nav class="footer-nav" aria-label="Legal">
+          <h3 class="footer-title">Legal</h3>
+          <ul>
             <li><a href="#">Privacy</a></li>
             <li><a href="#">Terms</a></li>
-            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Contacts</a></li>
           </ul>
-        </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 GYM Health &amp; Fitness. All rights reserved.</p>
       </div>
     </footer>
   </body>
