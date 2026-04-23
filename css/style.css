@@ -419,6 +419,51 @@ button {
   letter-spacing: -0.03em;
 }
 
+/* Ad Card */
+.ad-card {
+  background-color: var(--primary-container);
+  padding: var(--space-8);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-left: 4px solid var(--primary);
+}
+
+.ad-title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  font-weight: 900;
+  color: var(--on-primary-container);
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+}
+
+.ad-desc {
+  color: rgba(196, 165, 166, 0.8);
+  font-weight: 500;
+  margin-bottom: var(--space-6);
+  font-size: 0.9375rem;
+}
+
+.btn-ad {
+  background-color: var(--on-primary-container);
+  color: var(--primary-container);
+  border: none;
+  padding: 0.75em 2em;
+  border-radius: var(--border-radius-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s ease;
+}
+
+.btn-ad:hover {
+  opacity: 0.85;
+}
+
 /* FOOTER */
 .main-footer {
   background-color: #0e0e0e;
