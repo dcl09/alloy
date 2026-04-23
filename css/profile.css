@@ -112,7 +112,6 @@ ul {
 /* Main */
 
 .main-content {
-@@ -192,4 +200,270 @@
     color: var(--text-footer-muted);
     font-size: 12px;
     text-transform: uppercase;
