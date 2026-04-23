@@ -210,3 +210,36 @@
   font-size: 0.875rem;
   line-height: 1.6;
 }
+
+/* inspo */
+.inspo-section {
+  background-color: var(--surface-container-lowest);
+  padding: var(--space-20) 0;
+}
+
+.inspo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inspo-player {
+  position: relative;
+  width: 100%;
+  max-width: 80rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.inspo-thumbnail {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.inspo-player:hover .inspo-thumbnail {
+  transform: scale(1.02);
+}
+
