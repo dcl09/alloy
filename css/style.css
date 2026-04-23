@@ -294,6 +294,131 @@ button {
   background-color: var(--surface-container-highest);
 }
 
+/* Classes Grid */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+  gap: var(--space-8);
+}
+
+/* Class Card */
+.class-card {
+  background-color: var(--surface-container);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image-wrapper {
+  position: relative;
+  height: 16rem;
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.class-card:hover .card-img {
+  transform: scale(1.04);
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.25em 0.75em;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  z-index: 1;
+}
+
+.badge-primary { 
+    background-color: var(--primary);           
+    color: var(--on-primary); 
+}
+.badge-tertiary { 
+    background-color: var(--tertiary);          
+    color: var(--on-tertiary); 
+}
+.badge-primary-container { 
+    background-color: var(--primary-container); 
+    color: var(--on-primary-container); 
+}
+.badge-secondary { 
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container); 
+}
+
+.card-gradient {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6rem;
+  background: linear-gradient(to top, var(--surface-container), transparent);
+  pointer-events: none;
+}
+
+.card-content {
+  padding: 1rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.card-instructor {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  margin-top: var(--space-1);
+}
+
+.card-instructor .material-symbols-outlined {
+  font-size: 0.875rem;
+}
+
+.card-time-info {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.card-time {
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: var(--tertiary);
+}
+
+.card-duration {
+  font-size: 0.625rem;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
 /* FOOTER */
 .main-footer {
   background-color: #0e0e0e;
