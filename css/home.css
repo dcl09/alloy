@@ -368,3 +368,61 @@
     margin-top: 0;
   }
 }
+
+.promo-section {
+  padding: var(--space-20) 0;
+}
+
+.promo-card {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+}
+
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--background),
+    rgba(81, 59, 60, 0.8),
+    transparent
+  );
+  z-index: 1;
+}
+
+.promo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.promo-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-12);
+  max-width: 40rem;
+}
+
+.promo-title {
+  font-family: var(--font-headline);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: var(--space-6);
+}
+
+.promo-desc {
+  font-size: 1.25rem;
+  color: var(--on-surface);
+  opacity: 0.9;
+  margin-bottom: var(--space-8);
+}
