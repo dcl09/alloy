@@ -1,5 +1,119 @@
 /* Blocos reutilizáveis independentes de página */
 
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 0.875rem;
+}
+
+.btn-md {
+  padding: 0.75em 2em;
+  font-size: 0.75rem;
+}
+
+.btn-sm {
+  padding: 0.75rem 2rem;
+  font-size: 0.75rem;
+}
+
+.btn-xs {
+  padding: 0.5em 1.5em;
+  font-size: 0.75rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-tertiary {
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.btn-ghost {
+  background-color: rgba(19, 19, 19, 0.3);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  backdrop-filter: blur(0.75rem);
+}
+
+.btn-ghost:hover {
+  background-color: var(--surface-container-high);
+}
+
+.btn-surface {
+  background-color: var(--surface-variant);
+  color: var(--on-surface);
+}
+
+.btn-surface:hover {
+  background-color: var(--surface-container-highest);
+}
+
+.btn-inverted {
+  background-color: var(--on-primary-container);
+  color: var(--primary-container);
+}
+
+.btn-inverted:hover {
+  opacity: 0.85;
+}
+
+.btn-danger {
+  background: none;
+  border: 1px solid #444;
+  color: var(--on-surface);
+  font-family: inherit;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.btn-danger:hover {
+  background-color: var(--cancel-color);
+  border-color: var(--cancel-color);
+}
+
+.btn-save {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn-reset {
+  background: none;
+  border: none;
+  color: var(--on-surface-variant);
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .btn-privada {
   background-color: var(--primary-container);
   color: var(--on-primary-container);
@@ -21,4 +135,63 @@
   background-color: var(--tertiary);
   color: var(--surface-container-low);
   font-weight: 600;
+}
+
+.btn-floating {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 60;
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 9999px;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-floating:hover {
+  transform: scale(1.05);
+}
+
+.btn-floating .material-symbols-outlined {
+  color: inherit;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.25em 0.75em;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.badge-tertiary {
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.badge-primary-container {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.badge-secondary {
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
 }
