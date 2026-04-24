@@ -1,274 +1,227 @@
-
-/* Main */
-
-.main-content {
-    color: var(--text-footer-muted);
-    font-size: 12px;
-    text-transform: uppercase;
+/* Conteudo principal */
+.main-content-profile {
+  padding-top: var(--header-height); 
+  padding-bottom: 0;
+  display: flex;
+  flex: 1;
 }
 
-.wrapper_principal {
-    display: flex;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-    align-items: stretch;
+/* Layout da pagina */
+.profile-wrapper {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
 }
 
-.barra_lateral {
-    width: 280px;
-    background-color: #111;
-    padding: 40px 20px;
-    border-right: 1px solid #222;
+.profile-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-8);
+  padding-left: var(--space-12);
 }
 
-section {
-    flex: 1;
-    padding: 40px;
+/* Cabeçalho da secçao */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  color: var(--on-surface);
 }
 
-section header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 30px;
-    color: var(--text-main)
+.profile-header-title span {
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
-.informacao_basica {
-    text-align: center;
-    margin-bottom: 40px;
+.profile-header-title h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  text-transform: none;
 }
 
-.informacao_basica img {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 15px;
-    margin-bottom: 15px;
-    border: 2px solid #222;
+/* Proxima aula */
+.proxima-aula-widget {
+  text-align: right;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--tertiary);
 }
 
-.informacao_basica h3 {
-    color: var(--text-main);
-    font-size: 18px;
+.proxima-aula-widget small {
+  display: block;
+  color: var(--on-surface-variant);
+  font-size: 11px;
+  text-transform: uppercase;
 }
 
-.informacao_basica p {
-    color: var(--text-muted);
-    font-size: 12px;
-    text-transform: uppercase;
+.proxima-aula-widget strong {
+  color: var(--on-surface);
+  font-size: 16px;
 }
 
-.titulo_simples span {
-    color: var(--text-muted);
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 1px;
+/* Paineis */
+.panel {
+  background-color: #181818;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
-article {
-    background-color: #181818;
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 24px;
+.panel h2 {
+  color: var(--on-surface);
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-transform: none;
+  font-family: var(--font-body);
 }
 
-article h2 {
-    color: var(--text-main);
-    font-size: 18px;
-    margin-bottom: 20px;
+/* Grelha do conteudo */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
 }
 
-.conteudo_principal {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 24px;
+.profile-grid .panel,
+.profile-grid-right .panel {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-.lado_direito {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+.profile-grid-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.proximas_aulas {
-    grid-column: 1 / -1;
+.profile-grid-full {
+  grid-column: 1 / -1;
 }
 
-.proxima_aula {
-    text-align: right;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 10px 20px;
-    border-radius: 8px;
-    border-left: 3px solid var(--tertiary);
+/* Maquinas */
+.machine-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #222;
+  color: var(--on-surface);
 }
 
-.paginas ul li {
-    margin-bottom: 10px;
+.machine-row span {
+  color: var(--on-surface-variant);
 }
 
-.paginas ul li a {
-    color: var(--text-muted);
-    display: block;
-    padding: 12px 15px;
-    border-radius: 8px;
-    transition: 0.3s;
+.machine-row strong {
+  color: var(--tertiary);
 }
 
-.paginas ul li a:hover, 
-.paginas ul li.selecionado a {
-    background-color: var(--tertiary);
-    color: #000;
-    font-weight: 600;
+/* Painel do treinador */
+.trainer-panel {
+  background-color: #252525;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: 1px solid #333;
 }
 
-.maquina {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid #222;
-    color: var(--text-main);
+.trainer-panel small {
+  color: var(--on-surface);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: block;
+  text-transform: none;
 }
 
-.maquina span {
-    color: var(--text-muted);
+.trainer-panel .btn-trainer {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease;
+  font-family: inherit;
 }
 
-.maquina strong {
-    color: var(--tertiary);
+.trainer-panel .btn-trainer:hover {
+  background-color: var(--primary);
 }
 
-.ajuda_treinador {
-    background-color: #252525;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    border: 1px solid #333;
+/* Formulario de informaçoes pessoais */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
-.ajuda_treinador small {
-    color: var(--text-main);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    display: block;
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.ajuda_treinador button {
-    background-color: var(--btn-bg);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: background 0.3s ease;
+/* Lista de aulas */
+.class-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--surface-container);
 }
 
-.ajuda_treinador button:hover {
-    background-color: var(--primary-container);
+.class-row-info {
+  display: flex;
+  flex-direction: column;
 }
 
-.informacoes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 30px;
+.class-row-info strong {
+  color: var(--on-surface);
+  font-size: 16px;
+  text-transform: none;
 }
 
-.informacao {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.class-row-info span {
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  text-transform: none;
 }
 
-.informacao label {
-    color: var(--on-surface);
-    font-size: 11px;
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+.class-row-time {
+  color: var(--on-surface);
+  text-transform: none;
 }
 
-.informacao input, .informacao select {
-    background-color: #111;
-    border: 1px solid #222;
-    padding: 12px;
-    border-radius: 6px;
-    color: var(--on-surface);
-    font-family: inherit;
+.class-row-cancel {
+  background: none;
+  border: 1px solid #444;
+  color: var(--on-surface);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: 0.3s;
 }
 
-.form_botoes {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
-}
-
-.remover {
-    background: none;
-    border: none;
-    color: var(--on-surface-variant);
-    cursor: pointer;
-}
-
-.guardar {
-    background-color: var(--primary);
-    color: var(--on-primary);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.aula {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--surface-container);
-}
-
-.aula_informacoes {
-    display: flex;
-    flex-direction: column;
-}
-
-.aula_informacoes strong {
-    color: var(--on-surface);
-    font-size: 16px;
-}
-
-.aula_informacoes span {
-    color: var(--on-surface-variant);
-    font-size: 13px;
-}
-
-.aula_horario {
-    color: var(--on-surface);
-}
-
-.aula_cancelar {
-    background: none;
-    border: 1px solid #444;
-    color: var(--on-surface);
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: 0.3s;
-}
-
-.aula_cancelar:hover {
-    background-color: var(--cancel-color);
-    border-color: var(--cancel-color);
-    color: var(--on-surface);
+.class-row-cancel:hover {
+  background-color: var(--cancel-color);
+  border-color: var(--cancel-color);
 }
