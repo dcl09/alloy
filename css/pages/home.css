@@ -54,6 +54,11 @@
   text-transform: uppercase;
 }
 
+.hero-title-accent {
+  color: var(--primary);
+  font-style: italic;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -495,3 +500,4 @@
   color: var(--primary);
   font-size: 1.875rem;
 }
+
