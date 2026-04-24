@@ -16,10 +16,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/profile.css" />
-
-</head>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/profile.css" />
+  </head>
 
   <body>
     <nav class="main-header glass-nav">
@@ -32,7 +31,9 @@
         </div>
 
         <div class="header-actions">
-          <a href="profile.html" class="btn-privada selecionado" >Private Area</a>
+          <a href="profile.html" class="btn-privada selecionado"
+            >Private Area</a
+          >
           <span class="material-symbols-outlined icon-user" aria-label="Profile"
             >person</span
           >
@@ -40,180 +41,141 @@
       </div>
     </nav>
 
-    <main class="main-content">
-
+    <main class="main-content main-content-profile">
       <div class="wrapper_principal">
-
-      <aside class="barra_lateral">
-
-        <div class="informacao_basica">
-
-          <img src="foto_de_perfil.png" alt="Foto de Perfil" width ="300" height="300">
-          <h3> Nome </h3>
-          <h3> Plano </h3>
-
-        </div>
+        <aside class="barra_lateral">
+          <div class="informacao_basica">
+            <img
+              src="foto_de_perfil.png"
+              alt="Foto de Perfil"
+              width="300"
+              height="300"
+            />
+            <h3>Nome</h3>
+            <h3>Plano</h3>
+          </div>
 
           <nav class="paginas">
-
             <ul>
-              <li class="selecionado"> <a href="profile.html"> Visão Geral </a> </li>
-              <li> <a href="horarios.html"> Horários </a> </li>
-              <li> <a href="treinadores.html"> Treinadores </a> </li>
-              <li> <a href="definicoes.html"> Definições </a> </li>
+              <li class="selecionado">
+                <a href="profile.html"> Visão Geral </a>
+              </li>
+              <li><a href="horarios.html"> Horários </a></li>
+              <li><a href="treinadores.html"> Treinadores </a></li>
+              <li><a href="definicoes.html"> Definições </a></li>
             </ul>
-          
           </nav>
+        </aside>
 
-      </aside>
-
-      <section>
-
-        <header>
-
-          <div class = "titulo_simples">
-
-            <span> Visão Geral </span>
-            <h1> Painel de Controlo </h1>
-
-          </div>
-
-          <div class ="proxima_aula">
-
-            <small> Proxima Aula </small>
-            <strong> AB:CD </strong>
-
-          </div>
-
-        </header>
-
-        <div class="conteudo_principal">
-
-          <article class="informacao_detalhada">
-
-            <h2> Informações Pessoais</h2>
-
-            <form> 
-
-              <div class="informacoes">
-                
-                <div class="informacao">
-                  <label> Nome Completo </label>
-                  <input type="text" value="Nome Completo">
-                </div>
-
-                <div class="informacao">
-                  <label> Email </label>
-                  <input type="email" value="NomeCompleto@email.com">
-                </div>
-
-                <div class="informacao">
-                  <label> Numero de Telémovel </label>
-                  <input type="text" value="900 000 000">
-                </div>
-
-              </div>
-
-              <div class="form_botoes">
-                <button type="reset" class="remover"> Remover Tudo</button>
-                <button type="submit" class="guardar"> Guardar </button>
-              </div>
-
-            </form>
-
-          </article>
-
-          <div class="lado_direito">
-
-            <article class="maquinas_usadas"> 
-
-              <h2> Maquinas a ser usadas </h2>
-
-              <div class="maquina">
-                <span> Passadeiras </span>
-                <strong> X/10 Livres </strong>
-              </div>
-
-              <div class="maquina">
-                <span> Bicicletas </span>
-                <strong> Y/10 Livres </strong>
-              </div>
-
-              <div class="maquina">
-                <span> Bancos </span>
-                <strong> Z/10 Livres </strong>
-              </div>
-
-            </article>
-
-            <article class="ajuda_treinador">
-              <small> Precisas de ajuda com o teu plano? </small>
-              <button> Falar com um Treinador </button>
-            </article>
-
-          </div>
-
-          <article class="proximas_aulas">
-
-            <h2> Próximas Aulas </h2>
-
-            <div class="aulas">
-
-              <div class="aula">
-
-                <div class="aula_informacoes">
-                  <strong> Aula 1 </strong>
-                  <span> Treinador 1 </span>
-                </div>
-
-                <div class="aula_horario">
-                  Dia, Hora
-                </div>
-
-                <button type="reset" class="aula_cancelar"> Cancelar </button>
-
-              </div>
-
-              <div class="aula">
-
-                <div class="aula_informacoes">
-                  <strong> Aula 2 </strong>
-                  <span> Treinador 2 </span>
-                </div>
-
-                <div class="aula_horario">
-                  Dia, Hora
-                </div>
-
-                <button type="reset" class="aula_cancelar"> Cancelar </button>
-
-              </div>
-
-              <div class="aula">
-
-                <div class="aula_informacoes">
-                  <strong> Aula 3 </strong>
-                  <span> Treinador 3 </span>
-                </div>
-
-                <div class="aula_horario">
-                  Dia, Hora
-                </div>
-
-                <button type="reset" class="aula_cancelar"> Cancelar </button>
-
-              </div>
-
+        <section>
+          <header>
+            <div class="titulo_simples">
+              <span> Visão Geral </span>
+              <h1>Painel de Controlo</h1>
             </div>
 
-          </article>
+            <div class="proxima_aula">
+              <small> Proxima Aula </small>
+              <strong> AB:CD </strong>
+            </div>
+          </header>
 
-        </div>
-        
-      </section>
+          <div class="conteudo_principal">
+            <article class="informacao_detalhada">
+              <h2>Informações Pessoais</h2>
 
-    </div>
+              <form>
+                <div class="informacoes">
+                  <div class="informacao">
+                    <label> Nome Completo </label>
+                    <input type="text" value="Nome Completo" />
+                  </div>
 
+                  <div class="informacao">
+                    <label> Email </label>
+                    <input type="email" value="NomeCompleto@email.com" />
+                  </div>
+
+                  <div class="informacao">
+                    <label> Numero de Telémovel </label>
+                    <input type="text" value="900 000 000" />
+                  </div>
+                </div>
+
+                <div class="form_botoes">
+                  <button type="reset" class="remover">Remover Tudo</button>
+                  <button type="submit" class="guardar">Guardar</button>
+                </div>
+              </form>
+            </article>
+
+            <div class="lado_direito">
+              <article class="maquinas_usadas">
+                <h2>Maquinas a ser usadas</h2>
+
+                <div class="maquina">
+                  <span> Passadeiras </span>
+                  <strong> X/10 Livres </strong>
+                </div>
+
+                <div class="maquina">
+                  <span> Bicicletas </span>
+                  <strong> Y/10 Livres </strong>
+                </div>
+
+                <div class="maquina">
+                  <span> Bancos </span>
+                  <strong> Z/10 Livres </strong>
+                </div>
+              </article>
+
+              <article class="ajuda_treinador">
+                <small> Precisas de ajuda com o teu plano? </small>
+                <button>Falar com um Treinador</button>
+              </article>
+            </div>
+
+            <article class="proximas_aulas">
+              <h2>Próximas Aulas</h2>
+
+              <div class="aulas">
+                <div class="aula">
+                  <div class="aula_informacoes">
+                    <strong> Aula 1 </strong>
+                    <span> Treinador 1 </span>
+                  </div>
+
+                  <div class="aula_horario">Dia, Hora</div>
+
+                  <button type="reset" class="aula_cancelar">Cancelar</button>
+                </div>
+
+                <div class="aula">
+                  <div class="aula_informacoes">
+                    <strong> Aula 2 </strong>
+                    <span> Treinador 2 </span>
+                  </div>
+
+                  <div class="aula_horario">Dia, Hora</div>
+
+                  <button type="reset" class="aula_cancelar">Cancelar</button>
+                </div>
+
+                <div class="aula">
+                  <div class="aula_informacoes">
+                    <strong> Aula 3 </strong>
+                    <span> Treinador 3 </span>
+                  </div>
+
+                  <div class="aula_horario">Dia, Hora</div>
+
+                  <button type="reset" class="aula_cancelar">Cancelar</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
     </main>
     <footer class="main-footer">
       <div class="footer-container">

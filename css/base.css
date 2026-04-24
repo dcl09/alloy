@@ -1,0 +1,87 @@
+:root {
+  --background:                #131313;
+  --on-background:             #e5e2e1;
+  --primary:                   #dfbfc0;
+  --on-primary:                #3f2b2c;
+  --primary-container:         #513b3c;
+  --on-primary-container:      #c4a5a6;
+  --secondary-container:       #534245;
+  --on-secondary-container:    #c7b0b3;
+  --tertiary:                  #a1cdde;
+  --on-tertiary:               #003542;
+  --surface-container-lowest:  #0e0e0e;
+  --surface-container-low:     #1c1b1b;
+  --surface-container:         #201f1f;
+  --surface-container-high:    #2a2a2a;
+  --surface-container-highest: #353534;
+  --surface-variant:           #353534;
+  --on-surface:                #e5e2e1;
+  --on-surface-variant:        #d2c3c3;
+  --cancel-color:              #ff4d4d;
+  --outline-variant:           rgba(79, 68, 68, 0.15);
+
+  --font-headline: 'Montserrat', sans-serif;
+  --font-body:     'Inter', sans-serif;
+
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --max-width:        80rem;
+  --header-height:    5rem;
+  --border-radius:    0.75rem;
+  --border-radius-sm: 0.375rem;
+}
+
+/* RESET & CONFIGURAÇÃO DO BODY */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--on-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+/* TAGS BASE*/
+a { text-decoration: none; color: inherit; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+
+p { line-height: 1.6; color: var(--on-surface-variant); }
+blockquote { border: none; margin: 0; padding: 0; }
+small { font-size: 0.875rem; }
+strong { font-weight: 700; }
+
+/* ICONES MATERIAL */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
