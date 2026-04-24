@@ -150,3 +150,6 @@
   color: var(--primary-container);
 }
 
+.main-content {
+  flex: 1;
+}

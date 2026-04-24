@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Group Classes</title>
+    <title>Group Classes | GYM</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="css/pages/classes.css" />
   </head>
   <body>
-    <nav class="main-header glass-nav">
+    <nav class="main-header">
       <div class="header-container">
         <a href="index.html" class="logo">GYM</a>
 
@@ -38,25 +38,20 @@
       </div>
     </nav>
 
-    <main class="main-content layout-container">
-      <header class="hero-section">
-        <h1 class="hero-title">
-          CLASS<br /><span class="text-primary">SCHEDULE</span>
-        </h1>
-        <p class="hero-subtitle">
+    <main class="main-content main-content-classes container">
+      <header class="classes-hero">
+        <h1 class="classes-hero-title">CLASS<br /><span>SCHEDULE</span></h1>
+        <p class="classes-hero-subtitle">
           Transform your routine with our exclusive classes. Performance, focus,
           and community in every beat
         </p>
       </header>
 
-      <section
-        class="filter-section editorial-shadow"
-        aria-label="Filter classes"
-      >
+      <section class="filter-section shadow" aria-label="Filter classes">
         <div class="filter-grid">
-          <div class="filter-group">
-            <label for="filter-activity">Activity</label>
-            <select id="filter-activity" name="activity">
+          <div class="form-group">
+            <label class="form-label" for="filter-activity">Activity</label>
+            <select id="filter-activity" name="activity" class="form-control">
               <option>All Classes</option>
               <option>Yoga &amp; Mind</option>
               <option>Cycling</option>
@@ -65,9 +60,13 @@
             </select>
           </div>
 
-          <div class="filter-group">
-            <label for="filter-instructor">Instructor</label>
-            <select id="filter-instructor" name="instructor">
+          <div class="form-group">
+            <label class="form-label" for="filter-instructor">Instructor</label>
+            <select
+              id="filter-instructor"
+              name="instructor"
+              class="form-control"
+            >
               <option>Any Instructor</option>
               <option>Ricardo Silva</option>
               <option>Marta Costa</option>
@@ -75,9 +74,9 @@
             </select>
           </div>
 
-          <div class="filter-group">
-            <label for="filter-day">Day of the Week</label>
-            <select id="filter-day" name="day">
+          <div class="form-group">
+            <label class="form-label" for="filter-day">Day of the Week</label>
+            <select id="filter-day" name="day" class="form-control">
               <option>Monday</option>
               <option>Tuesday</option>
               <option>Wednesday</option>
@@ -89,21 +88,21 @@
           </div>
 
           <div class="filter-action">
-            <button class="btn-clear" type="button">Clear Filters</button>
+            <button class="btn btn-surface" type="button">Clear Filters</button>
           </div>
         </div>
       </section>
 
       <div class="classes-grid">
-        <article class="class-card editorial-shadow">
+        <article class="card card-class shadow">
           <div class="card-image-wrapper">
             <img
-              src="https://images.pexels.com/photos/3822162/pexels-photo-3822162.jpeg"
+              src="/img/classes/yoga.jpeg"
               alt="Vinyasa Flow yoga class"
               class="card-img"
               loading="lazy"
             />
-            <span class="badge badge-primary">Mind &amp; Body</span>
+            <span class="badge badge-primary card-badge">Mind &amp; Body</span>
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
@@ -125,15 +124,15 @@
           </div>
         </article>
 
-        <article class="class-card editorial-shadow">
+        <article class="card card-class shadow">
           <div class="card-image-wrapper">
             <img
-              src="https://www.datocms-assets.com/138623/1727285714-5f2aa78cfdb69eacfa6e0eb2_header-image.jpg?fit=crop&h=800&w=1200"
+              src="/img/classes/cycling.jpg"
               alt="Power Cycle indoor cycling class"
               class="card-img"
               loading="lazy"
             />
-            <span class="badge badge-tertiary">Cardio</span>
+            <span class="badge badge-tertiary card-badge">Cardio</span>
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
@@ -155,15 +154,17 @@
           </div>
         </article>
 
-        <article class="class-card editorial-shadow">
+        <article class="card card-class shadow">
           <div class="card-image-wrapper">
             <img
-              src="https://cdn.prod.website-files.com/67c951b7b5e6b2df7c226f3f/685c891d561bd89ecb9667e0_bodypump-explained-bodycopy-1-960x540.jpeg"
+              src="/img/classes/bodyPump.jpeg"
               alt="BodyPump strength class"
               class="card-img"
               loading="lazy"
             />
-            <span class="badge badge-primary-container">Strength</span>
+            <span class="badge badge-primary-container card-badge"
+              >Strength</span
+            >
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
@@ -185,15 +186,15 @@
           </div>
         </article>
 
-        <article class="class-card editorial-shadow">
+        <article class="card card-class shadow">
           <div class="card-image-wrapper">
             <img
-              src="https://hips.hearstapps.com/hmg-prod/images/deadlift-on-cross-fit-class-royalty-free-image-1159326936-1564395809.jpg?crop=0.668xw:1.00xh;0.153xw,0&resize=640:*"
+              src="/img/classes/crossfit.jpg"
               alt="Cross GYM high intensity class"
               class="card-img"
               loading="lazy"
             />
-            <span class="badge badge-secondary">Intensity</span>
+            <span class="badge badge-secondary card-badge">Intensity</span>
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
@@ -215,12 +216,14 @@
           </div>
         </article>
 
-        <div class="ad-card editorial-shadow">
-          <h2 class="ad-title">Need Personalized Support?</h2>
-          <p class="ad-desc">
+        <div class="card-ad shadow">
+          <h2 class="card-ad-title">Need Personalized Support?</h2>
+          <p class="card-ad-desc">
             Our Personal Trainers help you reach your goals faster.
           </p>
-          <button class="btn-ad" type="button">Learn More</button>
+          <button class="btn btn-inverted btn-md" type="button">
+            Learn More
+          </button>
         </div>
       </div>
     </main>

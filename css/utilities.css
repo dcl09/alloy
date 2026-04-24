@@ -1,5 +1,3 @@
-/* classes de propósito único */
-
 /* Contentores de layout */
 .container {
   width: min(var(--max-width), 100% - var(--space-12));
