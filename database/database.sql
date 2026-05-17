@@ -72,6 +72,7 @@ CREATE TABLE Enrollment (
     status TEXT NOT NULL CHECK(status IN ('Enrolled', 'Waitlisted', 'Cancelled')) DEFAULT 'Enrolled',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, class_schedule_id)
+);
 
 -- Categorias de Equipamento
 CREATE TABLE Equipment_Category (

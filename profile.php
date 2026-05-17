@@ -1,3 +1,27 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+$db = new SQLite3('database/database.db');
+
+$id_logado = $_SESSION['user_id'];
+
+$query = "SELECT User.*, Plan.name AS plan_name 
+          FROM User 
+          LEFT JOIN Plan ON User.plan_id = Plan.id 
+          WHERE User.id = :id";
+
+$stmt = $db->prepare($query);
+$stmt->bindValue(':id', $id_logado, SQLITE3_INTEGER);
+$result = $stmt->execute();
+
+$user = $result->fetchArray(SQLITE3_ASSOC);
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -42,9 +66,13 @@
 
         <aside class="sidebar">
           <div class="sidebar-profile-info">
-            <img src="img/profile/foto_de_perfil.png" alt="Foto de Perfil" class="sidebar-avatar" width="300" height="300">
-            <h3 class="sidebar-name">Nome</h3>
-            <p class="sidebar-plan">Plano</p>
+            <img src="<?php echo $user['profile_image_url'] ?? 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'; ?>" class="sidebar-avatar" alt="Foto de Perfil">
+            <h3 class="sidebar-name">
+              <?php echo $user['name']; ?>
+            </h3>
+            <p class="sidebar-plan">
+              <?php echo $user['plan_name'] ?? 'Sem Plano'; ?>
+            </p>
           </div>
 
           <nav class="sidebar-nav">
@@ -58,7 +86,7 @@
 
           <div class="sidebar-footer">
             <div class="sidebar-nav">
-              <a href="#" class="btn btn-primary btn-sidebar"> Logout </a>
+              <a href="logout.php" class="btn btn-primary btn-sidebar"> Logout </a>
             </div>
           </div>
 
@@ -87,12 +115,12 @@
                 <div class="info-grid">
                   <div class="info-field">
                     <label class="form-label-profile">Nome Completo</label>
-                    <input type="text" value="Nome Completo" class="form-control-profile">
+                    <input type="text" value="<?php echo $user['name']; ?>" class="form-control-profile">
                   </div>
 
                   <div class="info-field">
                     <label class="form-label-profile">Email</label>
-                    <input type="email" value="NomeCompleto@email.com" class="form-control-profile">
+                    <input type="email" value="<?php echo $user['email']; ?>" class="form-control-profile">
                   </div>
 
                   <div class="info-field">
