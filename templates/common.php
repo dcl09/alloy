@@ -1,0 +1,98 @@
+<?php
+function output_header(string $title, string $active, array $css_extra = [])
+{
+  if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+  }
+  $is_logged_in = isset($_SESSION['user_id']);
+?>
+  <!doctype html>
+  <html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><?= htmlspecialchars($title) ?> | GYM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;700;800;900&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <?php foreach ($css_extra as $css) { ?>
+      <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>" />
+    <?php } ?>
+  </head>
+
+  <body>
+    <nav class="main-header glass-nav">
+      <div class="header-container">
+        <a href="index.html" class="logo">GYM</a>
+
+        <div class="main-nav">
+          <a href="index.php" <?php ($active === "home") ? 'class="active"' : '' ?>>Home</a>
+          <a href="classes.php" <?php ($active === "classes") ? 'class="active"' : '' ?>>Group Classes</a>
+        </div>
+
+        <div class="header-actions">
+          <?php if ($is_logged_in): ?>
+            <a href="profile.php" class="btn-privada">Private Area</a>
+            <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
+          <?php else: ?>
+            <!-- TODO: Adicionar botão de registar -->
+            <a href="register.php" class="btn-privada">Login</a>
+            <a href="login.php" class="btn-privada">Login</a>
+          <?php endif; ?>
+        </div>
+      </div>
+      </div>
+    </nav>
+
+  <?php }
+
+function output_footer()
+{
+  ?>
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <p class="footer-logo">GYM</p>
+          <p class="footer-desc">
+            The leading fitness club network in Portugal, focused on delivering
+            premium training experiences and real results
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Explore">
+          <h3 class="footer-title">Explore</h3>
+          <ul>
+            <li><a href="#">Gyms</a></li>
+            <li><a href="classes.html">Group Classes</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav" aria-label="Legal">
+          <h3 class="footer-title">Legal</h3>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Contacts</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 GYM Health &amp; Fitness. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+
+  </html>
+<?php
+}
+?>
