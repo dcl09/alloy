@@ -27,7 +27,7 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Group Classes | GYM</title>
+    <title>Profile | GYM</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +41,6 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
     />
 
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages/profile.css" />
   </head>
   <body>
@@ -55,13 +54,13 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
         </div>
 
         <div class="header-actions">
-          <a href="profile.html" class="btn-privada selecionado">Private Area</a>
+          <a href="profile.html" class="btn btn-primary btn-sm">Private Area</a>
           <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
         </div>
       </div>
     </nav>
 
-    <main class="main-content main-content-profile container">
+    <main class="main-content pt-header flex flex-1 container">
       <div class="profile-wrapper">
 
         <aside class="sidebar">
@@ -86,7 +85,7 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
 
           <div class="sidebar-footer">
             <div class="sidebar-nav">
-              <a href="logout.php" class="btn btn-primary btn-sidebar"> Logout </a>
+              <a href="logout.php" class="btn btn-primary"> Logout </a>
             </div>
           </div>
 
@@ -94,104 +93,104 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
 
         <section class="profile-body">
 
-          <header class="profile-header">
-            <div class="profile-header-title">
-              <span>Visão Geral</span>
-              <h1>Painel de Controlo</h1>
+          <header class="flex justify-between items-end mb-8">
+            <div>
+              <span class="text-xs uppercase text-muted">Visão Geral</span>
+              <h1 class="text-xl font-bold text-on-surface">Painel de Controlo</h1>
             </div>
 
-            <div class="proxima-aula-widget">
-              <small>Proxima Aula</small>
-              <strong>AB:CD</strong>
+            <div class="widget-highlight">
+              <small class="block text-xs uppercase text-muted">Proxima Aula</small>
+              <strong class="text-base text-on-surface">AB:CD</strong>
             </div>
           </header>
 
           <div class="profile-grid">
 
-            <article class="panel">
-              <h2>Informações Pessoais</h2>
+            <article class="card p-6">
+              <h2 class="text-lg font-bold text-on-surface mb-6">Informações Pessoais</h2>
 
-              <form class="form-perfil">
+              <form>
                 <div class="info-grid">
-                  <div class="info-field">
-                    <label class="form-label-profile">Nome Completo</label>
-                    <input type="text" value="<?php echo $user['name']; ?>" class="form-control-profile">
+                  <div class="flex flex-col gap-2">
+                    <label class="form-label" for="name">Nome Completo</label>
+                    <input type="text" id="name" value="<?php echo $user['name']; ?>" class="input-base w-full">
                   </div>
 
-                  <div class="info-field">
-                    <label class="form-label-profile">Email</label>
-                    <input type="email" value="<?php echo $user['email']; ?>" class="form-control-profile">
+                  <div class="flex flex-col gap-2">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" value="<?php echo $user['email']; ?>" class="input-base w-full">
                   </div>
 
-                  <div class="info-field">
-                    <label class="form-label-profile">Numero de Telémovel</label>
-                    <input type="text" value="900 000 000" class="form-control-profile">
+                  <div class="flex flex-col gap-2">
+                    <label class="form-label" for="phone">Numero de Telémovel</label>
+                    <input type="text" id="phone" value="900 000 000" class="input-base w-full">
                   </div>
                 </div>
 
-                <div class="form-actions">
-                  <button type="reset" class="btn-reset">Remover Tudo</button>
-                  <button type="submit" class="btn-save">Guardar</button>
+                <div class="flex gap-4 justify-end">
+                  <button type="reset" class="btn btn-reset">Remover Tudo</button>
+                  <button type="submit" class="btn btn-neutral btn-md">Guardar</button>
                 </div>
               </form>
             </article>
 
             <div class="profile-grid-right">
 
-              <article class="panel">
-                <h2>Maquinas a ser usadas</h2>
+              <article class="card p-6">
+                <h2 class="text-lg font-bold text-on-surface mb-6">Maquinas a ser usadas</h2>
 
-                <div class="machine-row">
-                  <span>Passadeiras</span>
-                  <strong>X/10 Livres</strong>
+                <div class="list-item-split">
+                  <span class="text-muted">Passadeiras</span>
+                  <strong class="text-tertiary">X/10 Livres</strong>
                 </div>
 
-                <div class="machine-row">
-                  <span>Bicicletas</span>
-                  <strong>Y/10 Livres</strong>
+                <div class="list-item-split">
+                  <span class="text-muted">Bicicletas</span>
+                  <strong class="text-tertiary">Y/10 Livres</strong>
                 </div>
 
-                <div class="machine-row">
-                  <span>Bancos</span>
-                  <strong>Z/10 Livres</strong>
+                <div class="list-item-split">
+                  <span class="text-muted">Bancos</span>
+                  <strong class="text-tertiary">Z/10 Livres</strong>
                 </div>
               </article>
 
-              <div class="trainer-panel">
-                <small>Precisas de ajuda com o teu plano?</small>
-                <button class="btn-trainer">Falar com um Treinador</button>
+              <div class="card-bordered-center">
+                <small class="text-sm font-semibold text-on-surface">Precisas de ajuda com o teu plano?</small>
+                <button class="btn btn-primary btn-md">Falar com um Treinador</button>
               </div>
 
             </div>
 
-            <article class="panel profile-grid-full">
-              <h2>Próximas Aulas</h2>
+            <article class="card p-6 profile-grid-full">
+              <h2 class="text-lg font-bold text-on-surface mb-6">Próximas Aulas</h2>
 
-              <div class="class-row">
-                <div class="class-row-info">
-                  <strong>Aula 1</strong>
-                  <span>Treinador 1</span>
+              <div class="list-item-split items-center">
+                <div class="flex flex-col">
+                  <strong class="text-base text-on-surface">Aula 1</strong>
+                  <span class="text-sm text-muted">Treinador 1</span>
                 </div>
-                <div class="class-row-time">Dia, Hora</div>
-                <button type="button" class="class-row-cancel">Cancelar</button>
+                <div class="text-on-surface">Dia, Hora</div>
+                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
               </div>
 
-              <div class="class-row">
-                <div class="class-row-info">
-                  <strong>Aula 2</strong>
-                  <span>Treinador 2</span>
+              <div class="list-item-split items-center">
+                <div class="flex flex-col">
+                  <strong class="text-base text-on-surface">Aula 2</strong>
+                  <span class="text-sm text-muted">Treinador 2</span>
                 </div>
-                <div class="class-row-time">Dia, Hora</div>
-                <button type="button" class="class-row-cancel">Cancelar</button>
+                <div class="text-on-surface">Dia, Hora</div>
+                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
               </div>
 
-              <div class="class-row">
-                <div class="class-row-info">
-                  <strong>Aula 3</strong>
-                  <span>Treinador 3</span>
+              <div class="list-item-split items-center">
+                <div class="flex flex-col">
+                  <strong class="text-base text-on-surface">Aula 3</strong>
+                  <span class="text-sm text-muted">Treinador 3</span>
                 </div>
-                <div class="class-row-time">Dia, Hora</div>
-                <button type="button" class="class-row-cancel">Cancelar</button>
+                <div class="text-on-surface">Dia, Hora</div>
+                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
               </div>
             </article>
 
