@@ -45,7 +45,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages/login.css" />
   </head>
   <body>
@@ -60,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <div class="header-actions">
-          <a href="profile.php" class="btn-privada">Private Area</a>
+          <a href="profile.php" class="btn btn-primary btn-sm">Private Area</a>
           <span class="material-symbols-outlined icon-user" aria-label="Profile"
             >person</span
           >
@@ -68,37 +67,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
     </nav>
 
-    <main class="main-content main-content-login container">
-      <div class="login-container">
+    <main class="main-content pt-header flex flex-1 items-center justify-center container">
+      <div class="w-full max-w-lg">
         
-        <article class="panel login-panel">
-          <h2>Iniciar Sessão</h2>
-          <p class="login-subtitle">Insere os teus dados para aceder à tua Área Privada</p>
+        <article class="card p-8">
+          <h2 class="text-xl font-bold text-on-surface mb-2">Iniciar Sessão</h2>
+          <p class="text-sm text-muted mb-8">Insere os teus dados para aceder à tua Área Privada</p>
 
           <?php if (!empty($erro)): ?>
-            <div class="error-message" style="display: flex; align-items: center; gap: 8px;">
+            <div class="error-message flex items-center gap-2">
                 <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
                 <?php echo $erro; ?>
             </div>
           <?php endif; ?>
 
-          <form method="POST" action="login.php" class="form-perfil">
-            <div class="login-fields">
+          <form method="POST" action="login.php">
+            <div class="flex flex-col gap-4 mb-8">
               
-              <div class="info-field">
-                <label class="form-label-profile">Username</label>
-                <input type="text" name="username" placeholder="Ex: admin" class="form-control-profile" required>
+              <div class="flex flex-col gap-2">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" name="username" id="username" placeholder="Ex: admin" class="input-base w-full" required>
               </div>
 
-              <div class="info-field">
-                <label class="form-label-profile">Password</label>
-                <input type="password" name="password" placeholder="••••••••" class="form-control-profile" required>
+              <div class="flex flex-col gap-2">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" name="password" id="password" placeholder="••••••••" class="input-base w-full" required>
               </div>
 
             </div>
 
-            <div class="form-actions login-actions">
-              <button type="submit" class="btn-save">Entrar</button>
+            <div class="flex justify-end gap-4">
+              <button type="submit" class="btn btn-primary btn-md">Entrar</button>
             </div>
           </form>
 
