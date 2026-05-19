@@ -30,7 +30,7 @@
         </div>
 
         <div class="header-actions">
-          <a href="profile.php" class="btn-privada">Private Area</a>
+          <a href="profile.php" class="btn btn-ghost btn-sm">Private Area</a>
           <span class="material-symbols-outlined icon-user" aria-label="Profile"
             >person</span
           >
@@ -38,10 +38,10 @@
       </div>
     </nav>
 
-    <main class="main-content main-content-classes container">
-      <header class="classes-hero">
-        <h1 class="classes-hero-title">CLASS<br /><span>SCHEDULE</span></h1>
-        <p class="classes-hero-subtitle">
+    <main class="main-content container pt-header-lg">
+      <header class="mb-16">
+        <h1 class="text-title-lg text-on-surface mb-8 leading-tight tracking-tight">CLASS<br /><span class="text-primary">SCHEDULE</span></h1>
+        <p class="text-on-surface-variant max-w-xl text-base font-light leading-relaxed">
           Transform your routine with our exclusive classes. Performance, focus,
           and community in every beat
         </p>
@@ -51,7 +51,7 @@
         <div class="filter-grid">
           <div class="form-group">
             <label class="form-label" for="filter-activity">Activity</label>
-            <select id="filter-activity" name="activity" class="form-control">
+            <select id="filter-activity" name="activity" class="input-base w-full">
               <option>All Classes</option>
               <option>Yoga &amp; Mind</option>
               <option>Cycling</option>
@@ -65,7 +65,7 @@
             <select
               id="filter-instructor"
               name="instructor"
-              class="form-control"
+              class="input-base w-full"
             >
               <option>Any Instructor</option>
               <option>Ricardo Silva</option>
@@ -76,7 +76,7 @@
 
           <div class="form-group">
             <label class="form-label" for="filter-day">Day of the Week</label>
-            <select id="filter-day" name="day" class="form-control">
+            <select id="filter-day" name="day" class="input-base w-full">
               <option>Monday</option>
               <option>Tuesday</option>
               <option>Wednesday</option>
@@ -88,13 +88,13 @@
           </div>
 
           <div class="filter-action">
-            <button class="btn btn-surface" type="button">Clear Filters</button>
+            <button class="btn btn-ghost btn-lg" type="button">Clear Filters</button>
           </div>
         </div>
       </section>
 
       <div class="classes-grid">
-        <article class="card card-class shadow">
+        <article class="card shadow hover-zoom-img">
           <div class="card-image-wrapper">
             <img
               src="img/classes/yoga.jpeg"
@@ -106,25 +106,25 @@
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
-            <div class="card-info">
+            <div class="flex justify-between items-start">
               <div>
-                <h3 class="card-title">Vinyasa Flow</h3>
-                <p class="card-instructor">
+                <h3 class="text-lg font-bold text-on-surface mb-2">Vinyasa Flow</h3>
+                <p class="flex items-center gap-1 text-sm text-muted">
                   <span class="material-symbols-outlined" aria-hidden="true"
                     >person</span
                   >
                   Ricardo Silva
                 </p>
               </div>
-              <div class="card-time-info">
-                <span class="card-time">08:30</span>
-                <span class="card-duration">60 min</span>
+              <div class="flex flex-col items-end gap-1">
+                <span class="text-lg font-bold text-on-surface">08:30</span>
+                <span class="text-xs text-muted">60 min</span>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="card card-class shadow">
+        <article class="card shadow hover-zoom-img">
           <div class="card-image-wrapper">
             <img
               src="img/classes/cycling.jpg"
@@ -136,25 +136,25 @@
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
-            <div class="card-info">
+            <div class="flex justify-between items-start">
               <div>
-                <h3 class="card-title">Power Cycle</h3>
-                <p class="card-instructor">
+                <h3 class="text-lg font-bold text-on-surface mb-2">Power Cycle</h3>
+                <p class="flex items-center gap-1 text-sm text-muted">
                   <span class="material-symbols-outlined" aria-hidden="true"
                     >person</span
                   >
                   Marta Costa
                 </p>
               </div>
-              <div class="card-time-info">
-                <span class="card-time">12:45</span>
-                <span class="card-duration">45 min</span>
+              <div class="flex flex-col items-end gap-1">
+                <span class="text-lg font-bold text-on-surface">12:45</span>
+                <span class="text-xs text-muted">45 min</span>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="card card-class shadow">
+        <article class="card shadow hover-zoom-img">
           <div class="card-image-wrapper">
             <img
               src="img/classes/bodyPump.jpeg"
@@ -168,25 +168,25 @@
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
-            <div class="card-info">
+            <div class="flex justify-between items-start">
               <div>
-                <h3 class="card-title">BodyPump</h3>
-                <p class="card-instructor">
+                <h3 class="text-lg font-bold text-on-surface mb-2">BodyPump</h3>
+                <p class="flex items-center gap-1 text-sm text-muted">
                   <span class="material-symbols-outlined" aria-hidden="true"
                     >person</span
                   >
                   Ana Pereira
                 </p>
               </div>
-              <div class="card-time-info">
-                <span class="card-time">18:15</span>
-                <span class="card-duration">55 min</span>
+              <div class="flex flex-col items-end gap-1">
+                <span class="text-lg font-bold text-on-surface">18:15</span>
+                <span class="text-xs text-muted">55 min</span>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="card card-class shadow">
+        <article class="card shadow hover-zoom-img">
           <div class="card-image-wrapper">
             <img
               src="img/classes/crossfit.jpg"
@@ -198,19 +198,19 @@
             <div class="card-gradient" aria-hidden="true"></div>
           </div>
           <div class="card-content">
-            <div class="card-info">
+            <div class="flex justify-between items-start">
               <div>
-                <h3 class="card-title">Cross GYM</h3>
-                <p class="card-instructor">
+                <h3 class="text-lg font-bold text-on-surface mb-2">Cross GYM</h3>
+                <p class="flex items-center gap-1 text-sm text-muted">
                   <span class="material-symbols-outlined" aria-hidden="true"
                     >person</span
                   >
                   Ricardo Silva
                 </p>
               </div>
-              <div class="card-time-info">
-                <span class="card-time">19:30</span>
-                <span class="card-duration">45 min</span>
+              <div class="flex flex-col items-end gap-1">
+                <span class="text-lg font-bold text-on-surface">19:30</span>
+                <span class="text-xs text-muted">45 min</span>
               </div>
             </div>
           </div>
