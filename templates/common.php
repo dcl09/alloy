@@ -44,7 +44,8 @@ function output_header(string $title, string $active, array $css_extra = [])
             <a href="profile.php" class="btn-privada">Private Area</a>
             <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
           <?php else: ?>
-            <a href="/register.php" class="btn-privada">Register</a>
+            <a href="/login.php" class="btn-privada">Register</a>
+            <a href="/register.php" class="btn btn-primary btn-xs">Register</a>
             <a href="/login.php" class="btn-privada">Login</a>
           <?php endif; ?>
         </div>
