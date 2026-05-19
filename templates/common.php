@@ -23,7 +23,7 @@ function output_header(string $title, string $active, array $css_extra = [])
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet" />
 
-    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="/css/main.css" />
     <?php foreach ($css_extra as $css) { ?>
       <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>" />
     <?php } ?>
@@ -32,11 +32,11 @@ function output_header(string $title, string $active, array $css_extra = [])
   <body>
     <nav class="main-header glass-nav">
       <div class="header-container">
-        <a href="index.html" class="logo">GYM</a>
+        <a href="/index.php" class="logo">GYM</a>
 
         <div class="main-nav">
-          <a href="index.php" <?php ($active === "home") ? 'class="active"' : '' ?>>Home</a>
-          <a href="classes.php" <?php ($active === "classes") ? 'class="active"' : '' ?>>Group Classes</a>
+          <a href="/index.php" <?= ($active === 'home') ? 'class="active"' : '' ?>>Home</a>
+          <a href="/classes.php" <?= ($active === 'classes') ? 'class="active"' : '' ?>>Group Classes</a>
         </div>
 
         <div class="header-actions">
@@ -44,9 +44,8 @@ function output_header(string $title, string $active, array $css_extra = [])
             <a href="profile.php" class="btn-privada">Private Area</a>
             <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
           <?php else: ?>
-            <!-- TODO: Adicionar botão de registar -->
-            <a href="register.php" class="btn-privada">Login</a>
-            <a href="login.php" class="btn-privada">Login</a>
+            <a href="/register.php" class="btn-privada">Register</a>
+            <a href="/login.php" class="btn-privada">Login</a>
           <?php endif; ?>
         </div>
       </div>
