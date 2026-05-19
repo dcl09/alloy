@@ -30,7 +30,7 @@ function output_header(string $title, string $active, array $css_extra = [])
   </head>
 
   <body>
-    <nav class="main-header glass-nav">
+    <nav class="main-header">
       <div class="header-container">
         <a href="/index.php" class="logo">GYM</a>
 
@@ -41,15 +41,13 @@ function output_header(string $title, string $active, array $css_extra = [])
 
         <div class="header-actions">
           <?php if ($is_logged_in): ?>
-            <a href="profile.php" class="btn-privada">Private Area</a>
+            <a href="profile.php" class="btn btn-primary btn-sm">Private Area</a>
             <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
           <?php else: ?>
-            <a href="/login.php" class="btn-privada">Register</a>
-            <a href="/register.php" class="btn btn-primary btn-xs">Register</a>
-            <a href="/login.php" class="btn-privada">Login</a>
+            <a href="/login.php" class="btn btn-ghost btn-sm">Login</a>
+            <a href="/register.php" class="btn btn-primary btn-sm">Register</a>
           <?php endif; ?>
         </div>
-      </div>
       </div>
     </nav>
 
