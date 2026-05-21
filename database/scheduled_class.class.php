@@ -43,7 +43,10 @@ class ScheduledClass
     {
         $query = "SELECT cs.*, 
                          cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
-                         u.name AS trainer_name
+                         CASE 
+                            WHEN u.last_name IS NULL THEN u.first_name 
+                            ELSE u.first_name || ' ' || u.last_name 
+                         END AS trainer_name
                   FROM Scheduled_Class cs
                   JOIN Gym_Class cc ON cs.gym_class_id = cc.id
                   JOIN User u ON cs.trainer_id = u.id
