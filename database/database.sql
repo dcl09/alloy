@@ -30,6 +30,7 @@ CREATE TABLE User (
     password TEXT NOT NULL,
     name TEXT NOT NULL,
     profile_image_url TEXT,
+    phone TEXT NOT NULL,
     role TEXT NOT NULL CHECK(role IN ('Admin', 'Member', 'Trainer')),
     plan_id INTEGER REFERENCES Plan(id) ON DELETE SET NULL,
     bio TEXT,
@@ -140,14 +141,14 @@ CREATE TABLE Promotion (
 INSERT INTO Gym (name, location) VALUES ('GYM #1', 'Porto');
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
 
-INSERT INTO User (username, email, password, name, role) 
-VALUES ('admin', 'admin@gym.com', '1234', 'admin', 'Admin');
+INSERT INTO User (username, email, password, name, role, phone) 
+VALUES ('admin', 'admin@gym.com', '1234', 'admin', 'Admin', '900000000');
 
-INSERT INTO User (username, email, password, name, role, plan_id) 
-VALUES ('member', 'member@gym.com', '1234', 'Ricardo Santos', 'Member', 1);
+INSERT INTO User (username, email, password, name, role, plan_id, phone) 
+VALUES ('member', 'member@gym.com', '1234', 'Ricardo Santos', 'Member', 1, '900000000');
 
-INSERT INTO User (username, email, password, name, role, bio, specializations) 
-VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
+INSERT INTO User (username, email, password, name, role, bio, specializations, phone) 
+VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga', '900000000');
 
 INSERT INTO Class_Catalog (name, description, image_url) VALUES 
 ('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg'),

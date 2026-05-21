@@ -7,8 +7,62 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $db = new SQLite3('database/database.db');
-
 $id_logado = $_SESSION['user_id'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $novo_nome = $_POST['name'];
+    $novo_email = $_POST['email'];
+    $novo_telefone = $_POST['phone'];
+
+    $stmt_atual = $db->prepare("SELECT profile_image_url FROM User WHERE id = :id");
+    $stmt_atual->bindValue(':id', $id_logado, SQLITE3_INTEGER);
+    $user_atual = $stmt_atual->execute()->fetchArray(SQLITE3_ASSOC);
+    $foto_final = $user_atual['profile_image_url'] ?? null;
+
+    if (isset($_FILES['foto_perfil']) && $_FILES['foto_perfil']['error'] === UPLOAD_ERR_OK) {
+        $ficheiro_temporario = $_FILES['foto_perfil']['tmp_name'];
+        $nome_original = $_FILES['foto_perfil']['name'];
+        $extensao = strtolower(pathinfo($nome_original, PATHINFO_EXTENSION));
+
+        $extensoes_permitidas = ['jpg', 'jpeg', 'png', 'gif'];
+        if (in_array($extensao, $extensoes_permitidas)) {
+            
+            if (!is_dir('img/uploads')) {
+                mkdir('img/uploads', 0777, true);
+            }
+
+            $nome_final_foto = 'foto_user_' . $id_logado . '_' . time() . '.' . $extensao;
+            $caminho_destino = 'img/uploads/' . $nome_final_foto;
+
+            if (move_uploaded_file($ficheiro_temporario, $caminho_destino)) {
+                $foto_final = $caminho_destino;
+            }
+        }
+    }
+
+    $query_update = "UPDATE User 
+                     SET name = :name, email = :email, phone = :phone, profile_image_url = :foto 
+                     WHERE id = :id";
+                     
+    $stmt_update = $db->prepare($query_update);
+    $stmt_update->bindValue(':name', $novo_nome, SQLITE3_TEXT);
+    $stmt_update->bindValue(':email', $novo_email, SQLITE3_TEXT);
+    $stmt_update->bindValue(':phone', $novo_telefone, SQLITE3_TEXT);
+    $stmt_update->bindValue(':foto', $foto_final, SQLITE3_TEXT);
+    $stmt_update->bindValue(':id', $id_logado, SQLITE3_INTEGER);
+    
+    if ($stmt_update->execute()) {
+        $_SESSION['mensagem_sucesso'] = "Perfil e foto atualizados com sucesso!";
+        header("Location: profile.php");
+        exit();
+    }
+}
+
+$mensagem_sucesso = "";
+if (isset($_SESSION['mensagem_sucesso'])) {
+    $mensagem_sucesso = $_SESSION['mensagem_sucesso'];
+    unset($_SESSION['mensagem_sucesso']);
+}
 
 $query = "SELECT User.*, Plan.name AS plan_name 
           FROM User 
@@ -18,7 +72,6 @@ $query = "SELECT User.*, Plan.name AS plan_name
 $stmt = $db->prepare($query);
 $stmt->bindValue(':id', $id_logado, SQLITE3_INTEGER);
 $result = $stmt->execute();
-
 $user = $result->fetchArray(SQLITE3_ASSOC);
 ?>
 
@@ -110,21 +163,33 @@ $user = $result->fetchArray(SQLITE3_ASSOC);
             <article class="card p-6">
               <h2 class="text-lg font-bold text-on-surface mb-6">Informações Pessoais</h2>
 
-              <form>
+              <?php if (!empty($mensagem_sucesso)): ?>
+                <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+                  <?php echo $mensagem_sucesso; ?>
+                </p>
+              <?php endif; ?>
+
+              <form method="POST" action="profile.php" enctype="multipart/form-data">
                 <div class="info-grid">
                   <div class="flex flex-col gap-2">
                     <label class="form-label" for="name">Nome Completo</label>
-                    <input type="text" id="name" value="<?php echo $user['name']; ?>" class="input-base w-full">
+                    <input type="text" id="name" name="name" value="<?php echo $user['name']; ?>" class="input-base w-full" required>
                   </div>
 
                   <div class="flex flex-col gap-2">
                     <label class="form-label" for="email">Email</label>
-                    <input type="email" id="email" value="<?php echo $user['email']; ?>" class="input-base w-full">
+                    <input type="email" id="email" name="email" value="<?php echo $user['email']; ?>" class="input-base w-full" required>
                   </div>
 
                   <div class="flex flex-col gap-2">
                     <label class="form-label" for="phone">Numero de Telémovel</label>
-                    <input type="text" id="phone" value="900 000 000" class="input-base w-full">
+                    <input type="text" id="phone" name="phone" value="<?php echo $user['phone'] ?? ''; ?>" class="input-base w-full">
+                  </div>
+
+                  <div class="flex flex-col gap-2">
+                    <label class="form-label" for="foto_perfil">Alterar Foto de Perfil</label>
+                    <input type="file" id="foto_perfil" name="foto_perfil" class="input-base w-full" accept="image/*" style="padding: 6px;">
                   </div>
                 </div>
 
