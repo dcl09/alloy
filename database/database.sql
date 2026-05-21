@@ -1,5 +1,3 @@
-PRAGMA foreign_keys = ON;
-
 DROP TABLE IF EXISTS Promotion;
 DROP TABLE IF EXISTS Notification;
 DROP TABLE IF EXISTS Dispute;
@@ -14,6 +12,7 @@ DROP TABLE IF EXISTS Gym;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Plan;
 
+PRAGMA foreign_keys = ON;
 
 -- Plano de Subscrição
 CREATE TABLE Plan (
@@ -29,7 +28,7 @@ CREATE TABLE User (
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
     first_name TEXT NOT NULL,
-    last_name TEXT NOT NULL,
+    last_name TEXT,
     profile_image_url TEXT,
     role TEXT NOT NULL CHECK(role IN ('Admin', 'Member', 'Trainer')),
     plan_id INTEGER REFERENCES Plan(id) ON DELETE SET NULL,
@@ -141,14 +140,14 @@ CREATE TABLE Promotion (
 INSERT INTO Gym (name, location) VALUES ('GYM #1', 'Porto');
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
 
-INSERT INTO User (username, email, password, name, role) 
-VALUES ('admin', 'admin@gym.com', '1234', 'admin', 'Admin');
+INSERT INTO User (username, email, password, first_name, role) 
+VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin');
 
-INSERT INTO User (username, email, password, name, role, plan_id) 
-VALUES ('member', 'member@gym.com', '1234', 'Ricardo Santos', 'Member', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, plan_id) 
+VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1);
 
-INSERT INTO User (username, email, password, name, role, bio, specializations) 
-VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations) 
+VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
 
 INSERT INTO Gym_Class (name, description, image_url) VALUES 
 ('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg'),
