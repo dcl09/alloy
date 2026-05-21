@@ -144,6 +144,7 @@ function output_inspo() {
 }
 
 // TODO: polish
+// what happens when review number explodes? check styling or add limit
 function output_testimonials($db) {
     // fetch proper name, rating (0-5 stars), comment and creation date
     $stmt = $db->prepare("SELECT name,rating,comment,created_at FROM Review JOIN User ON Review.user_id = USER.id");
@@ -234,7 +235,8 @@ function output_gallery() {
 }
 
 // TODO: fetch promos from DB
-function output_promo() {
+function output_promo($db) {
+    /* might need to restructure the website's styling to accommodate for dynamic promotions */
     ?>
     <section class="promo-section container">
         <div class="promo-card">
