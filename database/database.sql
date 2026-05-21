@@ -8,8 +8,8 @@ DROP TABLE IF EXISTS Equipment_Reservation;
 DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS Equipment_Category;
 DROP TABLE IF EXISTS Enrollment;
-DROP TABLE IF EXISTS Class_Schedule;
-DROP TABLE IF EXISTS Class_Catalog;
+DROP TABLE IF EXISTS Scheduled_Class;
+DROP TABLE IF EXISTS Gym_Class;
 DROP TABLE IF EXISTS Gym;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Plan;
@@ -45,7 +45,7 @@ CREATE TABLE Gym (
 );
 
 -- Catálogo de Aulas
-CREATE TABLE Class_Catalog (
+CREATE TABLE Gym_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     description TEXT,
@@ -53,9 +53,9 @@ CREATE TABLE Class_Catalog (
 );
 
 -- Calendário de Aulas
-CREATE TABLE Class_Schedule (
+CREATE TABLE Scheduled_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    class_catalog_id INTEGER NOT NULL REFERENCES Class_Catalog(id) ON DELETE CASCADE,
+    gym_class_id INTEGER NOT NULL REFERENCES Gym_Class(id) ON DELETE CASCADE,
     trainer_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
     gym_id INTEGER NOT NULL REFERENCES Gym(id) ON DELETE CASCADE,
     start_time DATETIME NOT NULL,
@@ -68,7 +68,7 @@ CREATE TABLE Class_Schedule (
 CREATE TABLE Enrollment (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
-    class_schedule_id INTEGER NOT NULL REFERENCES Class_Schedule(id) ON DELETE CASCADE,
+    class_schedule_id INTEGER NOT NULL REFERENCES Scheduled_Class(id) ON DELETE CASCADE,
     status TEXT NOT NULL CHECK(status IN ('Enrolled', 'Waitlisted', 'Cancelled')) DEFAULT 'Enrolled',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, class_schedule_id)
@@ -102,7 +102,7 @@ CREATE TABLE Equipment_Reservation (
 CREATE TABLE Review (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
-    class_catalog_id INTEGER NOT NULL REFERENCES Class_Catalog(id) ON DELETE CASCADE,
+    gym_class_id INTEGER NOT NULL REFERENCES Gym_Class(id) ON DELETE CASCADE,
     rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
     comment TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -149,6 +149,6 @@ VALUES ('member', 'member@gym.com', '1234', 'Ricardo Santos', 'Member', 1);
 INSERT INTO User (username, email, password, name, role, bio, specializations) 
 VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
 
-INSERT INTO Class_Catalog (name, description, image_url) VALUES 
+INSERT INTO Gym_Class (name, description, image_url) VALUES 
 ('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg'),
 ('Cycling', 'Queime calorias e atinja os seus objetivos', 'img/classes/cycling.jpg');
