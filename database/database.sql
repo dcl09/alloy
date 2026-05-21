@@ -49,7 +49,8 @@ CREATE TABLE Gym_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     description TEXT,
-    image_url TEXT
+    image_url TEXT,
+    category TEXT
 );
 
 -- Calendário de Aulas
@@ -138,7 +139,10 @@ CREATE TABLE Promotion (
 );
 
 INSERT INTO Gym (name, location) VALUES ('GYM #1', 'Porto');
+INSERT INTO Gym (name, location) VALUES ('GYM #2', 'Coimbra');
+
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
+INSERT INTO Plan (name, global_access, pool_access) VALUES ('Silver', 0, 0);
 
 INSERT INTO User (username, email, password, first_name, role) 
 VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin');
@@ -146,9 +150,52 @@ VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin');
 INSERT INTO User (username, email, password, first_name, last_name, role, plan_id) 
 VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1);
 
-INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations) 
-VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
+VALUES ('trainer1', 'ricardo.silva@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', 'Licenciado em Desporto, 34 anos.', 'Cross Gym, Yoga', 1);
 
-INSERT INTO Gym_Class (name, description, image_url) VALUES 
-('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg'),
-('Cycling', 'Queime calorias e atinja os seus objetivos', 'img/classes/cycling.jpg');
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
+VALUES ('trainer2', 'marta.costa@gym.com', '1234', 'Marta', 'Costa', 'Trainer', 'Licenciada em Desporto, 24 anos.', 'Cycling, Body Pump', 1);
+
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
+VALUES ('trainer3', 'ana.pereira@gym.com', '1234', 'Ana', 'Pereira', 'Trainer', 'Licenciada em Desporto, 36 anos.', 'Body Pump, CrossFit', 1);
+
+INSERT INTO Gym_Class (name, description, image_url, category) VALUES 
+('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg', 'Mind & Body'),
+('Cycling', 'Queime calorias e atinja os seus objetivos', 'img/classes/cycling.jpg', 'Cardio'),
+('Body Pump', 'Treino de força com barras e discos voltado para a resistência muscular.', 'img/classes/bodyPump.jpeg', 'Strength'),
+('CrossFit', 'Treino funcional de alta intensidade focado em força e condicionamento extremo.', 'img/classes/crossfit.jpg', 'Intensity');
+
+-- Aulas marcadas
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 1, '2026-05-25 08:30:00', '2026-05-25 09:30:00', 20, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 4, 1, '2026-05-25 18:15:00', '2026-05-25 19:10:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(2, 4, 1, '2026-05-26 12:45:00', '2026-05-26 13:30:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 5, 2, '2026-05-26 19:30:00', '2026-05-26 20:30:00', 12, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 2, '2026-05-27 09:00:00', '2026-05-27 10:00:00', 20, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 5, 1, '2026-05-27 18:30:00', '2026-05-27 19:25:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(2, 4, 1, '2026-05-28 13:00:00', '2026-05-28 13:45:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 3, 2, '2026-05-28 20:00:00', '2026-05-28 21:00:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 4, 1, '2026-05-29 17:00:00', '2026-05-29 17:55:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 5, 1, '2026-05-30 10:30:00', '2026-05-30 11:30:00', 18, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 1, '2026-05-31 11:00:00', '2026-05-31 12:00:00', 30, 'Scheduled');
