@@ -1,6 +1,8 @@
 <?php
 
-function output_hero() {
+// TODO: check if we should pass free promo date as string and
+// add logic to convert date to string (if needed)
+function output_hero(string $promoDate) {
     ?>
     <!-- Hero Section -->
       <section class="hero-section">
@@ -16,7 +18,7 @@ function output_hero() {
         <div class="hero-content container">
           <h1 class="text-display-lg">
             TRAIN FOR FREE<br />
-            <span class="text-primary italic">UNTIL MAY 31ST</span>
+            <span class="text-primary italic">UNTIL <php? echo $promoDate; ?></span>
           </h1>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg shadow hover-lift">Free Schedule</button>
@@ -141,152 +143,58 @@ function output_inspo() {
     <?php
 }
 
-// TODO: fetch testimonials from DB
-function output_testimonials() {
+// TODO: polish
+function output_testimonials($db) {
+    // fetch proper name, rating (0-5 stars), comment and creation date
+    $stmt = $db->prepare("SELECT name,rating,comment,created_at FROM Review JOIN User ON Review.user_id = USER.id");
+    $stmt->execute();
+    $reviews = $stmt->fetchAll();
+
     ?>
     <section class="testimonials-section container">
         <h2 class="text-title-lg mb-12 text-on-surface">GYM Members</h2>
         <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <div class="flex gap-1">
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-            </div>
-            <blockquote class="text-lg font-medium italic text-on-surface">
-              "GYM changed my perspective on training. The environment is
-              motivating and the PTs are on another level."
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-surface-high"></div>
-              <div>
-                <p class="font-bold text-sm uppercase text-on-surface">Ricardo Santos</p>
-                <p class="text-xs text-on-surface-variant">Member, GYM Lagoas Park</p>
-              </div>
-            </div>
-          </article>
+          <?php 
+          foreach ( $reviews as $review ) {
+            ?>
+            <article class="testimonial-card">
+              <div class="flex gap-1">
 
-          <article class="testimonial-card">
-            <div class="flex gap-1">
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-            </div>
-            <blockquote class="text-lg font-medium italic text-on-surface">
-              "Group classes are addictive. The energy is incredible and I
-              always feel supported."
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-surface-high"></div>
-              <div>
-                <p class="font-bold text-sm uppercase text-on-surface">Ana Beatriz</p>
-                <p class="text-xs text-on-surface-variant">Member, GYM Foz</p>
-              </div>
-            </div>
-          </article>
+              <?php
+              // fetch and draw stars
+              for ($x = 0; $x < review["rating"]; x++) {
+                ?>
+                <span
+                  class="material-symbols-outlined text-tertiary"
+                  style="font-variation-settings: 'FILL' 1"
+                  aria-hidden="true"
+                  >star
+                </span>
+                <?php
+              }
+              ?>
 
-          <article class="testimonial-card">
-            <div class="flex gap-1">
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-              <span
-                class="material-symbols-outlined text-tertiary"
-                style="font-variation-settings: 'FILL' 1"
-                aria-hidden="true"
-                >star</span
-              >
-            </div>
-            <blockquote class="text-lg font-medium italic text-on-surface">
-              "Premium quality in every detail. From the machines to the locker
-              rooms, everything is impeccable."
-            </blockquote>
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-full bg-surface-high"></div>
-              <div>
-                <p class="font-bold text-sm uppercase text-on-surface">Miguel Costa</p>
-                <p class="text-xs text-on-surface-variant">Member, GYM Colombo</p>
               </div>
-            </div>
-          </article>
+              
+              <!-- fetch and print review -->
+              <blockquote class="text-lg font-medium italic text-on-surface">
+                <?php echo $review["comment"]; ?>
+              </blockquote>
+
+              <!-- fetch and print name -->
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-surface-high"></div>
+                <div>
+                  <p class="font-bold text-sm uppercase text-on-surface"><?php echo $review["name"]; ?></p>
+                  <!-- need to check if we are going to specify the gym in db to add here in testimonials -->
+                  <p class="text-xs text-on-surface-variant">Member</p>
+                </div>
+              </div>
+            </article>
+          }
         </div>
     </section>
-    <?php
+  <?php
 }
 
 // TODO: fetch images from DB
