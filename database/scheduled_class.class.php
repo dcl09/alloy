@@ -43,6 +43,7 @@ class ScheduledClass
     {
         $query = "SELECT cs.*, 
                          cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
+                         cc.category AS class_category,
                          CASE 
                             WHEN u.last_name IS NULL THEN u.first_name 
                             ELSE u.first_name || ' ' || u.last_name 
@@ -61,7 +62,8 @@ class ScheduledClass
                 (int)$row['gym_class_id'],
                 $row['class_name'],
                 $row['class_desc'] ?? '',
-                $row['class_img'] ?? ''
+                $row['class_img'] ?? '',
+                $row['class_category'] ?? ''
             );
 
             $scheduledClasses[] = new ScheduledClass(
