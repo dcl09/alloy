@@ -147,11 +147,11 @@ function output_inspo() {
 // what happens when review number explodes? check styling or add limit
 function output_testimonials($db) {
     // fetch proper name, rating (0-5 stars), comment and creation date
-    $stmt = $db->prepare("SELECT name,rating,comment,created_at FROM Review JOIN User ON Review.user_id = USER.id");
+    $stmt = $db->prepare("SELECT name, rating, comment, created_at FROM Review JOIN User ON Review.user_id = User.id");
     $stmt->execute();
     $reviews = $stmt->fetchAll();
-
     ?>
+    
     <section class="testimonials-section container">
         <h2 class="text-title-lg mb-12 text-on-surface">GYM Members</h2>
         <div class="testimonials-grid">
@@ -163,7 +163,7 @@ function output_testimonials($db) {
 
               <?php
               // fetch and draw stars
-              for ($x = 0; $x < review["rating"]; x++) {
+              for ($x = 0; $x < $review["rating"]; $x++) {
                 ?>
                 <span
                   class="material-symbols-outlined text-tertiary"
@@ -177,27 +177,28 @@ function output_testimonials($db) {
 
               </div>
               
-              <!-- fetch and print review -->
               <blockquote class="text-lg font-medium italic text-on-surface">
-                <?php echo $review["comment"]; ?>
+                <?php echo htmlspecialchars($review["comment"], ENT_QUOTES, 'UTF-8'); ?>
               </blockquote>
 
-              <!-- fetch and print name -->
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-surface-high"></div>
                 <div>
-                  <p class="font-bold text-sm uppercase text-on-surface"><?php echo $review["name"]; ?></p>
-                  <!-- need to check if we are going to specify the gym in db to add here in testimonials -->
+                  <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["name"], ENT_QUOTES, 'UTF-8'); ?></p>
                   <p class="text-xs text-on-surface-variant">Member</p>
                 </div>
               </div>
             </article>
+          <?php 
           }
+          ?>
         </div>
     </section>
-  <?php
-}
+<?php 
+} 
+?>
 
+<?php
 // TODO: fetch images from DB
 function output_gallery() {
     ?>

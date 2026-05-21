@@ -7,7 +7,7 @@ session_start();
 
 require_once(__DIR__ . '/templates/common.php');
 require_once(__DIR__ . '/templates/home.php');
-require_once(__DIR__, '/database/connection.db.php');
+require_once(__DIR__ . '/database/connection.db.php');
 
 $db = getDatabaseConnection();
 
