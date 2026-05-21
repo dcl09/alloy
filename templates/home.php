@@ -235,7 +235,7 @@ function output_gallery() {
 }
 
 // TODO: fetch promos from DB
-function output_promo($db) {
+function output_promo() {
     /* might need to restructure the website's styling to accommodate for dynamic promotions */
     ?>
     <section class="promo-section container">
