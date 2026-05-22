@@ -30,6 +30,7 @@ CREATE TABLE User (
     first_name TEXT NOT NULL,
     last_name TEXT,
     profile_image_url TEXT,
+    phone TEXT NOT NULL,
     role TEXT NOT NULL CHECK(role IN ('Admin', 'Member', 'Trainer')),
     plan_id INTEGER REFERENCES Plan(id) ON DELETE SET NULL,
     bio TEXT,
@@ -144,14 +145,14 @@ INSERT INTO Gym (name, location) VALUES ('GYM #2', 'Coimbra');
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Silver', 0, 0);
 
-INSERT INTO User (username, email, password, first_name, role) 
-VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin');
+INSERT INTO User (username, email, password, first_name, role, phone) 
+VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin', '900000000');
 
-INSERT INTO User (username, email, password, first_name, last_name, role, plan_id) 
-VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, plan_id, phone) 
+VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1, '900000000');
 
-INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
-VALUES ('trainer1', 'ricardo.silva@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', 'Licenciado em Desporto, 34 anos.', 'Cross Gym, Yoga', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer1', 'ricardo.silva@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', 'Licenciado em Desporto, 34 anos.', 'Cross Gym, Yoga', '900000000', 1);
 
 INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
 VALUES ('trainer2', 'marta.costa@gym.com', '1234', 'Marta', 'Costa', 'Trainer', 'Licenciada em Desporto, 24 anos.', 'Cycling, Body Pump', 1);
