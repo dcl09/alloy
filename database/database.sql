@@ -1,5 +1,3 @@
-PRAGMA foreign_keys = ON;
-
 DROP TABLE IF EXISTS Promotion;
 DROP TABLE IF EXISTS Notification;
 DROP TABLE IF EXISTS Dispute;
@@ -8,12 +6,13 @@ DROP TABLE IF EXISTS Equipment_Reservation;
 DROP TABLE IF EXISTS Equipment;
 DROP TABLE IF EXISTS Equipment_Category;
 DROP TABLE IF EXISTS Enrollment;
-DROP TABLE IF EXISTS Class_Schedule;
-DROP TABLE IF EXISTS Class_Catalog;
+DROP TABLE IF EXISTS Scheduled_Class;
+DROP TABLE IF EXISTS Gym_Class;
 DROP TABLE IF EXISTS Gym;
 DROP TABLE IF EXISTS User;
 DROP TABLE IF EXISTS Plan;
 
+PRAGMA foreign_keys = ON;
 
 -- Plano de Subscrição
 CREATE TABLE Plan (
@@ -28,8 +27,10 @@ CREATE TABLE User (
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
-    name TEXT NOT NULL,
+    first_name TEXT NOT NULL,
+    last_name TEXT,
     profile_image_url TEXT,
+    phone TEXT NOT NULL,
     role TEXT NOT NULL CHECK(role IN ('Admin', 'Member', 'Trainer')),
     plan_id INTEGER REFERENCES Plan(id) ON DELETE SET NULL,
     bio TEXT,
@@ -45,17 +46,18 @@ CREATE TABLE Gym (
 );
 
 -- Catálogo de Aulas
-CREATE TABLE Class_Catalog (
+CREATE TABLE Gym_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     description TEXT,
-    image_url TEXT
+    image_url TEXT,
+    category TEXT
 );
 
 -- Calendário de Aulas
-CREATE TABLE Class_Schedule (
+CREATE TABLE Scheduled_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    class_catalog_id INTEGER NOT NULL REFERENCES Class_Catalog(id) ON DELETE CASCADE,
+    gym_class_id INTEGER NOT NULL REFERENCES Gym_Class(id) ON DELETE CASCADE,
     trainer_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
     gym_id INTEGER NOT NULL REFERENCES Gym(id) ON DELETE CASCADE,
     start_time DATETIME NOT NULL,
@@ -68,7 +70,7 @@ CREATE TABLE Class_Schedule (
 CREATE TABLE Enrollment (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
-    class_schedule_id INTEGER NOT NULL REFERENCES Class_Schedule(id) ON DELETE CASCADE,
+    class_schedule_id INTEGER NOT NULL REFERENCES Scheduled_Class(id) ON DELETE CASCADE,
     status TEXT NOT NULL CHECK(status IN ('Enrolled', 'Waitlisted', 'Cancelled')) DEFAULT 'Enrolled',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, class_schedule_id)
@@ -102,7 +104,7 @@ CREATE TABLE Equipment_Reservation (
 CREATE TABLE Review (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES User(id) ON DELETE CASCADE,
-    class_catalog_id INTEGER NOT NULL REFERENCES Class_Catalog(id) ON DELETE CASCADE,
+    gym_class_id INTEGER NOT NULL REFERENCES Gym_Class(id) ON DELETE CASCADE,
     rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
     comment TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -138,17 +140,63 @@ CREATE TABLE Promotion (
 );
 
 INSERT INTO Gym (name, location) VALUES ('GYM #1', 'Porto');
+INSERT INTO Gym (name, location) VALUES ('GYM #2', 'Coimbra');
+
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
+INSERT INTO Plan (name, global_access, pool_access) VALUES ('Silver', 0, 0);
 
-INSERT INTO User (username, email, password, name, role) 
-VALUES ('admin', 'admin@gym.com', '1234', 'admin', 'Admin');
+INSERT INTO User (username, email, password, first_name, role, phone) 
+VALUES ('admin', 'admin@gym.com', '1234', 'Admin', 'Admin', '900000000');
 
-INSERT INTO User (username, email, password, name, role, plan_id) 
-VALUES ('member', 'member@gym.com', '1234', 'Ricardo Santos', 'Member', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, plan_id, phone) 
+VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1, '900000000');
 
-INSERT INTO User (username, email, password, name, role, bio, specializations) 
-VALUES ('trainer', 'trainer@gym.com', '1234', 'Ricardo Silva', 'Trainer', '34 anos, Licenciado em Desporto', 'Cross Gym, Yoga');
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer1', 'ricardo.silva@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', 'Licenciado em Desporto, 34 anos.', 'Cross Gym, Yoga', '900000000', 1);
 
-INSERT INTO Class_Catalog (name, description, image_url) VALUES 
-('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg'),
-('Cycling', 'Queime calorias e atinja os seus objetivos', 'img/classes/cycling.jpg');
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer2', 'marta.costa@gym.com', '1234', 'Marta', 'Costa', 'Trainer', 'Licenciada em Desporto, 24 anos.', 'Cycling, Body Pump', '900000000', 1);
+
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer3', 'ana.pereira@gym.com', '1234', 'Ana', 'Pereira', 'Trainer', 'Licenciada em Desporto, 36 anos.', 'Body Pump, CrossFit', '900000000', 1);
+
+INSERT INTO Gym_Class (name, description, image_url, category) VALUES 
+('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg', 'Mind & Body'),
+('Cycling', 'Queime calorias e atinja os seus objetivos', 'img/classes/cycling.jpg', 'Cardio'),
+('Body Pump', 'Treino de força com barras e discos voltado para a resistência muscular.', 'img/classes/bodyPump.jpeg', 'Strength'),
+('CrossFit', 'Treino funcional de alta intensidade focado em força e condicionamento extremo.', 'img/classes/crossfit.jpg', 'Intensity');
+
+-- Aulas marcadas
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 1, '2026-05-25 08:30:00', '2026-05-25 09:30:00', 20, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 4, 1, '2026-05-25 18:15:00', '2026-05-25 19:10:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(2, 4, 1, '2026-05-26 12:45:00', '2026-05-26 13:30:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 5, 2, '2026-05-26 19:30:00', '2026-05-26 20:30:00', 12, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 2, '2026-05-27 09:00:00', '2026-05-27 10:00:00', 20, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 5, 1, '2026-05-27 18:30:00', '2026-05-27 19:25:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(2, 4, 1, '2026-05-28 13:00:00', '2026-05-28 13:45:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 3, 2, '2026-05-28 20:00:00', '2026-05-28 21:00:00', 15, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(3, 4, 1, '2026-05-29 17:00:00', '2026-05-29 17:55:00', 25, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(4, 5, 1, '2026-05-30 10:30:00', '2026-05-30 11:30:00', 18, 'Scheduled');
+
+INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
+(1, 3, 1, '2026-05-31 11:00:00', '2026-05-31 12:00:00', 30, 'Scheduled');

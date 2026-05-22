@@ -1,0 +1,134 @@
+<?php
+
+declare(strict_types=1);
+
+class User
+{
+    public int $id;
+    public string $username;
+    public string $email;
+    public string $firstName;
+    public ?string $lastName;
+    public ?string $profile_image_url;
+    public string $role;
+    public ?int $plan_id;
+    public ?string $bio;
+    public ?string $specializations;
+    public int $is_active;
+    public string $phone;
+
+    public function __construct(
+        int $id,
+        string $username,
+        string $email,
+        string $firstName,
+        ?string $lastName,
+        ?string $profile_image_url,
+        string $role,
+        ?int $plan_id,
+        ?string $bio,
+        ?string $specializations,
+        int $is_active = 1,
+        string $phone
+    ) {
+        $this->id = $id;
+        $this->username = $username;
+        $this->email = $email;
+        $this->firstName = $firstName;
+        $this->lastName = $lastName;
+        $this->profile_image_url = $profile_image_url;
+        $this->role = $role;
+        $this->plan_id = $plan_id;
+        $this->bio = $bio;
+        $this->specializations = $specializations;
+        $this->is_active = $is_active;
+        $this->phone = $phone;
+    }
+
+    public function getFullName(): string
+    {
+        return $this->lastName ? $this->firstName . ' ' . $this->lastName : $this->firstName;
+    }
+
+    public function getProfileImageUrl(): string
+    {
+        if (empty($this->profile_image_url)) {
+            return '/img/profile/foto_de_perfil.png';
+        }
+        return '/' . ltrim($this->profile_image_url, '/');
+    }
+
+    public static function getById(PDO $db, int $id): ?User
+    {
+        $stmt = $db->prepare('SELECT * FROM User WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new self(
+            (int)$row['id'],
+            $row['username'],
+            $row['email'],
+            $row['first_name'],
+            $row['last_name'],
+            $row['profile_image_url'],
+            $row['role'],
+            $row['plan_id'] ? (int)$row['plan_id'] : null,
+            $row['bio'],
+            $row['specializations'],
+            (int)$row['is_active'],
+            $row['phone']
+        );
+    }
+
+    public static function login(PDO $db, string $username, string $password): ?User
+    {
+        $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND password = ? AND is_active = 1');
+        $stmt->execute([$username, $password]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new self(
+            (int)$row['id'],
+            $row['username'],
+            $row['email'],
+            $row['first_name'],
+            $row['last_name'],
+            $row['profile_image_url'],
+            $row['role'],
+            $row['plan_id'] ? (int)$row['plan_id'] : null,
+            $row['bio'],
+            $row['specializations'],
+            (int)$row['is_active'],
+            $row['phone']
+        );
+    }
+
+    public function save(PDO $db): bool
+    {
+        $stmt = $db->prepare('
+            UPDATE User SET first_name = ?, last_name = ?, email = ?, phone = ?, profile_image_url = ? 
+            WHERE id = ?
+        ');
+        return $stmt->execute([
+            $this->firstName,
+            $this->lastName,
+            $this->email,
+            $this->phone,
+            $this->profile_image_url,
+            $this->id
+        ]);
+    }
+
+    static function getNamesTrainers(PDO $db): array
+    {
+        $stmt = $db->query('SELECT CASE 
+                                WHEN u.last_name IS NULL THEN u.first_name
+                                ELSE u.first_name || " " || u.last_name  
+                            END AS trainer_name
+                            FROM User as u WHERE role = "Trainer"');
+        return $stmt->fetchAll();
+    }
+}
