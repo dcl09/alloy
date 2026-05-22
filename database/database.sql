@@ -154,11 +154,11 @@ VALUES ('member', 'member@gym.com', '1234', 'Ricardo', 'Santos', 'Member', 1, '9
 INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
 VALUES ('trainer1', 'ricardo.silva@gym.com', '1234', 'Ricardo', 'Silva', 'Trainer', 'Licenciado em Desporto, 34 anos.', 'Cross Gym, Yoga', '900000000', 1);
 
-INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
-VALUES ('trainer2', 'marta.costa@gym.com', '1234', 'Marta', 'Costa', 'Trainer', 'Licenciada em Desporto, 24 anos.', 'Cycling, Body Pump', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer2', 'marta.costa@gym.com', '1234', 'Marta', 'Costa', 'Trainer', 'Licenciada em Desporto, 24 anos.', 'Cycling, Body Pump', '900000000', 1);
 
-INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, is_active) 
-VALUES ('trainer3', 'ana.pereira@gym.com', '1234', 'Ana', 'Pereira', 'Trainer', 'Licenciada em Desporto, 36 anos.', 'Body Pump, CrossFit', 1);
+INSERT INTO User (username, email, password, first_name, last_name, role, bio, specializations, phone, is_active) 
+VALUES ('trainer3', 'ana.pereira@gym.com', '1234', 'Ana', 'Pereira', 'Trainer', 'Licenciada em Desporto, 36 anos.', 'Body Pump, CrossFit', '900000000', 1);
 
 INSERT INTO Gym_Class (name, description, image_url, category) VALUES 
 ('Yoga', 'Relaxe o seu corpo e mente', 'img/classes/yoga.jpeg', 'Mind & Body'),
