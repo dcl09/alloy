@@ -13,21 +13,23 @@ class User
     public string $role;
     public ?int $plan_id;
     public ?string $bio;
-    public ?string $specialization;
+    public ?string $specializations;
     public int $is_active;
+    public string $phone;
 
     public function __construct(
         int $id,
         string $username,
         string $email,
         string $firstName,
-        ?string $lastName = null,
-        ?string $profile_image_url = null,
-        string $role = 'Member',
-        ?int $plan_id = null,
-        ?string $bio = null,
-        ?string $specialization = null,
-        int $is_active = 1
+        ?string $lastName,
+        ?string $profile_image_url,
+        string $role,
+        ?int $plan_id,
+        ?string $bio,
+        ?string $specializations,
+        int $is_active = 1,
+        string $phone
     ) {
         $this->id = $id;
         $this->username = $username;
@@ -38,31 +40,86 @@ class User
         $this->role = $role;
         $this->plan_id = $plan_id;
         $this->bio = $bio;
-        $this->specialization = $specialization;
+        $this->specializations = $specializations;
         $this->is_active = $is_active;
+        $this->phone = $phone;
     }
 
-    public function name(): string
+    public function getFullName(): string
     {
-        return $this->lastName === null ? $this->firstName : $this->firstName . ' ' . $this->lastName;
+        return $this->lastName ? $this->firstName . ' ' . $this->lastName : $this->firstName;
     }
-    public function getProfilePictureUrl(): string
+
+    public function getProfileImageUrl(): string
     {
-        if (!empty($this->profile_image_url)) {
-            return $this->profile_image_url;
+        if (empty($this->profile_image_url)) {
+            return '/img/profile/foto_de_perfil.png';
         }
-
-        $fullName = $this->name();
-        return "https://ui-avatars.com/api/?name=" . urlencode($fullName) . "&background=random&color=fff";
+        return '/' . ltrim($this->profile_image_url, '/');
     }
-    function save(PDO $db)
+
+    public static function getById(PDO $db, int $id): ?User
+    {
+        $stmt = $db->prepare('SELECT * FROM User WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new self(
+            (int)$row['id'],
+            $row['username'],
+            $row['email'],
+            $row['first_name'],
+            $row['last_name'],
+            $row['profile_image_url'],
+            $row['role'],
+            $row['plan_id'] ? (int)$row['plan_id'] : null,
+            $row['bio'],
+            $row['specializations'],
+            (int)$row['is_active'],
+            $row['phone']
+        );
+    }
+
+    public static function login(PDO $db, string $username, string $password): ?User
+    {
+        $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND password = ? AND is_active = 1');
+        $stmt->execute([$username, $password]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new self(
+            (int)$row['id'],
+            $row['username'],
+            $row['email'],
+            $row['first_name'],
+            $row['last_name'],
+            $row['profile_image_url'],
+            $row['role'],
+            $row['plan_id'] ? (int)$row['plan_id'] : null,
+            $row['bio'],
+            $row['specializations'],
+            (int)$row['is_active'],
+            $row['phone']
+        );
+    }
+
+    public function save(PDO $db): bool
     {
         $stmt = $db->prepare('
-        UPDATE User SET first_name = ?, last_name = ?
-        WHERE id = ?
-      ');
-
-        $stmt->execute(array($this->firstName, $this->lastName, $this->id));
+            UPDATE User SET first_name = ?, last_name = ?, email = ?, phone = ?, profile_image_url = ? 
+            WHERE id = ?
+        ');
+        return $stmt->execute([
+            $this->firstName,
+            $this->lastName,
+            $this->email,
+            $this->phone,
+            $this->profile_image_url,
+            $this->id
+        ]);
     }
 
     static function getNamesTrainers(PDO $db): array
