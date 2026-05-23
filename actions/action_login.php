@@ -1,0 +1,35 @@
+<?php
+declare(strict_types = 1);
+session_start();
+
+require_once(__DIR__ . '/../database/connection.db.php');
+require_once(__DIR__ . '/../database/user.class.php');
+
+if (isset($_SESSION['user_id'])) {
+    header("Location: ../profile.php");
+    exit();
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    try {
+        $db = getDatabaseConnection();
+        $username = $_POST['username'];
+        $password = $_POST['password'];
+
+        $user = User::login($db, $username, $password);
+
+        if ($user) {
+            $_SESSION['user_id'] = $user->id;
+            header("Location: ../profile.php");
+            exit();
+        } else {
+            $_SESSION['erro_login'] = "Username ou Password incorretos!";
+        }
+    } catch (PDOException $e) {
+        $_SESSION['erro_login'] = "Erro de ligação à base de dados.";
+    }
+}
+
+header("Location: ../login.php");
+exit();
+?>
