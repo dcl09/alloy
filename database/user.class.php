@@ -28,7 +28,7 @@ class User
         ?int $plan_id,
         ?string $bio,
         ?string $specializations,
-        int $is_active = 1,
+        int $is_active,
         string $phone
     ) {
         $this->id = $id;
@@ -132,8 +132,6 @@ class User
         return $stmt->fetchAll();
     }
 
-
-    // previous function is confusing to use and unintelligible
     static function getTrainersInfos(PDO $db): array
     {
         $stmt = $db->query('SELECT CASE 
