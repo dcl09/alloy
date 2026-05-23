@@ -1,5 +1,5 @@
 <?php
-function output_profile(User $user, string $mensagem_sucesso) { ?>
+function output_profile(User $user, string $mensagem_sucesso, array $menu_items) { ?>
     <main class="main-content pt-header flex flex-1 container">
       <div class="profile-wrapper">
 
@@ -16,10 +16,13 @@ function output_profile(User $user, string $mensagem_sucesso) { ?>
 
           <nav class="sidebar-nav">
             <ul>
-              <li class="active"><a href="profile.php">Visão Geral</a></li>
-              <li><a href="horarios.php">Horários</a></li>
-              <li><a href="treinadores.php">Treinadores</a></li>
-              <li><a href="definicoes.php">Definições</a></li>
+              <?php foreach ($menu_items as $item) { ?>
+                <li class="<?= $item['active'] ? 'active' : '' ?>">
+                  <a href="<?= htmlspecialchars($item['link']) ?>">
+                    <?= htmlspecialchars($item['label']) ?>
+                  </a>
+                </li>
+              <?php } ?>
             </ul>
           </nav>
 

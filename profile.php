@@ -25,7 +25,14 @@
       unset($_SESSION['mensagem_sucesso']);
   }
 
+  $menu_items = [
+      ['label' => 'Visão Geral', 'link' => 'profile.php', 'active' => true],
+      ['label' => 'Horários', 'link' => 'horarios.php', 'active' => false],
+      ['label' => 'Treinadores', 'link' => 'treinadores.php', 'active' => false],
+      ['label' => 'Definições', 'link' => 'definicoes.php', 'active' => false]
+  ];
+
   output_header('Profile', 'profile', ['/css/pages/profile.css']);
-  output_profile($user, $mensagem_sucesso);
+  output_profile($user, $mensagem_sucesso, $menu_items);
   output_footer();
 ?>
