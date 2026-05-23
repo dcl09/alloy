@@ -71,7 +71,8 @@ function output_footer()
           <h3 class="footer-title">Explore</h3>
           <ul>
             <li><a href="#">Gyms</a></li>
-            <li><a href="classes.html">Group Classes</a></li>
+            <li><a href="classes.php">Group Classes</a></li>
+            <li><a href="trainers.php">Trainers</a></li>
           </ul>
         </nav>
 
