@@ -131,4 +131,18 @@ class User
                             FROM User as u WHERE role = "Trainer"');
         return $stmt->fetchAll();
     }
+
+
+    // previous function is confusing to use and unintelligible
+    static function getTrainersInfos(PDO $db): array
+    {
+        $stmt = $db->query('SELECT CASE 
+                                WHEN u.last_name IS NULL THEN u.first_name
+                                ELSE u.first_name || " " || u.last_name  
+                            END AS trainer_name, bio AS trainer_bio
+                            FROM User as u WHERE role = "Trainer"');
+        return $stmt->fetchAll();
+    }
+
+
 }

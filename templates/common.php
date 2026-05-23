@@ -37,6 +37,7 @@ function output_header(string $title, string $active, array $css_extra = [])
         <div class="main-nav">
           <a href="/index.php" <?= ($active === 'home') ? 'class="active"' : '' ?>>Home</a>
           <a href="/classes.php" <?= ($active === 'classes') ? 'class="active"' : '' ?>>Group Classes</a>
+          <a href="/trainers.php" <?= ($active === 'trainers') ? 'class="active"' : '' ?>>Trainers</a>
         </div>
 
         <div class="header-actions">

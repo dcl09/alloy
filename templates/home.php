@@ -147,7 +147,7 @@ function output_inspo() {
 // what happens when review number explodes? check styling or add limit
 function output_testimonials($db) {
     // fetch proper name, rating (0-5 stars), comment and creation date
-    $stmt = $db->prepare("SELECT name, rating, comment, created_at FROM Review JOIN User ON Review.user_id = User.id");
+    $stmt = $db->prepare("SELECT first_name, last_name, rating, comment, created_at FROM Review JOIN User ON Review.user_id = User.id");
     $stmt->execute();
     $reviews = $stmt->fetchAll();
     ?>
@@ -184,7 +184,7 @@ function output_testimonials($db) {
               <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-surface-high"></div>
                 <div>
-                  <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["name"], ENT_QUOTES, 'UTF-8'); ?></p>
+                  <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["first_name"], ENT_QUOTES, 'UTF-8'); ?> <?php echo htmlspecialchars($review["last_name"], ENT_QUOTES, 'UTF-8'); ?></p>
                   <p class="text-xs text-on-surface-variant">Member</p>
                 </div>
               </div>
