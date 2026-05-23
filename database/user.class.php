@@ -84,11 +84,15 @@ class User
 
     public static function login(PDO $db, string $username, string $password): ?User
     {
-        $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND password = ? AND is_active = 1');
-        $stmt->execute([$username, $password]);
+        $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND is_active = 1');
+        $stmt->execute([$username]);
         $row = $stmt->fetch();
 
         if (!$row) return null;
+
+        if (!password_verify($password, $row['password'])) {
+            return null;
+        }
 
         return new self(
             (int)$row['id'],

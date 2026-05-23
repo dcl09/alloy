@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = User::login($db, $username, $password);
 
         if ($user) {
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $user->id;
             header("Location: ../profile.php");
             exit();
