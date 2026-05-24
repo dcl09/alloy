@@ -1,4 +1,28 @@
 <?php
+
+function render_profile_fields(array $campos, User $user) {
+  foreach ($campos as $campo) {
+    $nomeForm = $campo['name'];
+    $propObjeto = $campo['property'];
+        
+        $valorAtual = ($campo['type'] !== 'file' && $propObjeto) ? $user->$propObjeto : '';
+        ?>
+        
+        <div class="flex flex-col gap-2 <?= $campo['type'] === 'textarea' ? 'col-span-full' : '' ?>">
+          <label class="form-label" for="<?= $nomeForm ?>"><?= $campo['label'] ?></label>
+            
+          <?php if ($campo['type'] === 'textarea'): ?>
+            <textarea id="<?= $nomeForm ?>" name="<?= $nomeForm ?>" class="input-base w-full" rows="4" style="resize: none;"><?= htmlspecialchars((string)$valorAtual) ?></textarea>
+            <?php elseif ($campo['type'] === 'file'): ?>
+              <input type="file" id="<?= $nomeForm ?>" name="<?= $nomeForm ?>" class="input-base w-full" accept="image/*" style="padding: 6px;">
+            <?php else: ?>
+              <input type="<?= $campo['type'] ?>" id="<?= $nomeForm ?>" name="<?= $nomeForm ?>" value="<?= htmlspecialchars((string)$valorAtual) ?>" class="input-base w-full" <?= $campo['required'] ? 'required' : '' ?>>
+          <?php endif; ?>
+        </div>
+        
+    <?php }
+}
+
 function output_profile(User $user, string $mensagem_sucesso, array $menu_items) { ?>
     <main class="main-content pt-header flex flex-1 container">
       <div class="profile-wrapper">
@@ -10,7 +34,7 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
               <?php echo $user->getFullName(); ?>
             </h3>
             <p class="sidebar-plan">
-              <?php echo $user->plan_id ? "PLANO ATIVO" : 'SEM PLANO'; ?>
+              <?php echo $user->role === 'Trainer' ? 'TREINADOR' : ($user->plan_id ? "PLANO ATIVO" : 'SEM PLANO'); ?>
             </p>
           </div>
 
@@ -49,7 +73,7 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
 
           <div class="profile-grid">
             
-            <article class="card p-6">
+            <section class="card p-6">
               <h2 class="text-lg font-bold text-on-surface mb-6">Informações Pessoais</h2>
 
               <?php if (!empty($mensagem_sucesso)): ?>
@@ -60,31 +84,20 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
               <?php endif; ?>
 
               <form method="POST" action="actions/action_edit_profile.php" enctype="multipart/form-data">
+                <input type="hidden" name="pagina_origem" value="profile.php">
+
                 <div class="info-grid">
-                  <div class="flex flex-col gap-2">
-                    <label class="form-label" for="first_name">Primeiro Nome</label>
-                    <input type="text" id="first_name" name="first_name" value="<?php echo $user->firstName; ?>" class="input-base w-full" required>
-                  </div>
+                  <?php
+                  $camposFormulario = [
+                    ['name' => 'first_name',  'property' => 'firstName', 'label' => 'Primeiro Nome',          'type' => 'text',  'required' => true],
+                    ['name' => 'last_name',   'property' => 'lastName',  'label' => 'Apelido',                'type' => 'text',  'required' => false],
+                    ['name' => 'email',       'property' => 'email',     'label' => 'Email',                  'type' => 'email', 'required' => true],
+                    ['name' => 'phone',       'property' => 'phone',     'label' => 'Número de Telémovel',    'type' => 'text',  'required' => false],
+                    ['name' => 'foto_perfil', 'property' => null,        'label' => 'Alterar Foto de Perfil', 'type' => 'file',  'required' => false]
+                  ];
 
-                  <div class="flex flex-col gap-2">
-                    <label class="form-label" for="last_name">Apelido</label>
-                    <input type="text" id="last_name" name="last_name" value="<?php echo $user->lastName ?? ''; ?>" class="input-base w-full">
-                  </div>
-
-                  <div class="flex flex-col gap-2">
-                    <label class="form-label" for="email">Email</label>
-                    <input type="email" id="email" name="email" value="<?php echo $user->email; ?>" class="input-base w-full" required>
-                  </div>
-
-                  <div class="flex flex-col gap-2">
-                    <label class="form-label" for="phone">Número de Telémovel</label>
-                    <input type="text" id="phone" name="phone" value="<?php echo $user->phone; ?>" class="input-base w-full">
-                  </div>
-
-                  <div class="flex flex-col gap-2">
-                    <label class="form-label" for="foto_perfil">Alterar Foto de Perfil</label>
-                    <input type="file" id="foto_perfil" name="foto_perfil" class="input-base w-full" accept="image/*" style="padding: 6px;">
-                  </div>
+                  render_profile_fields($camposFormulario, $user);
+                  ?>
                 </div>
 
                 <div class="flex gap-4 justify-end mt-4">
@@ -92,11 +105,11 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
                   <button type="submit" class="btn btn-neutral btn-md">Guardar</button>
                 </div>
               </form>
-            </article>
+            </section>
 
             <div class="profile-grid-right">
               
-              <article class="card p-6">
+              <section class="card p-6">
                 <h2 class="text-lg font-bold text-on-surface mb-6">Máquinas em uso</h2>
 
                 <div class="list-item-split">
@@ -113,7 +126,7 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
                   <span class="text-muted">Bancos</span>
                   <strong class="text-tertiary">Z/10 Livres</strong>
                 </div>
-              </article>
+              </section>
 
               <div class="card-bordered-center">
                 <small class="text-sm font-semibold text-on-surface">Precisas de ajuda com o teu plano?</small>
@@ -122,7 +135,7 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
 
             </div>
 
-            <article class="card p-6 profile-grid-full">
+            <section class="card p-6 profile-grid-full">
               <h2 class="text-lg font-bold text-on-surface mb-6">Próximas Aulas</h2>
 
               <div class="list-item-split items-center">
@@ -151,7 +164,7 @@ function output_profile(User $user, string $mensagem_sucesso, array $menu_items)
                 <div class="text-on-surface">Dia, Hora</div>
                 <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
               </div>
-            </article>
+            </section>
 
           </div>
         </section>
