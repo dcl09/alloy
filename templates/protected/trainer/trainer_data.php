@@ -1,5 +1,5 @@
 <?php
-require_once(__DIR__ . '/templates/components/form_helpers.php');
+require_once(__DIR__ . '/../../components/form_helpers.php');
 function output_trainer_data(User $user, string $mensagem_sucesso)
 { ?>
   <header class="flex justify-between items-end mb-8">
