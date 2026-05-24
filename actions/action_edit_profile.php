@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $extensoes_permitidas = ['jpg', 'jpeg', 'png', 'gif'];
             if (in_array($extensao, $extensoes_permitidas)) {
-                
+
                 if (!is_dir('../img/uploads')) {
                     mkdir('../img/uploads', 0777, true);
                 }
@@ -69,10 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $pagina_destino = 'profile.php';
 
-if (isset($_POST['pagina_origem'])) {
-    $pagina_destino = $_POST['pagina_origem'];
+if (!empty($_POST['current_tab'])) {
+    $pagina_destino .= '?tab=' . urlencode($_POST['current_tab']);
 }
 
-header("Location: ../" . $pagina_destino);
+header("Location: ../protected_pages/" . $pagina_destino);
 exit();
-?>

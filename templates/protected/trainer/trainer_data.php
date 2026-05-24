@@ -21,8 +21,8 @@ function output_trainer_data(User $user, string $mensagem_sucesso)
         </p>
       <?php endif; ?>
 
-      <form method="POST" action="actions/action_edit_profile.php">
-        <input type="hidden" name="pagina_origem" value="trainer_data.php">
+      <form method="POST" action="../actions/action_edit_profile.php">
+        <input type="hidden" name="current_tab" value="profile">
 
         <div class="info-grid">
           <?php
