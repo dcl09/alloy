@@ -104,15 +104,6 @@
   border: 1px solid var(--outline-variant);
 }
 
-.mobile-menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--on-surface);
-  cursor: pointer;
-  padding: var(--space-2);
-}
-
 @media (max-width: 1024px) {
   .mobile-menu-toggle {
     display: block;
