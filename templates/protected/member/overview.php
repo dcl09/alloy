@@ -26,7 +26,8 @@ function output_member_overview(User $user, string $mensagem_sucesso)
                 </p>
             <?php endif; ?>
 
-            <form method="POST" action="actions/action_edit_profile.php" enctype="multipart/form-data">
+            <form method="POST" action="/actions/action_edit_profile.php" enctype="multipart/form-data">
+                <input type="hidden" name="current_tab" value="overview">
                 <div class="info-grid">
                     <div class="flex flex-col gap-2">
                         <label class="form-label" for="first_name">Primeiro Nome</label>
