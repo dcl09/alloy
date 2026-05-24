@@ -40,7 +40,8 @@ $role_menus = [
     'Trainer' => [
         'overview' => ['label' => 'Overview', 'file' => 'trainer/overview.php', 'function' => 'output_trainer_overview'],
         'my_students' => ['label' => 'My Students', 'file' => 'trainer/my_students.php', 'function' => 'output_trainer_my_students'],
-        'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_trainer_settings']
+        'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_trainer_settings'],
+        'profile' => ['label' => 'Profile', 'file' => 'trainer/trainer_data.php', 'function' => 'output_trainer_data', 'controller' => TrainerDataController::class]
     ],
     'Admin' => [
         'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],

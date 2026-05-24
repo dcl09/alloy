@@ -16,10 +16,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = User::getById($db, $id_logado);
 
     if ($user !== null) {
-        $user->firstName = $_POST['first_name'];
-        $user->lastName = !empty($_POST['last_name']) ? $_POST['last_name'] : null;
-        $user->email = $_POST['email'];
-        $user->phone = $_POST['phone'];
+        if (isset($_POST['first_name'])) {
+            $user->firstName = $_POST['first_name'];
+        }
+
+        if (isset($_POST['last_name'])) {
+            $user->lastName = !empty($_POST['last_name']) ? $_POST['last_name'] : null;
+        }
+
+        if (isset($_POST['email'])) {
+            $user->email = $_POST['email'];
+        }
+
+        if (isset($_POST['phone'])) {
+            $user->phone = $_POST['phone'];
+        }
+
+        if (isset($_POST['bio'])) {
+            $user->bio = !empty($_POST['bio']) ? $_POST['bio'] : null;
+        }
+
+        if (isset($_POST['specializations'])) {
+            $user->specializations = !empty($_POST['specializations']) ? $_POST['specializations'] : null;
+        }
 
         if (isset($_FILES['foto_perfil']) && $_FILES['foto_perfil']['error'] === UPLOAD_ERR_OK) {
             $ficheiro_temporario = $_FILES['foto_perfil']['tmp_name'];
@@ -48,6 +67,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-header("Location: ../profile.php");
+$pagina_destino = 'profile.php';
+
+if (isset($_POST['pagina_origem'])) {
+    $pagina_destino = $_POST['pagina_origem'];
+}
+
+header("Location: ../" . $pagina_destino);
 exit();
 ?>
