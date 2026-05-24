@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+
+declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/../database/connection.db.php');
@@ -21,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user) {
             session_regenerate_id(true);
             $_SESSION['user_id'] = $user->id;
-            header("Location: ../profile.php");
+            header("Location: ../protected_pages/profile.php");
             exit();
         } else {
             $_SESSION['erro_login'] = "Username ou Password incorretos!";
@@ -33,4 +34,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 header("Location: ../login.php");
 exit();
-?>

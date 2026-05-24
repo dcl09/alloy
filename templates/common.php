@@ -32,7 +32,7 @@ function output_header(string $title, string $active, array $css_extra = [])
   <body>
     <nav class="main-header">
       <div class="header-container">
-        <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+        <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Open Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
         <a href="/index.php" class="logo">GYM</a>
@@ -45,7 +45,7 @@ function output_header(string $title, string $active, array $css_extra = [])
 
         <div class="header-actions">
           <?php if ($is_logged_in): ?>
-            <a href="profile.php" class="btn btn-primary btn-sm">Private Area</a>
+            <a href="/protected_pages/profile.php" class="btn btn-primary btn-sm">Private Area</a>
             <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
           <?php else: ?>
             <a href="/login.php" class="btn btn-ghost btn-sm">Login</a>
@@ -98,4 +98,3 @@ function output_footer()
   </html>
 <?php
 }
-?>

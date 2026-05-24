@@ -5,9 +5,9 @@ declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/templates/common.php');
-require_once(__DIR__ . '/templates/classes_header.php');
-require_once(__DIR__ . '/templates/filter.php');
-require_once(__DIR__ . '/templates/classes_card.php');
+require_once(__DIR__ . '/templates/public/classes.php');
+require_once(__DIR__ . '/templates/components/filter.php');
+require_once(__DIR__ . '/templates/components/classes_card.php');
 require_once(__DIR__ . '/database/connection.db.php');
 require_once(__DIR__ . '/database/scheduled_class.class.php');
 require_once(__DIR__ . '/database/user.class.php');

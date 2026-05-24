@@ -5,8 +5,8 @@ declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/templates/common.php');
-require_once(__DIR__ . '/templates/trainers_header.php');
-require_once(__DIR__ . '/templates/trainers_card.php');
+require_once(__DIR__ . '/templates/public/trainers.php');
+require_once(__DIR__ . '/templates/components/trainers_card.php');
 require_once(__DIR__ . '/database/connection.db.php');
 require_once(__DIR__ . '/database/user.class.php');
 

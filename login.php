@@ -1,22 +1,22 @@
 <?php
-  declare(strict_types = 1);
-  session_start();
 
-  if (isset($_SESSION['user_id'])) {
-      header("Location: profile.php");
-      exit();
-  }
+declare(strict_types=1);
+session_start();
 
-  require_once(__DIR__ . '/templates/common.php');
-  require_once(__DIR__ . '/templates/login.php');
+if (isset($_SESSION['user_id'])) {
+    header("Location: profile.php");
+    exit();
+}
 
-  $erro = "";
-  if (isset($_SESSION['erro_login'])) {
-      $erro = $_SESSION['erro_login'];
-      unset($_SESSION['erro_login']);
-  }
+require_once(__DIR__ . '/templates/common.php');
+require_once(__DIR__ . '/templates/public/login.php');
 
-  output_header('Login', 'login', ['css/pages/login.css']);
-  output_login($erro);
-  output_footer();
-?>
+$erro = "";
+if (isset($_SESSION['erro_login'])) {
+    $erro = $_SESSION['erro_login'];
+    unset($_SESSION['erro_login']);
+}
+
+output_header('Login', 'login', ['css/pages/login.css']);
+output_login($erro);
+output_footer();

@@ -1,5 +1,6 @@
 <?php
-function output_login(?string $erro) { ?>
+function output_login(?string $erro)
+{ ?>
   <main class="main-content pt-header flex flex-1 items-center justify-center container">
     <div class="w-full max-w-lg">
 
@@ -38,4 +39,4 @@ function output_login(?string $erro) { ?>
 
     </div>
   </main>
-<?php } ?>
+<?php }
