@@ -110,6 +110,14 @@ class User
         );
     }
 
+    public static function register(PDO $db, string $username, string $email, string $password, string $firstName, ?string $lastName, string $phone): bool 
+    {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $db->prepare('INSERT INTO User (username, email, password, first_name, last_name, phone, role, is_active) VALUES (?, ?, ?, ?, ?, ?, "Member", 1)');
+        return $stmt->execute([$username, $email, $hashedPassword, $firstName, $lastName, $phone]);
+    }
+
     public function save(PDO $db): bool
     {
         $stmt = $db->prepare('

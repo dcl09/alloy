@@ -8,7 +8,7 @@ function output_login(?string $erro) { ?>
         <p class="text-sm text-muted mb-8">Insere os teus dados para aceder à tua Área Privada</p>
 
         <?php if (!empty($erro)): ?>
-          <div class="error-message flex items-center gap-2">
+          <div class="error-message flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
             <?= htmlspecialchars($erro); ?>
           </div>
@@ -19,12 +19,12 @@ function output_login(?string $erro) { ?>
 
             <div class="flex flex-col gap-2">
               <label class="form-label" for="username">Username</label>
-              <input type="text" name="username" id="username" placeholder="Ex: admin" class="input-base w-full" required>
+              <input type="text" name="username" id="username" class="input-base w-full" required>
             </div>
 
             <div class="flex flex-col gap-2">
               <label class="form-label" for="password">Password</label>
-              <input type="password" name="password" id="password" placeholder="••••••••" class="input-base w-full" required>
+              <input type="password" name="password" id="password" class="input-base w-full" required>
             </div>
 
           </div>
