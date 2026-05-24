@@ -32,6 +32,9 @@ function output_header(string $title, string $active, array $css_extra = [])
   <body>
     <nav class="main-header">
       <div class="header-container">
+        <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
         <a href="/index.php" class="logo">GYM</a>
 
         <div class="main-nav">
