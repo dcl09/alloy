@@ -121,7 +121,7 @@ class User
     public function save(PDO $db): bool
     {
         $stmt = $db->prepare('
-            UPDATE User SET first_name = ?, last_name = ?, email = ?, phone = ?, profile_image_url = ? 
+            UPDATE User SET first_name = ?, last_name = ?, email = ?, phone = ?, profile_image_url = ?, bio = ?, specializations = ?
             WHERE id = ?
         ');
         return $stmt->execute([
@@ -130,6 +130,8 @@ class User
             $this->email,
             $this->phone,
             $this->profile_image_url,
+            $this->bio,
+            $this->specializations,
             $this->id
         ]);
     }
