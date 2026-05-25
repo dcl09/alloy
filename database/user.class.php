@@ -81,7 +81,7 @@ class User
             $row['phone']
         );
     }
-
+                    
     public static function login(PDO $db, string $username, string $password): ?User
     {
         $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND is_active = 1');

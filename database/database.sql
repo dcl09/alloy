@@ -44,7 +44,7 @@ CREATE TABLE Gym (
     name TEXT NOT NULL,
     location TEXT NOT NULL
 );
-
+    
 -- Catálogo de Aulas
 CREATE TABLE Gym_Class (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
