@@ -329,3 +329,30 @@
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+/* Filters */
+
+.filter-section {
+  background-color: var(--surface-container-low);
+  border-radius: var(--border-radius);
+  padding: var(--space-6);
+  margin-bottom: var(--space-12);
+  border: 1px solid var(--outline-variant);
+}
+.filter-action {
+  display: flex;
+  align-items: flex-end;
+}
+.filter-action .btn {
+  width: 100%;
+  font-size: 0.875rem;
+  padding-top: 0.75em;
+  padding-bottom: 0.75em;
+  line-height: 1.5;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--space-6);
+}
