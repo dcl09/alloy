@@ -31,7 +31,7 @@ if (isset($_SESSION['mensagem_sucesso'])) {
 $role_menus = [
     'Member' => [
         'overview' => ['label' => 'Overview', 'file' => 'member/overview.php', 'function' => 'output_member_overview', 'controller' => MemberOverviewController::class],
-        'class_booking'  => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking'],
+        'class_booking'  => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking', 'controller' => ClassBookingController::class],
         'my_bookings'  => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings'],
         'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment'],
         'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes'],
