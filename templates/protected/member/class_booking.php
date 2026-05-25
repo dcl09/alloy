@@ -3,27 +3,10 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../../components/filter.php');
+require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_member_class_booking(array $activities_options, array $instructors_options)
+function output_member_class_booking(array $filter_items, string $title, string $subtitle)
 {
-    $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-
-    $filter_items = [
-        [
-            'label' => 'Activity',
-            'name' => 'activity',
-            'options' => $activities_options
-        ],
-        [
-            'label' => 'Instructor',
-            'name' => 'instructor',
-            'options' => $instructors_options
-        ],
-        [
-            'label' => 'Day of the Week',
-            'name' => 'day',
-            'options' => $days
-        ]
-    ];
+    ouput_profile_title($title, $subtitle);
     output_filter($filter_items);
 }

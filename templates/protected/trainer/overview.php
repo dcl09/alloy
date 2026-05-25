@@ -1,19 +1,11 @@
 <?php
-function output_trainer_overview(User $user, string $mensagem_sucesso)
+require_once(__DIR__ . '/../../components/profile_titles.php');
+
+function output_trainer_overview(User $user, string $mensagem_sucesso, string $title, string $subtitle)
 {
+    ouput_profile_title($title, $subtitle, true);
+
 ?>
-    <header class="flex justify-between items-end mb-8">
-        <div>
-            <span class="text-xs uppercase text-muted">Visão Geral</span>
-            <h1 class="text-xl font-bold text-on-surface">Painel de Controlo</h1>
-        </div>
-
-        <div class="widget-highlight">
-            <small class="block text-xs uppercase text-muted">Proxima Aula</small>
-            <strong class="text-base text-on-surface">AB:CD</strong>
-        </div>
-    </header>
-
     <div class="profile-grid">
 
         <article class="card p-6">

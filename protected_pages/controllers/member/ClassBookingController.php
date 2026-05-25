@@ -12,6 +12,9 @@ class ClassBookingController implements ProfileTabController
 {
     public function getTemplateArgs(PDO $db, User $user): array
     {
+        $title = 'Book classes';
+        $subtitle = 'Class Schedule';
+
         $all_gym_classes = ScheduledClass::getUpcomingClasses($db);
         $trainers_names = User::getNamesTrainers($db);
 
@@ -26,6 +29,26 @@ class ClassBookingController implements ProfileTabController
         foreach ($trainers_names as $row) {
             $instructors_options[] = $row['trainer_name'];
         }
-        return [$activities_options, $instructors_options];
+
+        $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+        $filter_items = [
+            [
+                'label' => 'Activity',
+                'name' => 'activity',
+                'options' => $activities_options
+            ],
+            [
+                'label' => 'Instructor',
+                'name' => 'instructor',
+                'options' => $instructors_options
+            ],
+            [
+                'label' => 'Day of the Week',
+                'name' => 'day',
+                'options' => $days
+            ]
+        ];
+        return [$filter_items, $title, $subtitle];
     }
 }
