@@ -75,6 +75,8 @@
   background-color: var(--surface-container-lowest);
   padding: var(--space-12) var(--space-8) 0;
   border-top: 1px solid var(--outline-variant);
+  width: 100%;
+  margin-top: auto;
 }
 
 .footer-container {
@@ -151,6 +153,7 @@
 
 .main-content {
   flex: 1;
+  padding-bottom: var(--space-16);
 }
 
 .mobile-menu-toggle {

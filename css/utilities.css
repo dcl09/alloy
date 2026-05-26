@@ -180,6 +180,10 @@
   grid-column: span 2;
 }
 
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
 /*  Widths/max-width/sizing  */
 .w-full {
   width: 100%;
@@ -197,6 +201,10 @@
   max-width: 48rem;
 }
 
+.min-h-empty {
+  min-height: 40vh;
+}
+
 /*  Typography  */
 .text-xs {
   font-size: 0.75rem;
@@ -212,6 +220,9 @@
 }
 .text-xl {
   font-size: 1.5rem;
+}
+.text-3xl {
+  font-size: 3rem;
 }
 .font-light {
   font-weight: 300;
