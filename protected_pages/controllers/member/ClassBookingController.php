@@ -33,7 +33,7 @@ class ClassBookingController implements ProfileTabController
             $instructors_options[] = $row['trainer_name'];
         }
 
-        $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        $days = ['Any Day', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
         $filter_items = [
             [

@@ -27,6 +27,7 @@ function output_header(string $title, string $active, array $css_extra = [])
     <?php foreach ($css_extra as $css) { ?>
       <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>" />
     <?php } ?>
+    <script src="/js/main.js" defer></script>
   </head>
 
   <body>

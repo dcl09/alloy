@@ -29,7 +29,7 @@ foreach ($trainers_names as $row) {
     $instructors_options[] = $row['trainer_name'];
 }
 
-$days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+$days = ['Any Day', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 $filter_items = [
     [
@@ -53,4 +53,5 @@ output_header('Classes', 'classes', ['/css/pages/classes.css']);
 output_classes_header();
 output_filter($filter_items);
 output_classes_cards($all_gym_classes);
+echo '</main>';
 output_footer();
