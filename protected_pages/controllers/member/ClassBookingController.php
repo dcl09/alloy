@@ -16,10 +16,10 @@ class ClassBookingController implements ProfileTabController
         $title = 'Book classes';
         $subtitle = 'Class Schedule';
 
-        // Filters
-
         $all_gym_classes = ScheduledClass::getUpcomingClasses($db);
         $trainers_names = User::getNamesTrainers($db);
+
+        // Filters
 
         $activities_options = ["All Classes"];
         foreach ($all_gym_classes as $scheduled_class) {
@@ -55,12 +55,8 @@ class ClassBookingController implements ProfileTabController
 
         // Cards
 
-        $all_gym_classes = ScheduledClass::getUpcomingClasses($db);
-
-        $enrollment_counts = Enrollment::getEnrollmentCounts($db);
-
         $my_booked_ids = Enrollment::getUserBookedClassIds($db, (int)$_SESSION['user_id']);
 
-        return [$filter_items, $title, $subtitle, $all_gym_classes, $enrollment_counts, $my_booked_ids];
+        return [$filter_items, $title, $subtitle, $all_gym_classes, $my_booked_ids];
     }
 }

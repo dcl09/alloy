@@ -3,17 +3,13 @@ function output_classes_cards(
     array $scheduled_classes,
     bool $show_actions = false,
     array $user_booked_classes = [],
-    array $enrollment_counts = []
 ) {
 ?>
     <div class="classes-grid">
         <?php
         foreach ($scheduled_classes as $class) {
             $is_enrolled = in_array($class->id, $user_booked_classes);
-
-            $current_enrolled = $enrollment_counts[$class->id] ?? 0;
-
-            output_class_card($class, $show_actions, $is_enrolled, $current_enrolled);
+            output_class_card($class, $show_actions, $is_enrolled, $class->current_enrolled);
         }
         if (!$show_actions) { ?>
             <div class="card-ad shadow">

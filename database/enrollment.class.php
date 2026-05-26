@@ -24,24 +24,6 @@ class Enrollment
         $this->created_at = $created_at;
     }
 
-    // Número de inscritos por aula
-    public static function getEnrollmentCounts(PDO $db): array
-    {
-        $query = "SELECT class_schedule_id, COUNT(*) as total 
-                  FROM Enrollment 
-                  WHERE status = 'Enrolled' 
-                  GROUP BY class_schedule_id";
-
-        $stmt = $db->query($query);
-        $counts = [];
-
-        while ($row = $stmt->fetch()) {
-            $counts[(int)$row['class_schedule_id']] = (int)$row['total'];
-        }
-
-        return $counts;
-    }
-
     // Ids das aulas onde user está inscrito
     public static function getUserBookedClassIds(PDO $db, int $userId): array
     {
