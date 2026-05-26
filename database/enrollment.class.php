@@ -67,4 +67,12 @@ class Enrollment
         $stmt = $db->prepare($query);
         return $stmt->execute([$userId, $classScheduleId]);
     }
+
+    // Cancelar inscrição
+    public static function deleteEnrollment(PDO $db, int $userId, int $classScheduleId): bool
+    {
+        $query = "DELETE FROM Enrollment WHERE user_id = ? AND class_schedule_id = ?";
+        $stmt = $db->prepare($query);
+        return $stmt->execute([$userId, $classScheduleId]);
+    }
 }
