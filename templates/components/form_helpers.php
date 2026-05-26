@@ -8,7 +8,7 @@ function render_profile_fields(array $campos, User $user)
         $valorAtual = ($campo['type'] !== 'file' && $propObjeto) ? $user->$propObjeto : '';
 ?>
 
-        <div class="flex flex-col gap-2 <?= $campo['type'] === 'textarea' ? 'col-span-full' : '' ?>">
+        <div class="flex flex-col gap-2 <?= $campo['type'] === 'textarea' ? 'col-span-2' : '' ?>">
             <label class="form-label" for="<?= $nomeForm ?>"><?= $campo['label'] ?></label>
 
             <?php if ($campo['type'] === 'textarea'): ?>
