@@ -56,12 +56,17 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
 
                         <div class="flex gap-2">
                             <button type="button" class="btn btn-ghost btn-sm">Editar</button>
-                            
-                            <?php if ($u->is_active === 1): ?>
-                                <button type="button" class="btn btn-danger btn-sm">Desativar</button>
-                            <?php else: ?>
-                                <button type="button" class="btn btn-neutral btn-sm">Ativar</button>
-                            <?php endif; ?>
+
+                            <form method="POST" action="../actions/action_admin_toggle_activate.php">
+                                <input type="hidden" name="user_id" value="<?= $u->id; ?>">
+                                <input type="hidden" name="current_status" value="<?= $u->is_active; ?>">
+
+                                <?php if ($u->is_active === 1): ?>
+                                    <button type="submit" class="btn btn-danger btn-sm">Desativar</button>
+                                <?php else: ?>
+                                    <button type="submit" class="submit btn btn-neutral btn-sm">Ativar</button>
+                                <?php endif; ?>
+                            </form>
                         </div>
 
                     </div>

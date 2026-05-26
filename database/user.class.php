@@ -180,4 +180,12 @@ class User
 
         return $users;
     }
+
+    public static function toggleActive(PDO $db, int $id, int $current_status): bool
+    {
+        $new_status = ($current_status === 1) ? 0 : 1;
+
+        $stmt = $db->prepare('UPDATE User SET is_active = ? WHERE id = ?');
+        return $stmt->execute([$new_status, $id]);
+    }
 }
