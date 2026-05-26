@@ -130,59 +130,36 @@ function output_inspo()
 <?php
 }
 
-// TODO: polish
-// what happens when review number explodes? check styling or add limit
-function output_testimonials($db)
-{
-    // fetch proper name, rating (0-5 stars), comment and creation date
-    $stmt = $db->prepare("SELECT first_name, last_name, rating, comment, created_at FROM Review JOIN User ON Review.user_id = User.id");
+function output_testimonials($db) {
+    $stmt = $db->prepare("SELECT u.first_name, u.last_name, r.rating, r.comment, r.created_at, gc.name AS class_name FROM Review r JOIN User u ON r.user_id = u.id JOIN Gym_Class gc ON r.gym_class_id = gc.id");
     $stmt->execute();
     $reviews = $stmt->fetchAll();
 ?>
-
-    <section class="testimonials-section container">
-        <h2 class="text-title-lg mb-12 text-on-surface">GYM Members</h2>
-        <div class="testimonials-grid">
-            <?php
-            foreach ($reviews as $review) {
-            ?>
-                <article class="testimonial-card">
-                    <div class="flex gap-1">
-
-                        <?php
-                        // fetch and draw stars
-                        for ($x = 0; $x < $review["rating"]; $x++) {
-                        ?>
-                            <span
-                                class="material-symbols-outlined text-tertiary"
-                                style="font-variation-settings: 'FILL' 1"
-                                aria-hidden="true">star
-                            </span>
-                        <?php
-                        }
-                        ?>
-
-                    </div>
-
-                    <blockquote class="text-lg font-medium italic text-on-surface">
-                        <?php echo htmlspecialchars($review["comment"], ENT_QUOTES, 'UTF-8'); ?>
-                    </blockquote>
-
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-surface-high"></div>
-                        <div>
-                            <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["first_name"], ENT_QUOTES, 'UTF-8'); ?> <?php echo htmlspecialchars($review["last_name"], ENT_QUOTES, 'UTF-8'); ?></p>
-                            <p class="text-xs text-on-surface-variant">Member</p>
-                        </div>
-                    </div>
-                </article>
-            <?php
-            }
-            ?>
-        </div>
-    </section>
-<?php
-}
+<section class="testimonials-section container">
+    <h2 class="text-title-lg mb-12 text-on-surface">GYM Members</h2>
+    <div class="testimonials-grid">
+        <?php foreach ($reviews as $review) { ?>
+        <article class="testimonial-card">
+            <div class="flex gap-1">
+                <?php for ($x = 0; $x < $review["rating"]; $x++) { ?>
+                <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1" aria-hidden="true">star</span>
+                <?php } ?>
+            </div>
+            <blockquote class="text-lg font-medium italic text-on-surface">
+                <?php echo htmlspecialchars($review["comment"], ENT_QUOTES, 'UTF-8'); ?>
+            </blockquote>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-surface-high"></div>
+                <div>
+                    <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["first_name"], ENT_QUOTES, 'UTF-8'); ?> <?php echo htmlspecialchars($review["last_name"], ENT_QUOTES, 'UTF-8'); ?></p>
+                    <p class="text-xs text-on-surface-variant">Review of <?php echo htmlspecialchars($review["class_name"], ENT_QUOTES, 'UTF-8'); ?></p>
+                </div>
+            </div>
+        </article>
+        <?php } ?>
+    </div>
+</section>
+<?php }
 // TODO: fetch images from DB
 function output_gallery()
 {
@@ -282,3 +259,6 @@ function output_services()
     </section>
 <?php
 }
+
+
+
