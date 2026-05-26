@@ -18,7 +18,7 @@ function output_change_password($user) { ?>
       </div>
     <?php endif; ?>
 
-    <form method="POST" action="actions/action_change_password.php">
+    <form method="POST" action="../actions/action_change_password.php">
       <input type="hidden" name="pagina_origem" value="protected_pages/profile.php?tab=security">
       
       <div class="flex flex-col gap-4 mb-8">
