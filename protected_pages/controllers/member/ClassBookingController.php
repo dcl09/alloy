@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../../../templates/components/classes_card.php');
 require_once(__DIR__ . '/../../../database/connection.db.php');
 require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
 require_once(__DIR__ . '/../../../database/user.class.php');
+require_once(__DIR__ . '/../../../database/enrollment.class.php');
 
 class ClassBookingController implements ProfileTabController
 {
@@ -17,6 +18,8 @@ class ClassBookingController implements ProfileTabController
 
         $all_gym_classes = ScheduledClass::getUpcomingClasses($db);
         $trainers_names = User::getNamesTrainers($db);
+
+        // Filters
 
         $activities_options = ["All Classes"];
         foreach ($all_gym_classes as $scheduled_class) {
@@ -49,6 +52,11 @@ class ClassBookingController implements ProfileTabController
                 'options' => $days
             ]
         ];
-        return [$filter_items, $title, $subtitle];
+
+        // Cards
+
+        $my_booked_ids = Enrollment::getUserBookedClassIds($db, (int)$_SESSION['user_id']);
+
+        return [$filter_items, $title, $subtitle, $all_gym_classes, $my_booked_ids];
     }
 }

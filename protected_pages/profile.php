@@ -32,7 +32,7 @@ $role_menus = [
     'Member' => [
         'overview' => ['label' => 'Overview', 'file' => 'member/overview.php', 'function' => 'output_member_overview', 'controller' => MemberOverviewController::class],
         'class_booking'  => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking', 'controller' => ClassBookingController::class],
-        'my_bookings'  => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings'],
+        'my_bookings'  => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings', 'controller' => MyBookingsController::class],
         'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment'],
         'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes'],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_member_settings']
@@ -81,6 +81,6 @@ if (isset($tab_config['controller']) && class_exists($tab_config['controller']))
 
 $partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
 
-output_header('Profile', 'profile', ['/css/pages/profile.css']);
+output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css']);
 output_profile($user, $menu_items, $tab_config['function'], $args, $partial_view_to_include);
 output_footer();

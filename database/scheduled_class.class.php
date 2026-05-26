@@ -11,11 +11,12 @@ class ScheduledClass
     public string $end_time;
     public int $capacity;
     public string $status;
+    public int $current_enrolled = 0;
 
     public GymClass $gymClass;
     public string $trainer_name;
 
-    public array $students = [];  
+    public array $students = [];
 
     public function __construct(
         int $id,
@@ -27,7 +28,8 @@ class ScheduledClass
         int $capacity,
         string $status,
         GymClass $gymClass,
-        string $trainer_name
+        string $trainer_name,
+        int $current_enrolled
     ) {
         $this->id = $id;
         $this->gym_class_id = $gym_class_id;
@@ -39,22 +41,24 @@ class ScheduledClass
         $this->status = $status;
         $this->gymClass = $gymClass;
         $this->trainer_name = $trainer_name;
+        $this->current_enrolled = $current_enrolled;
     }
 
     public static function getUpcomingClasses(PDO $db): array
     {
         $query = "SELECT cs.*, 
-                         cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
-                         cc.category AS class_category,
-                         CASE 
-                            WHEN u.last_name IS NULL THEN u.first_name 
-                            ELSE u.first_name || ' ' || u.last_name 
-                         END AS trainer_name
-                  FROM Scheduled_Class cs
-                  JOIN Gym_Class cc ON cs.gym_class_id = cc.id
-                  JOIN User u ON cs.trainer_id = u.id
-                  WHERE cs.status = 'Scheduled'
-                  ORDER BY cs.start_time ASC";
+                 cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
+                 cc.category AS class_category,
+                 CASE 
+                    WHEN u.last_name IS NULL THEN u.first_name 
+                    ELSE u.first_name || ' ' || u.last_name 
+                 END AS trainer_name,
+                 (SELECT COUNT(*) FROM Enrollment e WHERE e.class_schedule_id = cs.id AND e.status = 'Enrolled') AS current_enrolled
+          FROM Scheduled_Class cs
+          JOIN Gym_Class cc ON cs.gym_class_id = cc.id
+          JOIN User u ON cs.trainer_id = u.id
+          WHERE cs.status = 'Scheduled'
+          ORDER BY cs.start_time ASC";
 
         $stmt = $db->query($query);
         $scheduledClasses = [];
@@ -78,14 +82,63 @@ class ScheduledClass
                 (int)$row['capacity'],
                 $row['status'],
                 $gymClassObj,
-                $row['trainer_name']
+                $row['trainer_name'],
+                (int)$row['current_enrolled']
             );
         }
 
         return $scheduledClasses;
     }
 
-        public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array {
+    public static function getEnrolledClassesByUser(PDO $db, int $user_id): array
+    {
+        $query = "SELECT cs.*, 
+                 cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
+                 cc.category AS class_category,
+                 CASE 
+                    WHEN u.last_name IS NULL THEN u.first_name 
+                    ELSE u.first_name || ' ' || u.last_name 
+                 END AS trainer_name,
+                 (SELECT COUNT(*) FROM Enrollment e2 WHERE e2.class_schedule_id = cs.id AND e2.status = 'Enrolled') AS current_enrolled
+          FROM Scheduled_Class cs
+          JOIN Gym_Class cc ON cs.gym_class_id = cc.id
+          JOIN User u ON cs.trainer_id = u.id
+          JOIN Enrollment e ON cs.id = e.class_schedule_id
+          WHERE e.user_id = ? AND e.status = 'Enrolled' AND cs.status = 'Scheduled'
+          ORDER BY cs.start_time ASC";
+
+        $stmt = $db->prepare($query);
+        $stmt->execute([$user_id]);
+
+        $scheduledClasses = [];
+        while ($row = $stmt->fetch()) {
+            $gymClassObj = new GymClass(
+                (int)$row['gym_class_id'],
+                $row['class_name'],
+                $row['class_desc'] ?? '',
+                $row['class_img'] ?? '',
+                $row['class_category'] ?? ''
+            );
+
+            $scheduledClasses[] = new ScheduledClass(
+                (int)$row['id'],
+                (int)$row['gym_class_id'],
+                (int)$row['trainer_id'],
+                (int)$row['gym_id'],
+                $row['start_time'],
+                $row['end_time'],
+                (int)$row['capacity'],
+                $row['status'],
+                $gymClassObj,
+                $row['trainer_name'],
+                (int)$row['current_enrolled']
+            );
+        }
+        return $scheduledClasses;
+    }
+
+    public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array
+    {
         $stmt = $db->prepare("
             SELECT sc.*, 
                    gc.name AS class_name, gc.description AS class_desc, gc.image_url AS class_img, gc.category AS class_category, 
@@ -120,7 +173,8 @@ class ScheduledClass
                     (int)$row['capacity'],
                     $row['status'],
                     $gymClass,
-                    $trainer_name 
+                    $trainer_name,
+                    (int)$row['current_enrolled']
                 );
                 $classes[$classId]->students = [];
             }
@@ -134,7 +188,4 @@ class ScheduledClass
         }
         return array_values($classes);
     }
-
-
-
 }
