@@ -156,5 +156,28 @@ class User
         return $stmt->fetchAll();
     }
 
+    public static function getAll(PDO $db): array
+    {
+        $stmt = $db->query('SELECT * FROM User ORDER BY first_name ASC');
+        $users = [];
 
+        while ($row = $stmt->fetch()) {
+            $users[] = new self(
+                (int)$row['id'],
+                $row['username'],
+                $row['email'],
+                $row['first_name'],
+                $row['last_name'],
+                $row['profile_image_url'],
+                $row['role'],
+                $row['plan_id'] ? (int)$row['plan_id'] : null,
+                $row['bio'],
+                $row['specializations'],
+                (int)$row['is_active'],
+                $row['phone']
+            );
+        }
+
+        return $users;
+    }
 }

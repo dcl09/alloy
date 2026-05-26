@@ -47,7 +47,7 @@ $role_menus = [
     ],
     'Admin' => [
         'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],
-        'users' => ['label' => 'Manage Users', 'file' => 'admin/users.php', 'function' => 'output_admin_users'],
+        'users' => ['label' => 'Manage Users', 'file' => 'admin/users.php', 'function' => 'output_admin_users', 'controller' => AdminUsersController::class],
         'equipment' => ['label' => 'Manage Equipment', 'file' => 'admin/equipment.php', 'function' => 'output_admin_equipment'],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_admin_settings'],
         'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
