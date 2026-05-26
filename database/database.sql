@@ -107,7 +107,8 @@ CREATE TABLE Review (
     gym_class_id INTEGER NOT NULL REFERENCES Gym_Class(id) ON DELETE CASCADE,
     rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
     comment TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, gym_class_id)
 );
 
 -- Reporte de problemas por parte dos Members

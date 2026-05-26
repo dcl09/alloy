@@ -252,3 +252,18 @@
   color: var(--primary);
   font-size: 1.875rem;
 }
+
+/* Aggregate Stats Grid */
+.aggregate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-4);
+}
+
+/* Dense Review Grid */
+.reviews-grid-dense {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-6);
+}
+

@@ -517,3 +517,12 @@
 .min-w-action {
   min-width: 9rem;
 }
+
+/* Grid utility */
+.col-span-2 {
+    grid-column: span 2;
+}
+
+.col-span-full {
+    grid-column: 1 / -1;
+}

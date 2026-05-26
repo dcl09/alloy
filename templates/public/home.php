@@ -131,35 +131,66 @@ function output_inspo()
 }
 
 function output_testimonials($db) {
-    $stmt = $db->prepare("SELECT u.first_name, u.last_name, r.rating, r.comment, r.created_at, gc.name AS class_name FROM Review r JOIN User u ON r.user_id = u.id JOIN Gym_Class gc ON r.gym_class_id = gc.id");
-    $stmt->execute();
-    $reviews = $stmt->fetchAll();
-?>
-<section class="testimonials-section container">
-    <h2 class="text-title-lg mb-12 text-on-surface">GYM Members</h2>
-    <div class="testimonials-grid">
-        <?php foreach ($reviews as $review) { ?>
-        <article class="testimonial-card">
-            <div class="flex gap-1">
-                <?php for ($x = 0; $x < $review["rating"]; $x++) { ?>
-                <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1" aria-hidden="true">star</span>
-                <?php } ?>
-            </div>
-            <blockquote class="text-lg font-medium italic text-on-surface">
-                <?php echo htmlspecialchars($review["comment"], ENT_QUOTES, 'UTF-8'); ?>
-            </blockquote>
-            <div class="flex items-center gap-4">
-                <div class="w-12 h-12 rounded-full bg-surface-high"></div>
-                <div>
-                    <p class="font-bold text-sm uppercase text-on-surface"><?php echo htmlspecialchars($review["first_name"], ENT_QUOTES, 'UTF-8'); ?> <?php echo htmlspecialchars($review["last_name"], ENT_QUOTES, 'UTF-8'); ?></p>
-                    <p class="text-xs text-on-surface-variant">Review of <?php echo htmlspecialchars($review["class_name"], ENT_QUOTES, 'UTF-8'); ?></p>
+    require_once(__DIR__ . '/../components/stars.php');
+    require_once(__DIR__ . '/../../database/review.class.php');
+    
+    $aggregates = Review::getAggregatedRatings($db);
+    $reviews = Review::getRecentReviews($db, 8);
+    ?>
+    <section class="testimonials-section container">
+        <h2 class="text-title-lg mb-4 text-on-surface">What Our Members Say</h2>
+        <p class="text-on-surface-variant mb-12 max-w-xl">Trust in the process.</p>
+        
+        <?php if (!empty($aggregates)): ?>
+        <div class="aggregate-grid mb-12">
+            <?php foreach ($aggregates as $agg): 
+                $img = $agg['image_url'] ?? '/img/classes/default.jpeg';
+            ?>
+            <article class="card shadow hover-shade" style="padding: var(--space-4); display: flex; align-items: center; gap: var(--space-4);">
+                <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($agg['name']) ?>" class="rounded" style="width: 48px; height: 48px; object-fit: cover;">
+                <div class="flex flex-col" style="flex: 1; min-width: 0;">
+                    <h3 class="text-sm font-bold text-on-surface tracking-tight"><?= htmlspecialchars($agg['name']) ?></h3>
+                    <div class="flex items-center gap-2">
+                        <?= render_stars((float)$agg['avg_rating'], 'text-xs') ?>
+                        <span class="text-xs font-bold text-tertiary"><?= number_format((float)$agg['avg_rating'], 2) ?></span>
+                        <span class="text-xs text-muted">(<?= (int)$agg['review_count'] ?>)</span>
+                    </div>
                 </div>
-            </div>
-        </article>
-        <?php } ?>
-    </div>
-</section>
-<?php }
+            </article>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+
+        <?php if (!empty($reviews)): ?>
+        <div class="reviews-grid-dense">
+            <?php foreach ($reviews as $review): ?>
+            <article class="card p-6 flex flex-col gap-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span class="badge badge-primary-container mb-2"><?= htmlspecialchars($review->gym_class_name) ?></span>
+                        <?= render_stars((float)$review->rating, 'text-sm') ?>
+                    </div>
+                    <span class="material-symbols-outlined text-primary-container" style="font-size: 2rem; opacity: 0.2;" aria-hidden="true">format_quote</span>
+                </div>
+                <p class="text-sm text-on-surface-variant leading-relaxed" style="flex: 1;">
+                    "<?= htmlspecialchars($review->comment) ?>"
+                </p>
+                <div class="flex items-center gap-3 pt-2" style="border-top: 1px solid var(--outline-variant);">
+                    <div class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center">
+                        <span class="material-symbols-outlined text-muted" style="font-size: 16px;">person</span>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-on-surface"><?= htmlspecialchars($review->user_name) ?></p>
+                        <p class="text-xs text-muted"><?= date('M Y', strtotime($review->created_at)) ?></p>
+                    </div>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+    </section>
+    <?php 
+}
 // TODO: fetch images from DB
 function output_gallery()
 {
@@ -259,6 +290,7 @@ function output_services()
     </section>
 <?php
 }
+
 
 
 
