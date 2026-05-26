@@ -37,6 +37,15 @@
 .btn-primary:hover {
   background-color: #6a4d4e;
 }
+
+.btn-tertiary {
+  background-color: var(--tertiary);
+  color: var(--on-tertiary);
+}
+.btn-tertiary:hover {
+  background-color: #7cc5e2;
+}
+
 .btn-inverted {
   background-color: var(--on-primary-container);
   color: var(--primary-container);
@@ -104,6 +113,13 @@
 
 .btn-floating:hover {
   transform: scale(1.04);
+}
+
+/* Força qualquer botão a adotar o estilo danger no hover */
+.hover-to-danger:hover {
+  background-color: var(--cancel-color) !important;
+  border-color: var(--cancel-color) !important;
+  color: var(--background) !important;
 }
 
 /* Badges */

@@ -81,6 +81,6 @@ if (isset($tab_config['controller']) && class_exists($tab_config['controller']))
 
 $partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
 
-output_header('Profile', 'profile', ['/css/pages/profile.css']);
+output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css']);
 output_profile($user, $menu_items, $tab_config['function'], $args, $partial_view_to_include);
 output_footer();
