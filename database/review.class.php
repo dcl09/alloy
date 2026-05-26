@@ -105,4 +105,37 @@ class Review {
         $stmt = $db->prepare('INSERT INTO Review (user_id, gym_class_id, rating, comment) VALUES (?, ?, ?, ?)');
         return $stmt->execute([$userId, $gymClassId, $rating, $comment]);
     }
+
+    public static function getById(PDO $db, int $reviewId): ?Review {
+        $stmt = $db->prepare('
+            SELECT r.id, r.user_id, r.gym_class_id, r.rating, r.comment, r.created_at,
+                   gc.name AS gym_class_name
+            FROM Review r
+            JOIN Gym_Class gc ON r.gym_class_id = gc.id
+            WHERE r.id = ?
+        ');
+        $stmt->execute([$reviewId]);
+        $row = $stmt->fetch();
+        if (!$row) return null;
+        return new self(
+            (int)$row['id'],
+            (int)$row['user_id'],
+            (int)$row['gym_class_id'],
+            (int)$row['rating'],
+            $row['comment'],
+            $row['created_at'],
+            $row['gym_class_name']
+        );
+    }
+
+    public static function update(PDO $db, int $reviewId, int $userId, int $rating, string $comment): bool {
+        $stmt = $db->prepare('UPDATE Review SET rating = ?, comment = ? WHERE id = ? AND user_id = ?');
+        return $stmt->execute([$rating, $comment, $reviewId, $userId]);
+    }
+
+    public static function delete(PDO $db, int $reviewId, int $userId): bool {
+        $stmt = $db->prepare('DELETE FROM Review WHERE id = ? AND user_id = ?');
+        return $stmt->execute([$reviewId, $userId]);
+    }
+
 }
