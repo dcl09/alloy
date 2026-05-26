@@ -1,4 +1,6 @@
 <?php
+require_once(__DIR__ . '/../includes/csrf.php');
+
 function output_header(string $title, string $active, array $css_extra = [])
 {
   if (session_status() === PHP_SESSION_NONE) {

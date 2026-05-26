@@ -1,8 +1,7 @@
 <?php
 require_once(__DIR__ . '/gym_class.class.php');
 
-class ScheduledClass
-{
+class ScheduledClass {
     public int $id;
     public int $gym_class_id;
     public int $trainer_id;
@@ -12,10 +11,8 @@ class ScheduledClass
     public int $capacity;
     public string $status;
     public int $current_enrolled = 0;
-
     public GymClass $gymClass;
     public string $trainer_name;
-
     public array $students = [];
 
     public function __construct(
@@ -44,21 +41,17 @@ class ScheduledClass
         $this->current_enrolled = $current_enrolled;
     }
 
-    public static function getUpcomingClasses(PDO $db): array
-    {
-        $query = "SELECT cs.*, 
-                 cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
-                 cc.category AS class_category,
-                 CASE 
-                    WHEN u.last_name IS NULL THEN u.first_name 
-                    ELSE u.first_name || ' ' || u.last_name 
-                 END AS trainer_name,
-                 (SELECT COUNT(*) FROM Enrollment e WHERE e.class_schedule_id = cs.id AND e.status = 'Enrolled') AS current_enrolled
-          FROM Scheduled_Class cs
-          JOIN Gym_Class cc ON cs.gym_class_id = cc.id
-          JOIN User u ON cs.trainer_id = u.id
-          WHERE cs.status = 'Scheduled'
-          ORDER BY cs.start_time ASC";
+    public static function getUpcomingClasses(PDO $db): array {
+        $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
+        CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name,
+        (SELECT COUNT(*) FROM Enrollment e WHERE e.class_schedule_id = cs.id AND e.status = 'Enrolled') AS current_enrolled,
+        (SELECT ROUND(AVG(r.rating), 2) FROM Review r WHERE r.gym_class_id = cc.id) AS avg_rating,
+        (SELECT COUNT(r2.id) FROM Review r2 WHERE r2.gym_class_id = cc.id) AS review_count
+        FROM Scheduled_Class cs
+        JOIN Gym_Class cc ON cs.gym_class_id = cc.id
+        JOIN User u ON cs.trainer_id = u.id
+        WHERE cs.status = 'Scheduled'
+        ORDER BY cs.start_time ASC";
 
         $stmt = $db->query($query);
         $scheduledClasses = [];
@@ -69,9 +62,10 @@ class ScheduledClass
                 $row['class_name'],
                 $row['class_desc'] ?? '',
                 $row['class_img'] ?? '',
-                $row['class_category'] ?? ''
+                $row['class_category'] ?? '',
+                $row['avg_rating'] !== null ? (float)$row['avg_rating'] : null,
+                $row['review_count'] !== null ? (int)$row['review_count'] : null
             );
-
             $scheduledClasses[] = new ScheduledClass(
                 (int)$row['id'],
                 (int)$row['gym_class_id'],
@@ -86,16 +80,15 @@ class ScheduledClass
                 (int)$row['current_enrolled']
             );
         }
-
         return $scheduledClasses;
     }
 
-    public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array
-    {
+    public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array {
         $stmt = $db->prepare("
-            SELECT sc.*, 
-                   gc.name AS class_name, gc.description AS class_desc, gc.image_url AS class_img, gc.category AS class_category, 
-                   su.first_name, su.last_name, su.profile_image_url
+            SELECT sc.*, gc.name AS class_name, gc.description AS class_desc, gc.image_url AS class_img, gc.category AS class_category,
+            su.first_name, su.last_name, su.profile_image_url,
+            (SELECT ROUND(AVG(r.rating), 2) FROM Review r WHERE r.gym_class_id = gc.id) AS avg_rating,
+            (SELECT COUNT(r2.id) FROM Review r2 WHERE r2.gym_class_id = gc.id) AS review_count
             FROM Scheduled_Class sc
             JOIN Gym_Class gc ON sc.gym_class_id = gc.id
             LEFT JOIN Enrollment e ON e.class_schedule_id = sc.id AND e.status = 'Enrolled'
@@ -114,7 +107,9 @@ class ScheduledClass
                     $row['class_name'],
                     $row['class_desc'] ?? '',
                     $row['class_img'] ?? '',
-                    $row['class_category'] ?? ''
+                    $row['class_category'] ?? '',
+                    $row['avg_rating'] !== null ? (float)$row['avg_rating'] : null,
+                    $row['review_count'] !== null ? (int)$row['review_count'] : null
                 );
                 $classes[$classId] = new ScheduledClass(
                     (int)$row['id'],
@@ -127,7 +122,7 @@ class ScheduledClass
                     $row['status'],
                     $gymClass,
                     $trainer_name,
-                    (int)$row['current_enrolled']
+                    0 // Calculated manually below
                 );
                 $classes[$classId]->students = [];
             }
@@ -141,36 +136,34 @@ class ScheduledClass
         }
         return array_values($classes);
     }
-    public static function getEnrolledClassesByUser(PDO $db, int $user_id): array
-    {
-        $query = "SELECT cs.*, 
-                 cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img,
-                 cc.category AS class_category,
-                 CASE 
-                    WHEN u.last_name IS NULL THEN u.first_name 
-                    ELSE u.first_name || ' ' || u.last_name 
-                 END AS trainer_name,
-                 (SELECT COUNT(*) FROM Enrollment e2 WHERE e2.class_schedule_id = cs.id AND e2.status = 'Enrolled') AS current_enrolled
-          FROM Scheduled_Class cs
-          JOIN Gym_Class cc ON cs.gym_class_id = cc.id
-          JOIN User u ON cs.trainer_id = u.id
-          JOIN Enrollment e ON cs.id = e.class_schedule_id
-          WHERE e.user_id = ? AND e.status = 'Enrolled' AND cs.status = 'Scheduled'
-          ORDER BY cs.start_time ASC";
+
+    public static function getEnrolledClassesByUser(PDO $db, int $user_id): array {
+        $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
+        CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name,
+        (SELECT COUNT(*) FROM Enrollment e2 WHERE e2.class_schedule_id = cs.id AND e2.status = 'Enrolled') AS current_enrolled,
+        (SELECT ROUND(AVG(r.rating), 2) FROM Review r WHERE r.gym_class_id = cc.id) AS avg_rating,
+        (SELECT COUNT(r2.id) FROM Review r2 WHERE r2.gym_class_id = cc.id) AS review_count
+        FROM Scheduled_Class cs
+        JOIN Gym_Class cc ON cs.gym_class_id = cc.id
+        JOIN User u ON cs.trainer_id = u.id
+        JOIN Enrollment e ON cs.id = e.class_schedule_id
+        WHERE e.user_id = ? AND e.status = 'Enrolled' AND cs.status = 'Scheduled'
+        ORDER BY cs.start_time ASC";
 
         $stmt = $db->prepare($query);
         $stmt->execute([$user_id]);
-
         $scheduledClasses = [];
+
         while ($row = $stmt->fetch()) {
             $gymClassObj = new GymClass(
                 (int)$row['gym_class_id'],
                 $row['class_name'],
                 $row['class_desc'] ?? '',
                 $row['class_img'] ?? '',
-                $row['class_category'] ?? ''
+                $row['class_category'] ?? '',
+                $row['avg_rating'] !== null ? (float)$row['avg_rating'] : null,
+                $row['review_count'] !== null ? (int)$row['review_count'] : null
             );
-
             $scheduledClasses[] = new ScheduledClass(
                 (int)$row['id'],
                 (int)$row['gym_class_id'],
