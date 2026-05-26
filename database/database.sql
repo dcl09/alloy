@@ -140,7 +140,6 @@ CREATE TABLE Promotion (
 );
 
 INSERT INTO Gym (name, location) VALUES ('GYM #1', 'Porto');
-INSERT INTO Gym (name, location) VALUES ('GYM #2', 'Coimbra');
 
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Gold', 1, 1);
 INSERT INTO Plan (name, global_access, pool_access) VALUES ('Silver', 0, 0);
@@ -201,3 +200,26 @@ INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_t
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
 (1, 3, 1, '2026-05-31 11:00:00', '2026-05-31 12:00:00', 30, 'Scheduled');
+
+INSERT INTO Equipment_Category (name) VALUES ('Cardio');
+INSERT INTO Equipment_Category (name) VALUES ('Chest');
+INSERT INTO Equipment_Category (name) VALUES ('Legs');
+INSERT INTO Equipment_Category (name) VALUES ('Shoulders');
+INSERT INTO Equipment_Category (name) VALUES ('Back');
+INSERT INTO Equipment_Category (name) VALUES ('Arms');
+
+/* Categorias 1-Cardio, 2-Chest, 3-Legs, 4-Shoulders, 5-Back */
+
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Treadmill', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Elliptical', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Stationary Bike', 'Available');
+
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (2, 1, 'Incline Chest Press', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (2, 1, 'Pec Deck Fly', 'Available');
+
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (3, 1, 'Leg Press', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (3, 1, 'Seated Leg Extension', 'Available');
+
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (4, 1, 'Shoulder Press', 'Available');
+
+INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (5, 1, 'Lat Pulldown', 'Available');
