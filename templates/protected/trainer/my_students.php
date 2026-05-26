@@ -88,7 +88,7 @@ function output_roster_class_card(ScheduledClass $class) {
             </div>
             <?php } ?>
             <?php if ($studentCount === 0) { ?>
-            <p class="text-sm text-on-surface-variant">Nenhum membro inscrito.</p>
+            <p class="text-sm text-on-surface-variant">No members enrolled.</p>
             <?php } ?>
         </div>
     </div>

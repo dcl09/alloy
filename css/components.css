@@ -1,4 +1,4 @@
-/* Botões */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -90,7 +90,7 @@
   cursor: pointer;
 }
 
-/* Botão flutuante (ação rápida) */
+/* Floating button (quick action) */
 .btn-floating {
   position: fixed;
   bottom: var(--space-8);
@@ -115,7 +115,7 @@
   transform: scale(1.04);
 }
 
-/* Força qualquer botão a adotar o estilo danger no hover */
+/* Forces any button to adopt danger style on hover */
 .hover-to-danger:hover {
   background-color: var(--cancel-color) !important;
   border-color: var(--cancel-color) !important;
@@ -149,14 +149,14 @@
   color: var(--on-secondary-container);
 }
 
-/* Cards base */
+/* Base cards */
 .card {
   background-color: var(--surface-container);
   border-radius: var(--border-radius);
   overflow: hidden;
 }
 
-/* Card de aula (com imagem) */
+/* Class card (with image) */
 .card-image-wrapper {
   position: relative;
   height: 12rem;
@@ -182,7 +182,7 @@
   padding: var(--space-4);
 }
 
-/* Card de publicidade */
+/* Ad card */
 .card-ad {
   background-color: var(--primary-container);
   border-radius: var(--border-radius);
@@ -215,7 +215,7 @@
   text-align: right;
 }
 
-/* Lista item split */
+/* Split list item */
 .list-item-split {
   display: flex;
   justify-content: space-between;
@@ -291,7 +291,7 @@
   border-top: 1px solid var(--outline-variant);
 }
 
-/* Formulários */
+/* Forms */
 .input-base {
   background-color: var(--surface-container-high);
   border: 1px solid transparent;
@@ -319,7 +319,7 @@
   color: var(--background);
 }
 
-/* Grupos e labels de formulário */
+/* Form groups and labels */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -334,7 +334,7 @@
   font-weight: 500;
 }
 
-/* Mensagem de erro */
+/* Error message */
 .error-message {
   background-color: rgba(239, 68, 68, 0.1);
   border-left: 4px solid var(--cancel-color);

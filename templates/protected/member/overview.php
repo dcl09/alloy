@@ -8,7 +8,7 @@ function output_member_overview(User $user, string $mensagem_sucesso, string $ti
     <div class="profile-grid">
 
         <article class="card p-6">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Informações Pessoais</h2>
+            <h2 class="text-lg font-bold text-on-surface mb-6">Personal Information</h2>
 
             <?php if (!empty($mensagem_sucesso)): ?>
                 <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
@@ -21,12 +21,12 @@ function output_member_overview(User $user, string $mensagem_sucesso, string $ti
                 <input type="hidden" name="current_tab" value="overview">
                 <div class="info-grid">
                     <div class="flex flex-col gap-2">
-                        <label class="form-label" for="first_name">Primeiro Nome</label>
+                        <label class="form-label" for="first_name">First Name</label>
                         <input type="text" id="first_name" name="first_name" value="<?php echo $user->firstName; ?>" class="input-base w-full" required>
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="form-label" for="last_name">Apelido</label>
+                        <label class="form-label" for="last_name">Last Name</label>
                         <input type="text" id="last_name" name="last_name" value="<?php echo $user->lastName ?? ''; ?>" class="input-base w-full">
                     </div>
 
@@ -36,19 +36,19 @@ function output_member_overview(User $user, string $mensagem_sucesso, string $ti
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="form-label" for="phone">Número de Telémovel</label>
+                        <label class="form-label" for="phone">Phone Number</label>
                         <input type="text" id="phone" name="phone" value="<?php echo $user->phone; ?>" class="input-base w-full">
                     </div>
 
                     <div class="flex flex-col gap-2">
-                        <label class="form-label" for="foto_perfil">Alterar Foto de Perfil</label>
+                        <label class="form-label" for="foto_perfil">Change Profile Photo</label>
                         <input type="file" id="foto_perfil" name="foto_perfil" class="input-base w-full" accept="image/*" style="padding: 6px;">
                     </div>
                 </div>
 
                 <div class="flex gap-4 justify-end mt-4">
-                    <button type="reset" class="btn btn-reset">Remover Tudo</button>
-                    <button type="submit" class="btn btn-neutral btn-md">Guardar</button>
+                    <button type="reset" class="btn btn-reset">Reset All</button>
+                    <button type="submit" class="btn btn-neutral btn-md">Save</button>
                 </div>
             </form>
         </article>
@@ -56,58 +56,58 @@ function output_member_overview(User $user, string $mensagem_sucesso, string $ti
         <div class="profile-grid-right">
 
             <article class="card p-6">
-                <h2 class="text-lg font-bold text-on-surface mb-6">Máquinas em uso</h2>
+                <h2 class="text-lg font-bold text-on-surface mb-6">Machines in Use</h2>
 
                 <div class="list-item-split">
-                    <span class="text-muted">Passadeiras</span>
-                    <strong class="text-tertiary">X/10 Livres</strong>
+                    <span class="text-muted">Treadmills</span>
+                    <strong class="text-tertiary">X/10 Available</strong>
                 </div>
 
                 <div class="list-item-split">
-                    <span class="text-muted">Bicicletas</span>
-                    <strong class="text-tertiary">Y/10 Livres</strong>
+                    <span class="text-muted">Bikes</span>
+                    <strong class="text-tertiary">Y/10 Available</strong>
                 </div>
 
                 <div class="list-item-split">
-                    <span class="text-muted">Bancos</span>
-                    <strong class="text-tertiary">Z/10 Livres</strong>
+                    <span class="text-muted">Benches</span>
+                    <strong class="text-tertiary">Z/10 Available</strong>
                 </div>
             </article>
 
             <div class="card-bordered-center">
-                <small class="text-sm font-semibold text-on-surface">Precisas de ajuda com o teu plano?</small>
-                <button class="btn btn-primary btn-md">Falar com um Treinador</button>
+                <small class="text-sm font-semibold text-on-surface">Need help with your plan?</small>
+                <button class="btn btn-primary btn-md">Talk to a Trainer</button>
             </div>
 
         </div>
 
         <article class="card p-6 profile-grid-full">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Próximas Aulas</h2>
+            <h2 class="text-lg font-bold text-on-surface mb-6">Upcoming Classes</h2>
 
             <div class="list-item-split items-center">
                 <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Aula 1</strong>
-                    <span class="text-sm text-muted">Treinador 1</span>
+                    <strong class="text-base text-on-surface">Class 1</strong>
+                    <span class="text-sm text-muted">Trainer 1</span>
                 </div>
-                <div class="text-on-surface">Dia, Hora</div>
+                <div class="text-on-surface">Day, Time</div>
                 <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
             </div>
 
             <div class="list-item-split items-center">
                 <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Aula 2</strong>
-                    <span class="text-sm text-muted">Treinador 2</span>
+                    <strong class="text-base text-on-surface">Class 2</strong>
+                    <span class="text-sm text-muted">Trainer 2</span>
                 </div>
-                <div class="text-on-surface">Dia, Hora</div>
+                <div class="text-on-surface">Day, Time</div>
                 <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
             </div>
 
             <div class="list-item-split items-center">
                 <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Aula 3</strong>
-                    <span class="text-sm text-muted">Treinador 3</span>
+                    <strong class="text-base text-on-surface">Class 3</strong>
+                    <span class="text-sm text-muted">Trainer 3</span>
                 </div>
-                <div class="text-on-surface">Dia, Hora</div>
+                <div class="text-on-surface">Day, Time</div>
                 <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
             </div>
         </article>

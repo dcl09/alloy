@@ -85,14 +85,14 @@
   padding: var(--space-20) 0 var(--space-24);
 }
 
-/* Wrapper flex dos botões do hero */
+/* Flex wrapper for hero buttons */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
 }
 
-/* Layout da secção inspo */
+/* Layout of "inspo" section */
 .inspo-wrapper {
   display: flex;
   flex-direction: column;
@@ -116,7 +116,7 @@
   transform: scale(1.02);
 }
 
-/* Grelha de testemunhos */
+/* Testimonial grid */
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
@@ -128,7 +128,7 @@
   gap: var(--space-6);
 }
 
-/* Cabeçalho da galeria */
+/* Gallery header */
 .gallery-header {
   display: flex;
   justify-content: space-between;
@@ -136,7 +136,7 @@
   margin-bottom: var(--space-12);
 }
 
-/* Imagens da galeria com proporção e desfasamento */
+/* Gallery images with aspect ratio and offset */
 .gallery-img {
   width: 100%;
   object-fit: cover;
@@ -171,7 +171,7 @@
   }
 }
 
-/* Card promocional (layout overlay) */
+/* Promo card (layout overlay) */
 .promo-card {
   position: relative;
   border-radius: 1.5rem;
@@ -206,7 +206,7 @@
   max-width: 40rem;
 }
 
-/* Cards de serviço (layout overlay) */
+/* Service cards (layout overlay) */
 .service-card {
   position: relative;
   height: 28rem;

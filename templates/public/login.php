@@ -5,8 +5,8 @@ function output_login(?string $erro)
     <div class="w-full max-w-lg">
 
       <article class="card p-8">
-        <h2 class="text-xl font-bold text-on-surface mb-2">Iniciar Sessão</h2>
-        <p class="text-sm text-muted mb-8">Insere os teus dados para aceder à tua Área Privada</p>
+        <h2 class="text-xl font-bold text-on-surface mb-2">Log In</h2>
+        <p class="text-sm text-muted mb-8">Enter your details to access your Private Area</p>
 
         <?php if (!empty($erro)): ?>
           <div class="error-message flex items-center gap-2 mb-6">
@@ -31,7 +31,7 @@ function output_login(?string $erro)
           </div>
 
           <div class="flex justify-end gap-4">
-            <button type="submit" class="btn btn-primary btn-md">Entrar</button>
+            <button type="submit" class="btn btn-primary btn-md">Log In</button>
           </div>
         </form>
 

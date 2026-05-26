@@ -24,7 +24,7 @@ class Enrollment
         $this->created_at = $created_at;
     }
 
-    // Ids das aulas onde user está inscrito
+    // Ids of classes where user is enrolled
     public static function getUserBookedClassIds(PDO $db, int $userId): array
     {
         $query = "SELECT class_schedule_id 
@@ -42,7 +42,7 @@ class Enrollment
         return $bookedIds;
     }
 
-    // Inscrever user numa aula
+    // Enroll user in a class
     public static function createEnrollment(PDO $db, int $userId, int $classScheduleId): bool
     {
         $query = "INSERT INTO Enrollment (user_id, class_schedule_id) VALUES (?, ?)";
@@ -50,7 +50,7 @@ class Enrollment
         return $stmt->execute([$userId, $classScheduleId]);
     }
 
-    // Cancelar inscrição
+    // Cancel enrollment
     public static function deleteEnrollment(PDO $db, int $userId, int $classScheduleId): bool
     {
         $query = "DELETE FROM Enrollment WHERE user_id = ? AND class_schedule_id = ?";

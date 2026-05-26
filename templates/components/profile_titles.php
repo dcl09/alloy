@@ -10,7 +10,7 @@ function ouput_profile_title(string $title, string $subtitle, bool $overviewAndH
 
         <?php if ($overviewAndHasClasses) { ?>
             <div class="widget-highlight">
-                <small class="block text-xs uppercase text-muted">Proxima Aula</small>
+                <small class="block text-xs uppercase text-muted">Next Class</small>
                 <strong class="text-base text-on-surface">AB:CD</strong>
             </div>
         <?php } ?>

@@ -47,7 +47,7 @@
   --transition-default: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* RESET & CONFIGURAÇÃO DO BODY */
+/* RESET & BODY SETUP */
 *,
 *::before,
 *::after {
@@ -78,7 +78,7 @@ button {
   cursor: pointer;
 }
 
-/* TAGS BASE*/
+/* BASE TAGS*/
 a {
   text-decoration: none;
   color: inherit;
@@ -112,7 +112,7 @@ strong {
   font-weight: 700;
 }
 
-/* ICONES MATERIAL */
+/* MATERIAL ICONS */
 .material-symbols-outlined {
   font-variation-settings:
     "FILL" 0,

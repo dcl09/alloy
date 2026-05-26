@@ -1,10 +1,10 @@
-/* Contentores de layout */
+/* Layout containers */
 .container {
   width: min(var(--max-width), 100% - var(--space-12));
   margin-inline: auto;
 }
 
-/* Sombra */
+/* Shadow */
 .shadow {
   box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.4);
 }
@@ -14,7 +14,7 @@
   overflow: hidden;
 }
 
-/* Margens */
+/* Margins */
 .mb-0 {
   margin-bottom: 0;
 }
@@ -129,7 +129,7 @@
   gap: var(--space-12);
 }
 
-/* Flex utilitário  */
+/* Flex utility  */
 .flex {
   display: flex;
 }
@@ -164,7 +164,7 @@
   justify-content: flex-end;
 }
 
-/* Display utilitário  */
+/* Display utility  */
 .block {
   display: block;
 }
@@ -175,12 +175,12 @@
   display: none;
 }
 
-/* Grid utilitário */
+/* Grid utility */
 .col-span-2 {
   grid-column: span 2;
 }
 
-/*  Larguras/max-width/sizing  */
+/*  Widths/max-width/sizing  */
 .w-full {
   width: 100%;
 }
@@ -197,7 +197,7 @@
   max-width: 48rem;
 }
 
-/*  Tipografia  */
+/*  Typography  */
 .text-xs {
   font-size: 0.75rem;
 }
@@ -253,7 +253,7 @@
   letter-spacing: 0.3em;
 }
 
-/* Cores  */
+/* Colors  */
 .text-primary {
   color: var(--primary);
 }
@@ -315,7 +315,7 @@
   background: var(--secondary-container);
 }
 
-/* Bordas */
+/* Borders */
 .rounded {
   border-radius: var(--border-radius);
 }
@@ -326,7 +326,7 @@
   border-radius: 9999px;
 }
 
-/*  Alinhamento texto  */
+/*  Text alignment  */
 .text-left {
   text-align: left;
 }
@@ -337,7 +337,7 @@
   text-align: right;
 }
 
-/*  Posição  */
+/*  Position  */
 .relative {
   position: relative;
 }
@@ -370,7 +370,7 @@
   cursor: pointer;
 }
 
-/* Backgrounds com gradiente */
+/* Backgrounds with gradient */
 .bg-gradient-overlay {
   background: linear-gradient(
     to right,
@@ -409,7 +409,7 @@
   filter: grayscale(0);
 }
 
-/* Transições */
+/* Transitions */
 .transition-transform {
   transition: transform var(--transition-fast);
 }
@@ -426,7 +426,7 @@
   transform: scale(1.03);
 }
 
-/* Interações e transições */
+/* Interactions and transitions */
 .hover-lift:hover,
 .hover-lift:focus {
   transform: translateY(-2px);
@@ -448,7 +448,7 @@
   transition: outline var(--transition-fast);
 }
 
-/* Padding topo para compensação do header fixo */
+/* Top padding to offset fixed header */
 .pt-header {
   padding-top: var(--header-height);
 }
@@ -456,7 +456,7 @@
   padding-top: calc(var(--header-height) + var(--space-16));
 }
 
-/* Utilitários de tipografia legados */
+/* Legacy typography utilities */
 .text-display-lg {
   font-family: var(--font-headline);
   font-weight: 900;
@@ -481,16 +481,16 @@
   text-transform: uppercase;
 }
 
-/* Utilitários para botões */
+/* Button utilities */
 
-/* Contentor genérico para trocar textos sem alterar o tamanho do botão */
+/* Generic container to swap texts without changing button size */
 .text-swap {
   display: inline-grid;
   place-items: center;
   line-height: inherit;
 }
 
-/* Coloca os dois textos na mesma célula da grelha */
+/* Put both texts in the same grid cell */
 .text-swap > * {
   grid-area: 1 / 1;
   transition: opacity var(--transition-fast);
@@ -505,7 +505,7 @@
   pointer-events: none;
 }
 
-/* Aciona a troca quando o parent (.btn) sofre hover */
+/* Triggers the swap when the parent (.btn) gets hovered */
 .btn:hover .text-swap-default {
   opacity: 0;
 }
@@ -513,7 +513,7 @@
   opacity: 1;
 }
 
-/* Utilitário para unificar larguras de botões em cartões */
+/* Utility to unify button widths in cards */
 .min-w-action {
   min-width: 9rem;
 }
