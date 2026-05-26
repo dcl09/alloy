@@ -1,0 +1,62 @@
+<?php declare(strict_types=1);
+
+class Review {
+    public int $id;
+    public int $user_id;
+    public int $gym_class_id;
+    public int $rating;
+    public string $comment;
+    public string $created_at;
+    public string $gym_class_name;
+
+    public function __construct(
+        int $id, int $user_id, int $gym_class_id, int $rating, 
+        string $comment, string $created_at, string $gym_class_name
+    ) {
+        $this->id = $id;
+        $this->user_id = $user_id;
+        $this->gym_class_id = $gym_class_id;
+        $this->rating = $rating;
+        $this->comment = $comment;
+        $this->created_at = $created_at;
+        $this->gym_class_name = $gym_class_name;
+    }
+
+    public static function getByUser(PDO $db, int $userId): array {
+        $stmt = $db->prepare('
+            SELECT r.id, r.user_id, r.gym_class_id, r.rating, r.comment, r.created_at, gc.name AS gym_class_name 
+            FROM Review r 
+            JOIN Gym_Class gc ON r.gym_class_id = gc.id 
+            WHERE r.user_id = ?
+            ORDER BY r.created_at DESC
+        ');
+        $stmt->execute([$userId]);
+        $reviews = [];
+        while ($row = $stmt->fetch()) {
+            $reviews[] = new self(
+                (int)$row['id'], (int)$row['user_id'], (int)$row['gym_class_id'],
+                (int)$row['rating'], $row['comment'], $row['created_at'], $row['gym_class_name']
+            );
+        }
+        return $reviews;
+    }
+
+    public static function getEligibleClassesForUser(PDO $db, int $userId): array {
+        $stmt = $db->prepare('
+            SELECT DISTINCT gc.id, gc.name 
+            FROM Enrollment e
+            JOIN Scheduled_Class sc ON e.class_schedule_id = sc.id
+            JOIN Gym_Class gc ON sc.gym_class_id = gc.id
+            WHERE e.user_id = ? AND e.status = "Enrolled" AND sc.start_time < datetime("now")
+            AND gc.id NOT IN (SELECT gym_class_id FROM Review WHERE user_id = ?)
+            ORDER BY gc.name ASC
+        ');
+        $stmt->execute([$userId, $userId]);
+        return $stmt->fetchAll();
+    }
+
+    public static function create(PDO $db, int $userId, int $gymClassId, int $rating, string $comment): bool {
+        $stmt = $db->prepare('INSERT INTO Review (user_id, gym_class_id, rating, comment) VALUES (?, ?, ?, ?)');
+        return $stmt->execute([$userId, $gymClassId, $rating, $comment]);
+    }
+}
