@@ -88,7 +88,8 @@ CREATE TABLE Equipment (
     category_id INTEGER NOT NULL REFERENCES Equipment_Category(id) ON DELETE CASCADE,
     gym_id INTEGER NOT NULL REFERENCES Gym(id) ON DELETE CASCADE,
     identifier TEXT NOT NULL,
-    status TEXT NOT NULL CHECK(status IN ('Available', 'Maintenance')) DEFAULT 'Available'
+    status TEXT NOT NULL CHECK(status IN ('Available', 'Maintenance')) DEFAULT 'Available',
+    image_url TEXT NOT NULL
 );
 
 -- Reservas de Equipamentos
@@ -211,16 +212,16 @@ INSERT INTO Equipment_Category (name) VALUES ('Arms');
 
 /* Categorias 1-Cardio, 2-Chest, 3-Legs, 4-Shoulders, 5-Back */
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Treadmill', 'Available');
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Elliptical', 'Available');
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (1, 1, 'Stationary Bike', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Treadmill', 'Available', 'img/equipment/treadmill.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Elliptical', 'Available', 'img/equipment/elliptical.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Stationary Bike', 'Available', 'img/equipment/stationarybike.jpg');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (2, 1, 'Incline Chest Press', 'Available');
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (2, 1, 'Pec Deck Fly', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Chest Press', 'Available', 'img/equipment/chestpress.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Pec Deck Fly', 'Available', 'img/equipment/peckdeckfly.jpg');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (3, 1, 'Leg Press', 'Available');
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (3, 1, 'Seated Leg Extension', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Leg Press', 'Available', 'img/equipment/legpress.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Seated Leg Extension', 'Available', 'img/equipment/seatedlegextension.jpg');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (4, 1, 'Shoulder Press', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (4, 1, 'Shoulder Press', 'Available', 'img/equipment/shoulderpress.jpeg');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status) VALUES (5, 1, 'Lat Pulldown', 'Available');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (5, 1, 'Lat Pulldown', 'Available', 'img/equipment/latpulldown.jpg');
