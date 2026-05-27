@@ -45,8 +45,8 @@ $role_menus = [
     ],
     'Admin' => [
         'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],
-        'users' => ['label' => 'Manage Users', 'file' => 'admin/users.php', 'function' => 'output_admin_users'],
-        'equipment' => ['label' => 'Manage Equipment', 'file' => 'admin/equipment.php', 'function' => 'output_admin_equipment'],
+        'class_catalog' => ['label' => 'Class Catalog', 'file' => 'admin/class_catalog.php', 'function' => 'output_admin_class_catalog', 'controller' => 'ClassCatalogController'],
+        'schedule_management' => ['label' => 'Schedule & Trainers', 'file' => 'admin/schedule_management.php', 'function' => 'output_admin_schedule', 'controller' => 'ScheduleController'],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_admin_settings']
     ]
 ];
