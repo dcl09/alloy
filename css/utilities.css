@@ -537,3 +537,12 @@
 .col-span-full {
     grid-column: 1 / -1;
 }
+
+.admin-table th {
+  text-align: left;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
