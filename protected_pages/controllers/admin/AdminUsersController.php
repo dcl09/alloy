@@ -12,7 +12,7 @@ class AdminUsersController implements ProfileTabController
         unset($_SESSION['mensagem_sucesso']);
         
         $mensagem_erro = $_SESSION['mensagem_erro'] ?? "";
-        unset($_SESSION['erro_registo']);
+        unset($_SESSION['mensagem_erro']);
 
         return [$all_users, $mensagem_sucesso, $mensagem_erro];
     }

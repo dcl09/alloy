@@ -1,13 +1,19 @@
 <?php
 function output_admin_users(array $all_users, string $mensagem_sucesso = "", string $mensagem_erro = "")
 {
+
+    if (isset($_GET['action']) && $_GET['action'] === 'create') {
+        output_admin_create_user_form($mensagem_erro);
+        return;
+    }
+
 ?>
     <header class="flex justify-between items-end mb-8">
         <div>
-            <span class="text-xs uppercase text-muted">Administração</span>
-            <h1 class="text-xl font-bold text-on-surface">Gestão de Utilizadores</h1>
+            <span class="text-xs uppercase text-muted">Administration</span>
+            <h1 class="text-xl font-bold text-on-surface">User Management</h1>
         </div>
-        <button type="button" class="btn btn-primary btn-md">Criar Conta</button>
+        <a href="profile.php?tab=users&action=create" class="btn btn-primary btn-md">Create Account</a>
     </header>
 
     <?php if (!empty($mensagem_sucesso)): ?>
@@ -26,7 +32,7 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
 
     <div class="profile-grid profile-grid-full">
         <article class="card p-6">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Contas Registadas</h2>
+            <h2 class="text-lg font-bold text-on-surface mb-6">Registered Accounts</h2>
 
             <div class="flex flex-col">
                 <?php foreach ($all_users as $u): 
@@ -48,23 +54,23 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
                             <span class="badge <?= $badge_role ?>"><?= htmlspecialchars($u->role); ?></span>
                             
                             <?php if ($u->is_active === 1): ?>
-                                <span class="text-xs text-success font-semibold uppercase tracking-wide">Ativo</span>
+                                <span class="text-xs text-success font-semibold uppercase tracking-wide">Active</span>
                             <?php else: ?>
-                                <span class="text-xs text-error font-semibold uppercase tracking-wide">Inativo</span>
+                                <span class="text-xs text-error font-semibold uppercase tracking-wide">Inactive</span>
                             <?php endif; ?>
                         </div>
 
                         <div class="flex gap-2">
-                            <button type="button" class="btn btn-ghost btn-sm">Editar</button>
+                            <button type="button" class="btn btn-ghost btn-sm">Edit</button>
 
                             <form method="POST" action="../actions/action_admin_toggle_activate.php">
                                 <input type="hidden" name="user_id" value="<?= $u->id; ?>">
                                 <input type="hidden" name="current_status" value="<?= $u->is_active; ?>">
 
                                 <?php if ($u->is_active === 1): ?>
-                                    <button type="submit" class="btn btn-danger btn-sm">Desativar</button>
+                                    <button type="submit" class="btn btn-danger btn-sm">Deactivate</button>
                                 <?php else: ?>
-                                    <button type="submit" class="submit btn btn-neutral btn-sm">Ativar</button>
+                                    <button type="submit" class="submit btn btn-neutral btn-sm">Activate</button>
                                 <?php endif; ?>
                             </form>
                         </div>
@@ -73,6 +79,76 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
                 <?php endforeach; ?>
             </div>
 
+        </article>
+    </div>
+<?php
+}
+
+function output_admin_create_user_form(string $mensagem_erro = "") {
+?>
+    <header class="flex justify-between items-end mb-8">
+        <div>
+            <span class="text-xs uppercase text-muted">Administration</span>
+            <h1 class="text-xl font-bold text-on-surface">Create New Account</h1>
+        </div>
+        <a href="profile.php?tab=users" class="btn btn-neutral btn-md">Return To List</a>
+    </header>
+
+    <?php if (!empty($mensagem_erro)): ?>
+        <div class="error-message flex items-center gap-2 mb-6">
+            <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
+            <?= htmlspecialchars($mensagem_erro); ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="profile-grid profile-grid-full">
+        <article class="card p-6" style="max-width: 600px;">
+            <form method="POST" action="../actions/action_admin_create_user.php" class="flex flex-col gap-4">
+                
+                <div class="flex gap-4">
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="text-sm font-semibold text-on-surface">First Name</label>
+                        <input type="text" name="first_name" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                    </div>
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="text-sm font-semibold text-on-surface">Surname</label>
+                        <input type="text" name="last_name" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Username</label>
+                    <input type="text" name="username" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">E-mail</label>
+                    <input type="email" name="email" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Phone Number</label>
+                    <input type="text" name="phone" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Initial Password</label>
+                    <input type="password" name="password" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Role</label>
+                    <select name="role" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                        <option value="Member">Member</option>
+                        <option value="Trainer">Trainer</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-4">
+                    <a href="profile.php?tab=users" class="btn btn-ghost btn-md">Cancel</a>
+                    <button type="submit" class="btn btn-primary btn-md">Register Account</button>
+                </div>
+            </form>
         </article>
     </div>
 <?php

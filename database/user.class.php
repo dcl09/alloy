@@ -188,4 +188,24 @@ class User
         $stmt = $db->prepare('UPDATE User SET is_active = ? WHERE id = ?');
         return $stmt->execute([$new_status, $id]);
     }
+
+    public static function createByAdmin(PDO $db, string $username, string $email, string $password, string $first_name, string $last_name, string $role, string $phone): bool
+    {
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $db->prepare('
+            INSERT INTO User (username, email, password, first_name, last_name, role, phone, is_active)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+        ');
+
+        return $stmt->execute([
+            $username,
+            $email,
+            $password_hash,
+            $first_name,
+            $last_name,
+            $role,
+            $phone
+        ]);
+    }
 }
