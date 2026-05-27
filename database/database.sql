@@ -180,10 +180,10 @@ INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_t
 (2, 4, 1, '2026-05-26 12:45:00', '2026-05-26 13:30:00', 15, 'Scheduled');
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(4, 5, 2, '2026-05-26 19:30:00', '2026-05-26 20:30:00', 12, 'Scheduled');
+(4, 5, 1, '2026-05-26 19:30:00', '2026-05-26 20:30:00', 12, 'Scheduled');
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(1, 3, 2, '2026-05-27 09:00:00', '2026-05-27 10:00:00', 20, 'Scheduled');
+(1, 3, 1, '2026-05-27 09:00:00', '2026-05-27 10:00:00', 20, 'Scheduled');
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
 (3, 5, 1, '2026-05-27 18:30:00', '2026-05-27 19:25:00', 25, 'Scheduled');
@@ -192,7 +192,7 @@ INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_t
 (2, 4, 1, '2026-05-28 13:00:00', '2026-05-28 13:45:00', 15, 'Scheduled');
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(4, 3, 2, '2026-05-28 20:00:00', '2026-05-28 21:00:00', 15, 'Scheduled');
+(4, 3, 1, '2026-05-28 20:00:00', '2026-05-28 21:00:00', 15, 'Scheduled');
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
 (3, 4, 1, '2026-05-29 17:00:00', '2026-05-29 17:55:00', 25, 'Scheduled');
@@ -212,16 +212,16 @@ INSERT INTO Equipment_Category (name) VALUES ('Arms');
 
 /* Categorias 1-Cardio, 2-Chest, 3-Legs, 4-Shoulders, 5-Back */
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Treadmill', 'Available', 'img/equipment/treadmill.jpg');
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Elliptical', 'Available', 'img/equipment/elliptical.jpg');
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Stationary Bike', 'Available', 'img/equipment/stationarybike.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Treadmill', 'Available', 'img/equipment/treadmill.png');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Elliptical', 'Available', 'img/equipment/elliptical.png');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (1, 1, 'Stationary Bike', 'Available', 'img/equipment/stationarybike.png');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Chest Press', 'Available', 'img/equipment/chestpress.jpg');
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Pec Deck Fly', 'Available', 'img/equipment/peckdeckfly.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Chest Press', 'Available', 'img/equipment/chestpress.png');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (2, 1, 'Pec Deck Fly', 'Available', 'img/equipment/pecdeckfly.png');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Leg Press', 'Available', 'img/equipment/legpress.jpg');
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Seated Leg Extension', 'Available', 'img/equipment/seatedlegextension.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Leg Press', 'Available', 'img/equipment/legpress.png');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (3, 1, 'Seated Leg Extension', 'Available', 'img/equipment/seatedlegextension.png');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (4, 1, 'Shoulder Press', 'Available', 'img/equipment/shoulderpress.jpeg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (4, 1, 'Shoulder Press', 'Available', 'img/equipment/shoulderpress.png');
 
-INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (5, 1, 'Lat Pulldown', 'Available', 'img/equipment/latpulldown.jpg');
+INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (5, 1, 'Lat Pulldown', 'Available', 'img/equipment/latpulldown.png');

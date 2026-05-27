@@ -138,7 +138,7 @@ class User
 
     static function getNamesTrainers(PDO $db): array
     {
-        $stmt = $db->query('SELECT CASE 
+        $stmt = $db->query('SELECT id, CASE 
                                 WHEN u.last_name IS NULL THEN u.first_name
                                 ELSE u.first_name || " " || u.last_name  
                             END AS trainer_name

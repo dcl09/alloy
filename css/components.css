@@ -372,3 +372,28 @@
   grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   gap: var(--space-6);
 }
+
+.list-item-split {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px var(--space-4); 
+  border-bottom: 1px solid var(--border-default, #222);
+  color: var(--on-surface);
+  align-items: center;
+}
+
+.schedule-header-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.schedule-header-col {
+  flex: 1;
+}
+
+.schedule-header-actions {
+  width: 160px;
+  text-align: right;
+  white-space: nowrap;
+}

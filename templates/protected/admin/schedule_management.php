@@ -14,9 +14,9 @@ function output_admin_schedule(
 
     if ($mensagem_sucesso): ?>
         <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($mensagem_sucesso) ?></p>
-    <?php endif;
+    <?php endif; ?>
     
-    if ($erro): ?>
+    <?php if ($erro): ?>
         <div class="error-message"><?= htmlspecialchars($erro) ?></div>
     <?php endif; ?>
 
@@ -58,7 +58,7 @@ function output_admin_schedule(
                         </select>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="flex gap-6">
                          <div class="flex flex-1 flex-col gap-2">
                             <label class="form-label">Date & Start Time</label>
                             <input type="datetime-local" name="start_time" class="input-base w-full" required 
@@ -82,18 +82,17 @@ function output_admin_schedule(
                         <label class="form-label">Status</label>
                         <select name="status" class="input-base w-full">
                             <option value="Scheduled" <?= $edit_schedule->status === 'Scheduled' ? 'selected' : '' ?>>Scheduled</option>
-                            <option value="Cancelled" <?= $edit_schedule->status === 'Cancelled' ? 'selected' : '' ?>>Cancelled</option>
+                            <option value=" cancelled" <?= $edit_schedule->status === 'Cancelled' ? 'selected' : '' ?>>Cancelled</option>
                         </select>
                     </div>
                     <?php else: ?>
-                        <!-- Gym ID selection (hidden or dropdown) -->
                          <input type="hidden" name="gym_id" value="1">
                     <?php endif; ?>
                 </div>
 
                 <div class="flex justify-between">
                     <?php if ($edit_schedule): ?>
-                        <a href="?tab=schedule_management" class="btn btn-reset">Cancel</a>
+                        <a href="?tab=schedule_management" class="btn btn-ghost btn-md">Cancel</a>
                     <?php endif; ?>
                     <button type="submit" class="btn btn-neutral btn-md"><?= $edit_schedule ? 'Update Schedule' : 'Add to Schedule' ?></button>
                 </div>
@@ -103,10 +102,10 @@ function output_admin_schedule(
         <div class="profile-grid-full">
             <h3 class="text-lg font-bold text-on-surface mb-4">All Scheduled Classes</h3>
             <div class="card">
-                <div class="p-4 bg-surface-container-low border-b border-outline-variant font-bold text-xs uppercase text-muted flex justify-between">
-                    <span>Class / Trainer</span>
-                    <span>Time / Capacity</span>
-                    <span>Actions</span>
+                <div class="p-4 bg-surface-container-low border-b border-outline-variant font-bold text-xs uppercase text-muted schedule-header-row">
+                    <span class="schedule-header-col">Class / Trainer</span>
+                    <span class="schedule-header-col">Time / Capacity</span>
+                    <div class="schedule-header-actions">Actions</div>
                 </div>
                 <?php foreach ($schedule as $item): 
                     $date = date('M d, H:i', strtotime($item->start_time));
@@ -121,7 +120,7 @@ function output_admin_schedule(
                         <span class="text-sm font-medium"><?= $date ?></span>
                         <span class="text-xs text-muted"><?= $item->current_enrolled ?>/<?= $item->capacity ?> Enrolled</span>
                     </div>
-                    <div class="flex gap-2">
+                    <div class="flex gap-2 justify-end schedule-header-actions">
                         <a href="?tab=schedule_management&edit_id=<?= $item->id ?>" class="btn btn-ghost btn-sm">Edit</a>
                         <form method="POST" action="/actions/action_admin_scheduled_class.php" onsubmit="return confirm('Remove this class from schedule?');">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
@@ -136,3 +135,4 @@ function output_admin_schedule(
         </div>
     </div>
 <?php } ?>
+```
