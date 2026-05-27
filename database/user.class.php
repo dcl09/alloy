@@ -208,4 +208,24 @@ class User
             $phone
         ]);
     }
+
+    public static function updateByAdmin(PDO $db, int $id, string $username, string $email, string $firstName, ?string $lastName, string $phone, string $role, string $password): bool
+    {
+        if (!empty($password)) {
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $db->prepare('
+                UPDATE User 
+                SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?, password = ?
+                WHERE id = ?
+            ');
+            return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $password_hash, $id]);
+        } 
+        
+        $stmt = $db->prepare('
+            UPDATE User 
+            SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?
+            WHERE id = ?
+        ');
+        return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $id]);
+    }
 }

@@ -7,6 +7,23 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
         return;
     }
 
+    if (isset($_GET['action']) && $_GET['action'] === 'edit' && isset($_GET['id'])) {
+        $target_id = (int)$_GET['id'];
+        $user_to_edit = null;
+
+        foreach ($all_users as $user) {
+            if ((int)$user->id === $target_id) {
+                $user_to_edit = $user;
+                break;
+            }
+        }
+
+        if ($user_to_edit) {
+            output_admin_edit_user_form($user_to_edit, $mensagem_erro);
+            return; 
+        }
+    }
+
 ?>
     <header class="flex justify-between items-end mb-8">
         <div>
@@ -61,7 +78,7 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
                         </div>
 
                         <div class="flex gap-2">
-                            <button type="button" class="btn btn-ghost btn-sm">Edit</button>
+                            <a href="profile.php?tab=users&action=edit&id=<?= $u->id ?>" class="btn btn-ghost btn-sm">Edit</a>
 
                             <form method="POST" action="../actions/action_admin_toggle_activate.php">
                                 <input type="hidden" name="user_id" value="<?= $u->id; ?>">
@@ -147,6 +164,79 @@ function output_admin_create_user_form(string $mensagem_erro = "") {
                 <div class="flex justify-end gap-2 mt-4">
                     <a href="profile.php?tab=users" class="btn btn-ghost btn-md">Cancel</a>
                     <button type="submit" class="btn btn-primary btn-md">Register Account</button>
+                </div>
+            </form>
+        </article>
+    </div>
+<?php
+}
+
+function output_admin_edit_user_form(User $user, string $mensagem_erro = "") {
+?>
+    <header class="flex justify-between items-end mb-8">
+        <div>
+            <span class="text-xs uppercase text-muted">Administration</span>
+            <h1 class="text-xl font-bold text-on-surface">Edit Account</h1>
+        </div>
+        <a href="profile.php?tab=users" class="btn btn-neutral btn-md">Return To List</a>
+    </header>
+
+    <?php if (!empty($mensagem_erro)): ?>
+        <div class="error-message flex items-center gap-2 mb-6">
+            <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
+            <?= htmlspecialchars($mensagem_erro); ?>
+        </div>
+    <?php endif; ?>
+
+    <div class="profile-grid profile-grid-full">
+        <article class="card p-6" style="max-width: 600px;">
+            <form method="POST" action="../actions/action_admin_edit_user.php" class="flex flex-col gap-4">
+                
+                <input type="hidden" name="user_id" value="<?= $user->id; ?>">
+                
+                <div class="flex gap-4">
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="text-sm font-semibold text-on-surface">First Name</label>
+                        <input type="text" name="first_name" value="<?= htmlspecialchars($user->firstName); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                    </div>
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="text-sm font-semibold text-on-surface">Surname</label>
+                        <input type="text" name="last_name" value="<?= htmlspecialchars($user->lastName ?? ''); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Username</label>
+                    <input type="text" name="username" value="<?= htmlspecialchars($user->username); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">E-mail</label>
+                    <input type="email" name="email" value="<?= htmlspecialchars($user->email); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Phone Number</label>
+                    <input type="text" name="phone" value="<?= htmlspecialchars($user->phone ?? ''); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">New Password (Leave blank to keep current)</label>
+                    <input type="password" name="password" style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-semibold text-on-surface">Role</label>
+                    <select name="role" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                        <option value="Member" <?= $user->role === 'Member' ? 'selected' : ''; ?>>Member</option>
+                        <option value="Trainer" <?= $user->role === 'Trainer' ? 'selected' : ''; ?>>Trainer</option>
+                        <option value="Admin" <?= $user->role === 'Admin' ? 'selected' : ''; ?>>Admin</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-4">
+                    <a href="profile.php?tab=users" class="btn btn-ghost btn-md">Cancel</a>
+                    <button type="submit" class="btn btn-primary btn-md">Save Changes</button>
                 </div>
             </form>
         </article>
