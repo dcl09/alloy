@@ -546,3 +546,13 @@
   text-transform: uppercase;
   color: var(--on-surface-variant);
 }
+
+.z-50 {
+  z-index: 50;
+}
+.z-60 {
+  z-index: 60;
+}
+.z-\[100\] {
+  z-index: 100;
+}
