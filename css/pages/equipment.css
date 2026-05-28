@@ -1,0 +1,17 @@
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+  gap: var(--space-8);
+}
+
+.card-image-tall {
+  position: relative;
+  height: 18rem;
+  overflow: hidden;
+  background-color: var(--on-background);
+}
+
+.card-image-tall .card-img {
+  object-fit: contain;
+  padding: var(--space-4);
+}

@@ -14,7 +14,7 @@ function output_header(string $title, string $active, array $css_extra = [])
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= htmlspecialchars($title) ?> | GYM</title>
+    <title><?= htmlspecialchars($title) ?> | ALLOY</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,12 +38,13 @@ function output_header(string $title, string $active, array $css_extra = [])
         <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Open Menu">
           <span class="material-symbols-outlined">menu</span>
         </button>
-        <a href="/index.php" class="logo">GYM</a>
+        <a href="/index.php" class="logo">ALLOY</a>
 
         <div class="main-nav">
           <a href="/index.php" <?= ($active === 'home') ? 'class="active"' : '' ?>>Home</a>
           <a href="/classes.php" <?= ($active === 'classes') ? 'class="active"' : '' ?>>Group Classes</a>
           <a href="/trainers.php" <?= ($active === 'trainers') ? 'class="active"' : '' ?>>Trainers</a>
+          <a href="/equipment.php" <?= ($active === 'equipment') ? 'class="active"' : '' ?>>Equipment</a>
         </div>
 
         <div class="header-actions">
@@ -66,7 +67,7 @@ function output_footer()
     <footer class="main-footer">
       <div class="footer-container">
         <div class="footer-brand">
-          <p class="footer-logo">GYM</p>
+          <p class="footer-logo">ALLOY</p>
           <p class="footer-desc">
             The leading fitness club network in Portugal, focused on delivering
             premium training experiences and real results
@@ -93,7 +94,7 @@ function output_footer()
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 GYM Health &amp; Fitness. All rights reserved.</p>
+        <p>© 2026 ALLOY Health &amp; Fitness. All rights reserved.</p>
       </div>
     </footer>
   </body>

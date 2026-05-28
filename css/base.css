@@ -20,6 +20,11 @@
   --cancel-color: #ff4d4d;
   --success: #4caf50;
   --warning: #eab308;
+  --available: #a3c9a8;
+  --on-available: #1a2f24;
+  --in-use: #e2b482;
+  --on-in-use: #3d240d;
+
   --outline-variant: rgba(79, 68, 68, 0.15);
 
   --font-headline: "Montserrat", sans-serif;

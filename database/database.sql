@@ -225,3 +225,25 @@ INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUE
 INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (4, 1, 'Shoulder Press', 'Available', 'img/equipment/shoulderpress.png');
 
 INSERT INTO Equipment (category_id, gym_id, identifier, status, image_url) VALUES (5, 1, 'Lat Pulldown', 'Available', 'img/equipment/latpulldown.png');
+
+/* Reserva de Equipamento */
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (2, 1, '2026-05-28 18:00:00', '2026-05-28 18:45:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (3, 2, '2026-05-28 18:15:00', '2026-05-28 19:00:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (4, 3, '2026-05-28 18:30:00', '2026-05-28 19:15:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (5, 4, '2026-05-28 17:50:00', '2026-05-28 18:35:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (2, 5, '2026-05-28 18:20:00', '2026-05-28 19:05:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (3, 6, '2026-05-28 18:10:00', '2026-05-28 18:55:00');
+
+INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
+VALUES (4, 7, '2026-05-28 18:00:00', '2026-05-28 18:45:00');
