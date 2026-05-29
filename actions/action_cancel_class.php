@@ -2,27 +2,32 @@
 
 declare(strict_types=1);
 session_start();
-
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/enrollment.class.php');
+require_once(__DIR__ . '/../includes/csrf.php');
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.php");
+if (!isset($_SESSION['user_id']) || !isset($_POST['class_schedule_id'])) {
+    http_response_code(403);
     exit();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $db = getDatabaseConnection();
-        $sucesso = Enrollment::deleteEnrollment($db, (int)$_SESSION['user_id'], (int)$_POST['class_schedule_id']);
-
-        if (!$sucesso) {
-            $_SESSION['erro'] = "Could not cancel the enrollment.";
-        }
-    } catch (PDOException $e) {
-        $_SESSION['erro'] = "Database error: " . $e->getMessage();
-    }
+if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    http_response_code(403);
+    exit();
 }
 
-header("Location: ../protected_pages/profile.php?tab=class_booking");
+$db = getDatabaseConnection();
+$userId = (int)$_SESSION['user_id'];
+$classId = (int)$_POST['class_schedule_id'];
+$isAjax = isset($_POST['ajax']) && $_POST['ajax'] === '1';
+
+$success = Enrollment::deleteEnrollment($db, $userId, $classId);
+
+if ($isAjax) {
+    header('Content-Type: application/json');
+    echo json_encode(['status' => $success ? 'success' : 'error']);
+    exit();
+}
+
+header('Location: ' . ($_SERVER['HTTP_REFERER'] ?? '/protected_pages/profile.php'));
 exit();
