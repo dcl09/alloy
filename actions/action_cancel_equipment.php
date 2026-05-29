@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$sucesso) {
             $_SESSION['erro'] = "Could not cancel the reservation.";
         } else {
-            $_SESSION['mensagem_sucesso'] = "Reservation cancelled successfully.";
+            $_SESSION['success_message'] = "Reservation cancelled successfully.";
         }
     } catch (PDOException $e) {
         $_SESSION['erro'] = "Database error: " . $e->getMessage();

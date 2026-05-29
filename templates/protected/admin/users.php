@@ -1,9 +1,9 @@
 <?php
-function output_admin_users(array $all_users, string $mensagem_sucesso = "", string $mensagem_erro = "")
+function output_admin_users(array $all_users, string $successMessage = "", string $errorMessagerMessage = "")
 {
 
     if (isset($_GET['action']) && $_GET['action'] === 'create') {
-        output_admin_create_user_form($mensagem_erro);
+        output_admin_create_user_form($errorMessagerMessage);
         return;
     }
 
@@ -19,8 +19,8 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
         }
 
         if ($user_to_edit) {
-            output_admin_edit_user_form($user_to_edit, $mensagem_erro);
-            return; 
+            output_admin_edit_user_form($user_to_edit, $errorMessagerMessage);
+            return;
         }
     }
 
@@ -33,17 +33,17 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
         <a href="profile.php?tab=users&action=create" class="btn btn-primary btn-md">Create Account</a>
     </header>
 
-    <?php if (!empty($mensagem_sucesso)): ?>
+    <?php if (!empty($successMessage)): ?>
         <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
             <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
-            <?= htmlspecialchars($mensagem_sucesso); ?>
+            <?= htmlspecialchars($successMessage); ?>
         </p>
     <?php endif; ?>
 
-    <?php if (!empty($mensagem_erro)): ?>
+    <?php if (!empty($errorMessagerMessage)): ?>
         <div class="error-message flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($mensagem_erro); ?>
+            <?= htmlspecialchars($errorMessagerMessage); ?>
         </div>
     <?php endif; ?>
 
@@ -52,13 +52,13 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
             <h2 class="text-lg font-bold text-on-surface mb-6">Registered Accounts</h2>
 
             <div class="flex flex-col">
-                <?php foreach ($all_users as $u): 
+                <?php foreach ($all_users as $u):
                     $badge_role = 'badge-secondary';
                     if ($u->role === 'Admin') $badge_role = 'badge-primary';
                     if ($u->role === 'Trainer') $badge_role = 'badge-tertiary';
                 ?>
                     <div class="list-item-split items-center">
-                        
+
                         <div class="flex flex-col gap-1">
                             <strong class="text-base text-on-surface">
                                 <?= htmlspecialchars($u->getFullName()); ?>
@@ -69,7 +69,7 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
 
                         <div class="flex items-center gap-4">
                             <span class="badge <?= $badge_role ?>"><?= htmlspecialchars($u->role); ?></span>
-                            
+
                             <?php if ($u->is_active === 1): ?>
                                 <span class="text-xs text-success font-semibold uppercase tracking-wide">Active</span>
                             <?php else: ?>
@@ -101,7 +101,8 @@ function output_admin_users(array $all_users, string $mensagem_sucesso = "", str
 <?php
 }
 
-function output_admin_create_user_form(string $mensagem_erro = "") {
+function output_admin_create_user_form(string $errorMessagerMessage = "")
+{
 ?>
     <header class="flex justify-between items-end mb-8">
         <div>
@@ -111,17 +112,17 @@ function output_admin_create_user_form(string $mensagem_erro = "") {
         <a href="profile.php?tab=users" class="btn btn-neutral btn-md">Return To List</a>
     </header>
 
-    <?php if (!empty($mensagem_erro)): ?>
+    <?php if (!empty($errorMessagerMessage)): ?>
         <div class="error-message flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($mensagem_erro); ?>
+            <?= htmlspecialchars($errorMessagerMessage); ?>
         </div>
     <?php endif; ?>
 
     <div class="profile-grid profile-grid-full">
         <article class="card p-6" style="max-width: 600px;">
             <form method="POST" action="../actions/action_admin_create_user.php" class="flex flex-col gap-4">
-                
+
                 <div class="flex gap-4">
                     <div class="flex flex-col gap-1 flex-1">
                         <label class="text-sm font-semibold text-on-surface">First Name</label>
@@ -171,7 +172,8 @@ function output_admin_create_user_form(string $mensagem_erro = "") {
 <?php
 }
 
-function output_admin_edit_user_form(User $user, string $mensagem_erro = "") {
+function output_admin_edit_user_form(User $user, string $errorMessagerMessage = "")
+{
 ?>
     <header class="flex justify-between items-end mb-8">
         <div>
@@ -181,19 +183,19 @@ function output_admin_edit_user_form(User $user, string $mensagem_erro = "") {
         <a href="profile.php?tab=users" class="btn btn-neutral btn-md">Return To List</a>
     </header>
 
-    <?php if (!empty($mensagem_erro)): ?>
+    <?php if (!empty($errorMessagerMessage)): ?>
         <div class="error-message flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($mensagem_erro); ?>
+            <?= htmlspecialchars($errorMessagerMessage); ?>
         </div>
     <?php endif; ?>
 
     <div class="profile-grid profile-grid-full">
         <article class="card p-6" style="max-width: 600px;">
             <form method="POST" action="../actions/action_admin_edit_user.php" class="flex flex-col gap-4">
-                
+
                 <input type="hidden" name="user_id" value="<?= $user->id; ?>">
-                
+
                 <div class="flex gap-4">
                     <div class="flex flex-col gap-1 flex-1">
                         <label class="text-sm font-semibold text-on-surface">First Name</label>

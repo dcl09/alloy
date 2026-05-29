@@ -6,9 +6,9 @@ class TrainerDataController implements ProfileTabController
 {
     public function getTemplateArgs(PDO $db, User $user): array
     {
-        $mensagem_sucesso = $_SESSION['mensagem_sucesso'] ?? "";
-        unset($_SESSION['mensagem_sucesso']);
+        $successMessage = $_SESSION['success_message'] ?? "";
+        unset($_SESSION['success_message']);
 
-        return [$user, $mensagem_sucesso];
+        return [$user, $successMessage];
     }
 }

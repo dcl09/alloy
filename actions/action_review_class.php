@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 session_start();
 
 require_once(__DIR__ . '/../database/connection.db.php');
@@ -30,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $db = getDatabaseConnection();
         $eligible = Review::getEligibleClassesForUser($db, (int)$_SESSION['user_id']);
-        
+
         $isEligible = false;
         foreach ($eligible as $class) {
             if ((int)$class['id'] === $gym_class_id) {
@@ -41,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($isEligible) {
             Review::create($db, (int)$_SESSION['user_id'], $gym_class_id, $rating, $comment);
-            $_SESSION['mensagem_sucesso'] = "Review submitted successfully!";
+            $_SESSION['success_message'] = "Review submitted successfully!";
         } else {
             $_SESSION['erro'] = "You are not eligible to review this class.";
         }

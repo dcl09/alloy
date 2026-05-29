@@ -1,16 +1,16 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_admin_class_catalog(array $classes, ?GymClass $edit_class, string $mensagem_sucesso, string $erro)
+function output_admin_class_catalog(array $classes, ?GymClass $edit_class, string $successMessage, string $errorMessage)
 {
     output_profile_title('Class Catalog', 'Manage gym classes');
 
-    if ($mensagem_sucesso): ?>
-        <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($mensagem_sucesso) ?></p>
+    if ($successMessage): ?>
+        <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($successMessage) ?></p>
     <?php endif;
 
-    if ($erro): ?>
-        <div class="error-message"><?= htmlspecialchars($erro) ?></div>
+    if ($errorMessage): ?>
+        <div class="error-message"><?= htmlspecialchars($errorMessage) ?></div>
     <?php endif; ?>
 
     <div class="profile-grid">

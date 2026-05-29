@@ -30,7 +30,7 @@ $password = $_POST['password'] ?? '';
 $role = $_POST['role'] ?? 'Member';
 
 if ($target_id === 0 || empty($first_name) || empty($username) || empty($email) || empty($phone)) {
-    $_SESSION['mensagem_erro'] = "All mandatory fields must be filled.";
+    $_SESSION['error_message'] = "All mandatory fields must be filled.";
     header("Location: ../protected_pages/profile.php?tab=users&action=edit&id=$target_id");
     exit();
 }
@@ -39,14 +39,14 @@ try {
     $sucesso = User::updateByAdmin($db, $target_id, $username, $email, $first_name, $last_name, $phone, $role, $password);
 
     if ($sucesso) {
-        $_SESSION['mensagem_sucesso'] = "Account updated successfully!";
+        $_SESSION['success_message'] = "Account updated successfully!";
         header('Location: ../protected_pages/profile.php?tab=users');
     } else {
-        $_SESSION['mensagem_erro'] = "Failed to update the account.";
+        $_SESSION['error_message'] = "Failed to update the account.";
         header("Location: ../protected_pages/profile.php?tab=users&action=edit&id=$target_id");
     }
 } catch (PDOException $e) {
-    $_SESSION['mensagem_erro'] = "The username or e-mail is already in use.";
+    $_SESSION['error_message'] = "The username or e-mail is already in use.";
     header("Location: ../protected_pages/profile.php?tab=users&action=edit&id=$target_id");
 }
 exit();

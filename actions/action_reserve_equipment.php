@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$sucesso) {
             $_SESSION['erro'] = "Error during reservation. Please try again.";
         } else {
-            $_SESSION['mensagem_sucesso'] = "Equipment reserved successfully!";
+            $_SESSION['success_message'] = "Equipment reserved successfully!";
         }
     } catch (PDOException $e) {
         $_SESSION['erro'] = "Database error: " . $e->getMessage();

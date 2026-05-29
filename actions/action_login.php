@@ -25,10 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header("Location: ../protected_pages/profile.php");
             exit();
         } else {
-            $_SESSION['erro_login'] = "Username ou Password incorretos!";
+            $_SESSION['login_error'] = "Username ou Password incorretos!";
         }
     } catch (PDOException $e) {
-        $_SESSION['erro_login'] = "Erro de ligação à base de dados.";
+        $_SESSION['login_error'] = "Erro de ligação à base de dados.";
     }
 }
 

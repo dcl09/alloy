@@ -1,16 +1,19 @@
 <?php
+
 declare(strict_types=1);
 require_once(__DIR__ . '/../../../database/review.class.php');
 
-class ReviewsController implements ProfileTabController {
-    public function getTemplateArgs(PDO $db, User $user): array {
+class ReviewsController implements ProfileTabController
+{
+    public function getTemplateArgs(PDO $db, User $user): array
+    {
         $title = 'Reviews';
         $subtitle = 'Class Feedback';
         $eligible = Review::getEligibleClassesForUser($db, (int)$user->id);
         $my_reviews = Review::getByUser($db, (int)$user->id);
-        $mensagem_sucesso = $_SESSION['mensagem_sucesso'] ?? "";
-        unset($_SESSION['mensagem_sucesso']);
-        $erro = $_SESSION['erro'] ?? "";
+        $successMessage = $_SESSION['success_message'] ?? "";
+        unset($_SESSION['success_message']);
+        $errorMessage = $_SESSION['erro'] ?? "";
         unset($_SESSION['erro']);
         $edit_id = isset($_GET['edit_id']) ? (int)$_GET['edit_id'] : null;
 
@@ -28,7 +31,6 @@ class ReviewsController implements ProfileTabController {
             }
         }
 
-        return [$title, $subtitle, $eligible, $my_reviews, $mensagem_sucesso, $erro, $edit_id];
+        return [$title, $subtitle, $eligible, $my_reviews, $successMessage, $errorMessage, $edit_id];
     }
 }
-

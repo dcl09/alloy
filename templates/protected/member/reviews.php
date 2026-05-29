@@ -4,22 +4,22 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../../components/profile_titles.php');
 require_once(__DIR__ . '/../../components/stars.php');
 
-function output_member_reviews(string $title, string $subtitle, array $eligible, array $my_reviews, string $mensagem_sucesso, string $erro, ?int $edit_id)
+function output_member_reviews(string $title, string $subtitle, array $eligible, array $my_reviews, string $successMessage, string $errorMessage, ?int $edit_id)
 {
     output_profile_title($title, $subtitle);
 ?>
 
-    <?php if (!empty($mensagem_sucesso)): ?>
+    <?php if (!empty($successMessage)): ?>
         <div class="flex items-center gap-2 mb-8 p-4 rounded" style="color: var(--success); background: rgba(76, 175, 80, 0.08); border-left: 4px solid var(--success); font-size: 0.875rem; font-weight: 600;">
             <span class="material-symbols-outlined" style="font-size: 20px;">check_circle</span>
-            <?= htmlspecialchars($mensagem_sucesso) ?>
+            <?= htmlspecialchars($successMessage) ?>
         </div>
     <?php endif; ?>
 
-    <?php if (!empty($erro)): ?>
+    <?php if (!empty($errorMessage)): ?>
         <div class="error-message flex items-center gap-2 mb-8">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($erro) ?>
+            <?= htmlspecialchars($errorMessage) ?>
         </div>
     <?php endif; ?>
 

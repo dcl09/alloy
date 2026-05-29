@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 session_start();
 
@@ -12,7 +13,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
- $user = User::getById(getDatabaseConnection(), (int)$_SESSION['user_id']);
+$user = User::getById(getDatabaseConnection(), (int)$_SESSION['user_id']);
 
 if (!$user || $user->role !== 'Admin') {
     header("Location: /index.php");
@@ -28,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $db = getDatabaseConnection();
     $action = $_POST['action'] ?? '';
-    
+
     try {
         if ($action === 'create') {
             $gym_class_id = (int)$_POST['gym_class_id'];
@@ -39,8 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $capacity = (int)$_POST['capacity'];
 
             ScheduledClass::createSchedule($db, $gym_class_id, $trainer_id, $gym_id, $start_time, $end_time, $capacity);
-            $_SESSION['mensagem_sucesso'] = "Class scheduled successfully.";
-
+            $_SESSION['success_message'] = "Class scheduled successfully.";
         } elseif ($action === 'edit') {
             $id = (int)$_POST['id'];
             $trainer_id = (int)$_POST['trainer_id'];
@@ -50,12 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $status = $_POST['status'] ?? 'Scheduled';
 
             ScheduledClass::updateSchedule($db, $id, $trainer_id, $start_time, $end_time, $capacity, $status);
-            $_SESSION['mensagem_sucesso'] = "Schedule updated successfully.";
-
+            $_SESSION['success_message'] = "Schedule updated successfully.";
         } elseif ($action === 'delete') {
             $id = (int)$_POST['id'];
             ScheduledClass::deleteSchedule($db, $id);
-            $_SESSION['mensagem_sucesso'] = "Scheduled class removed.";
+            $_SESSION['success_message'] = "Scheduled class removed.";
         }
     } catch (\PDOException $e) {
         $_SESSION['erro'] = "Database error: " . $e->getMessage();

@@ -11,12 +11,12 @@ if (isset($_SESSION['user_id'])) {
 require_once(__DIR__ . '/templates/common.php');
 require_once(__DIR__ . '/templates/public/login.php');
 
-$erro = "";
-if (isset($_SESSION['erro_login'])) {
-    $erro = $_SESSION['erro_login'];
-    unset($_SESSION['erro_login']);
+$errorMessage = "";
+if (isset($_SESSION['login_error'])) {
+    $errorMessage = $_SESSION['login_error'];
+    unset($_SESSION['login_error']);
 }
 
 output_header('Login', 'login', ['css/pages/login.css']);
-output_login($erro);
+output_login($errorMessage);
 output_footer();

@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db = getDatabaseConnection();
         $sucesso = Enrollment::createEnrollment($db, (int)$_SESSION['user_id'], (int)$_POST['class_schedule_id']);
         if (!$sucesso) {
-            $_SESSION['erro_registo'] = "Error during enrollment. Please try again.";
+            $_SESSION['register_error'] = "Error during enrollment. Please try again.";
         }
     } catch (PDOException $e) {
         $_SESSION['erro'] = "Erro na base de dados: " . $e->getMessage();

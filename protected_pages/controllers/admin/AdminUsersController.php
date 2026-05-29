@@ -8,12 +8,12 @@ class AdminUsersController implements ProfileTabController
     {
         $all_users = User::getAll($db);
 
-        $mensagem_sucesso = $_SESSION['mensagem_sucesso'] ?? "";
-        unset($_SESSION['mensagem_sucesso']);
-        
-        $mensagem_erro = $_SESSION['mensagem_erro'] ?? "";
-        unset($_SESSION['mensagem_erro']);
+        $successMessage = $_SESSION['success_message'] ?? "";
+        unset($_SESSION['success_message']);
 
-        return [$all_users, $mensagem_sucesso, $mensagem_erro];
+        $errorMessagerMessage = $_SESSION['error_message'] ?? "";
+        unset($_SESSION['error_message']);
+
+        return [$all_users, $successMessage, $errorMessagerMessage];
     }
 }

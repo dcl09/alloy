@@ -16,7 +16,7 @@ if (!isset($_SESSION['user_id'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
-        $_SESSION['mensagem_erro'] = "Invalid CSRF token.";
+        $_SESSION['error_message'] = "Invalid CSRF token.";
         header('Location: ../protected_pages/profile.php?tab=support_and_disputes');
         exit();
     }
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $new_status = trim($_POST['new_status'] ?? '');
 
     if ($ticket_id === 0 || empty($new_status)) {
-        $_SESSION['mensagem_erro'] = "Invalid data submitted.";
+        $_SESSION['error_message'] = "Invalid data submitted.";
         header('Location: ../protected_pages/profile.php?tab=support_and_disputes');
         exit();
     }
@@ -42,12 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sucesso = Dispute::updateStatus($db, $ticket_id, $new_status);
 
         if ($sucesso) {
-            $_SESSION['mensagem_sucesso'] = "Ticket status updated successfully!";
+            $_SESSION['success_message'] = "Ticket status updated successfully!";
         } else {
-            $_SESSION['mensagem_erro'] = "Failed to update the ticket status.";
+            $_SESSION['error_message'] = "Failed to update the ticket status.";
         }
     } catch (PDOException $e) {
-        $_SESSION['mensagem_erro'] = "Database error: " . $e->getMessage();
+        $_SESSION['error_message'] = "Database error: " . $e->getMessage();
     }
 }
 

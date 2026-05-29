@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($user->save($db)) {
-            $_SESSION['mensagem_sucesso'] = "Perfil atualizado com sucesso!";
+            $_SESSION['success_message'] = "Perfil atualizado com sucesso!";
         }
     }
 }

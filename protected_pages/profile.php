@@ -22,10 +22,10 @@ if (!$user) {
     die(header('Location: /logout.php'));
 }
 
-$mensagem_sucesso = "";
-if (isset($_SESSION['mensagem_sucesso'])) {
-    $mensagem_sucesso = $_SESSION['mensagem_sucesso'];
-    unset($_SESSION['mensagem_sucesso']);
+$successMessage = "";
+if (isset($_SESSION['success_message'])) {
+    $successMessage = $_SESSION['success_message'];
+    unset($_SESSION['success_message']);
 }
 
 $role_menus = [
@@ -88,6 +88,6 @@ if (isset($tab_config['controller']) && class_exists($tab_config['controller']))
 
 $partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
 
-output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css', '/css/pages/equipment.css']);
+output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css', '/css/pages/equipment.css'], ['/js/equipment.js', '/js/classes.js']);
 output_profile($user, $menu_items, $tab_config['function'], $args, $partial_view_to_include);
 output_footer();

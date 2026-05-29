@@ -16,7 +16,7 @@ if (!isset($_SESSION['user_id'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
-        $_SESSION['mensagem_erro'] = "Invalid CSRF token.";
+        $_SESSION['error_message'] = "Invalid CSRF token.";
         header('Location: ../protected_pages/profile.php?tab=support_and_disputes');
         exit();
     }
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description'] ?? '');
 
     if (empty($category) || empty($description)) {
-        $_SESSION['mensagem_erro'] = "All fields are required.";
+        $_SESSION['error_message'] = "All fields are required.";
         header('Location: ../protected_pages/profile.php?tab=support_and_disputes');
         exit();
     }
@@ -42,12 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sucesso = Dispute::create($db, $current_user->id, $category, $description);
 
         if ($sucesso) {
-            $_SESSION['mensagem_sucesso'] = "Report submitted successfully!";
+            $_SESSION['success_message'] = "Report submitted successfully!";
         } else {
-            $_SESSION['mensagem_erro'] = "Failed to submit the report.";
+            $_SESSION['error_message'] = "Failed to submit the report.";
         }
     } catch (PDOException $e) {
-        $_SESSION['mensagem_erro'] = "Database error: " . $e->getMessage();
+        $_SESSION['error_message'] = "Database error: " . $e->getMessage();
     }
 }
 

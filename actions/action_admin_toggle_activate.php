@@ -21,7 +21,7 @@ if (!$current_user || $current_user->role !== 'Admin') {
 }
 
 if (!isset($_POST['user_id']) || !isset($_POST['current_status'])) {
-    $_SESSION['mensagem_erro'] = "Dados inválidos para alteração de estado.";
+    $_SESSION['error_message'] = "Dados inválidos para alteração de estado.";
     header('Location: ../protected_pages/profile.php?tab=users');
     exit();
 }
@@ -30,7 +30,7 @@ $target_user_id = (int)$_POST['user_id'];
 $current_status = (int)$_POST['current_status'];
 
 if ($target_user_id === $current_user->id) {
-    $_SESSION['mensagem_erro'] = "Não podes desativar a tua própria conta de Administrador!";
+    $_SESSION['error_message'] = "Não podes desativar a tua própria conta de Administrador!";
     header('Location: ../protected_pages/profile.php?tab=users');
     exit();
 }
@@ -38,9 +38,9 @@ if ($target_user_id === $current_user->id) {
 $sucesso = User::toggleActive($db, $target_user_id, $current_status);
 
 if ($sucesso) {
-    $_SESSION['mensagem_sucesso'] = "Estado do utilizador atualizado com sucesso!";
+    $_SESSION['success_message'] = "Estado do utilizador atualizado com sucesso!";
 } else {
-    $_SESSION['mensagem_erro'] = "Erro ao tentar atualizar o estado do utilizador.";
+    $_SESSION['error_message'] = "Erro ao tentar atualizar o estado do utilizador.";
 }
 
 header('Location: ../protected_pages/profile.php?tab=users');

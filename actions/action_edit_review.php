@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 session_start();
 require_once(__DIR__ . '/../database/connection.db.php');
@@ -40,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = Review::update($db, $review_id, (int)$_SESSION['user_id'], $rating, $comment);
 
         if ($success) {
-            $_SESSION['mensagem_sucesso'] = "Review updated successfully!";
+            $_SESSION['success_message'] = "Review updated successfully!";
         } else {
             $_SESSION['erro'] = "Failed to update review.";
         }

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 session_start();
 
@@ -12,8 +13,8 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
- $db = getDatabaseConnection();
- $user = User::getById($db, (int)$_SESSION['user_id']);
+$db = getDatabaseConnection();
+$user = User::getById($db, (int)$_SESSION['user_id']);
 
 if (!$user || $user->role !== 'Admin') {
     header("Location: /index.php");
@@ -35,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = trim($_POST['name'] ?? '');
             $description = trim($_POST['description'] ?? '');
             $category = trim($_POST['category'] ?? '');
-            
+
             $image_url = $_POST['existing_image'] ?? '';
             if (isset($_FILES['class_image']) && $_FILES['class_image']['error'] === UPLOAD_ERR_OK) {
                 $ext = strtolower(pathinfo($_FILES['class_image']['name'], PATHINFO_EXTENSION));
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
             }
-            
+
             if ($image_url === '') $image_url = 'img/classes/default.jpeg';
 
             if (empty($name) || empty($category)) {
@@ -55,8 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             GymClass::create($db, $name, $description, $image_url, $category);
-            $_SESSION['mensagem_sucesso'] = "Class created successfully.";
-
+            $_SESSION['success_message'] = "Class created successfully.";
         } elseif ($action === 'edit' && $id) {
             $name = trim($_POST['name'] ?? '');
             $description = trim($_POST['description'] ?? '');
@@ -73,15 +73,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
             }
-            
-            if ($image_url === '') $image_url = 'img/classes/default.jpeg';
-            
-            GymClass::update($db, $id, $name, $description, $image_url, $category);
-            $_SESSION['mensagem_sucesso'] = "Class updated successfully.";
 
+            if ($image_url === '') $image_url = 'img/classes/default.jpeg';
+
+            GymClass::update($db, $id, $name, $description, $image_url, $category);
+            $_SESSION['success_message'] = "Class updated successfully.";
         } elseif ($action === 'delete' && $id) {
             GymClass::delete($db, $id);
-            $_SESSION['mensagem_sucesso'] = "Class deleted successfully.";
+            $_SESSION['success_message'] = "Class deleted successfully.";
         } else {
             $_SESSION['erro'] = "Invalid action.";
         }

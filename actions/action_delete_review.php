@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 session_start();
 require_once(__DIR__ . '/../database/connection.db.php');
@@ -32,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = Review::delete($db, $review_id, (int)$_SESSION['user_id']);
 
         if ($success) {
-            $_SESSION['mensagem_sucesso'] = "Review deleted successfully!";
+            $_SESSION['success_message'] = "Review deleted successfully!";
         } else {
             $_SESSION['erro'] = "Failed to delete review.";
         }

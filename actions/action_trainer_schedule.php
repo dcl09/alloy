@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 session_start();
 
@@ -12,8 +13,8 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
- $db = getDatabaseConnection();
- $user = User::getById($db, (int)$_SESSION['user_id']);
+$db = getDatabaseConnection();
+$user = User::getById($db, (int)$_SESSION['user_id']);
 
 if (!$user || $user->role !== 'Trainer') {
     header("Location: /index.php");
@@ -28,13 +29,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $action = $_POST['action'] ?? '';
-    
+
     try {
         if ($action === 'edit') {
             $id = (int)$_POST['id'];
-            
+
             $class = ScheduledClass::getByIdForAdmin($db, $id);
-            
+
             if (!$class) {
                 throw new Exception("Class not found.");
             }
@@ -53,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             ScheduledClass::updateSchedule($db, $id, $trainer_id, $start_time, $end_time, $capacity, $class->status);
-            $_SESSION['mensagem_sucesso'] = "Schedule updated successfully.";
+            $_SESSION['success_message'] = "Schedule updated successfully.";
         }
     } catch (\PDOException $e) {
         $_SESSION['erro'] = "Database error: " . $e->getMessage();

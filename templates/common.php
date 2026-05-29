@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../includes/csrf.php');
 
-function output_header(string $title, string $active, array $css_extra = [])
+function output_header(string $title, string $active, array $css_extra = [], array $js_extra = [])
 {
   if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -30,6 +30,9 @@ function output_header(string $title, string $active, array $css_extra = [])
       <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>" />
     <?php } ?>
     <script src="/js/main.js" defer></script>
+    <?php foreach ($js_extra as $js) { ?>
+      <script src="<?= htmlspecialchars($js) ?>" defer></script>
+    <?php } ?>
   </head>
 
   <body>

@@ -29,7 +29,7 @@ $password = $_POST['password'] ?? '';
 $role = $_POST['role'] ?? 'Member';
 
 if (empty($first_name) || empty($last_name) || empty($username) || empty($email) || empty($password) || empty($phone)) {
-    $_SESSION['mensagem_erro'] = "All fields are required.";
+    $_SESSION['error_message'] = "All fields are required.";
     header('Location: ../protected_pages/profile.php?tab=users&action=create');
     exit();
 }
@@ -38,14 +38,14 @@ try {
     $sucesso = User::createByAdmin($db, $username, $email, $password, $first_name, $last_name, $role, $phone);
 
     if ($sucesso) {
-        $_SESSION['mensagem_sucesso'] = "Account for $role created successfully!";
+        $_SESSION['success_message'] = "Account for $role created successfully!";
         header('Location: ../protected_pages/profile.php?tab=users');
     } else {
-        $_SESSION['mensagem_erro'] = "Failed to create the account.";
+        $_SESSION['error_message'] = "Failed to create the account.";
         header('Location: ../protected_pages/profile.php?tab=users&action=create');
     }
 } catch (PDOException $e) {
-    $_SESSION['mensagem_erro'] = "The username or e-mail is already in use.";
+    $_SESSION['error_message'] = "The username or e-mail is already in use.";
     header('Location: ../protected_pages/profile.php?tab=users&action=create');
 }
 exit();

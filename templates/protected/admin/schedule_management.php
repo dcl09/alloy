@@ -7,17 +7,17 @@ function output_admin_schedule(
     array $trainers,
     array $gyms,
     ?ScheduledClass $edit_schedule,
-    string $mensagem_sucesso,
-    string $erro
+    string $successMessage,
+    string $errorMessage
 ) {
     output_profile_title('Schedule Management', 'Assign trainers & manage times');
 
-    if ($mensagem_sucesso): ?>
-        <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($mensagem_sucesso) ?></p>
+    if ($successMessage): ?>
+        <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($successMessage) ?></p>
     <?php endif; ?>
 
-    <?php if ($erro): ?>
-        <div class="error-message"><?= htmlspecialchars($erro) ?></div>
+    <?php if ($errorMessage): ?>
+        <div class="error-message"><?= htmlspecialchars($errorMessage) ?></div>
     <?php endif; ?>
 
     <div class="profile-grid">

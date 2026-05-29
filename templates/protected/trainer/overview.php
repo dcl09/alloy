@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_trainer_overview(User $user, string $mensagem_sucesso, string $title, string $subtitle)
+function output_trainer_overview(User $user, string $successMessage, string $title, string $subtitle)
 {
     output_profile_title($title, $subtitle, true);
 
@@ -11,10 +11,10 @@ function output_trainer_overview(User $user, string $mensagem_sucesso, string $t
         <article class="card p-6">
             <h2 class="text-lg font-bold text-on-surface mb-6">Personal Information</h2>
 
-            <?php if (!empty($mensagem_sucesso)): ?>
+            <?php if (!empty($successMessage)): ?>
                 <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
                     <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
-                    <?php echo $mensagem_sucesso; ?>
+                    <?php echo $successMessage; ?>
                 </p>
             <?php endif; ?>
 

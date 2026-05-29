@@ -1,5 +1,5 @@
 <?php
-function output_login(?string $erro)
+function output_login(?string $errorMessage)
 { ?>
   <main class="main-content pt-header flex flex-1 items-center justify-center container">
     <div class="w-full max-w-lg">
@@ -8,10 +8,10 @@ function output_login(?string $erro)
         <h2 class="text-xl font-bold text-on-surface mb-2">Log In</h2>
         <p class="text-sm text-muted mb-8">Enter your details to access your Private Area</p>
 
-        <?php if (!empty($erro)): ?>
+        <?php if (!empty($errorMessage)): ?>
           <div class="error-message flex items-center gap-2 mb-6">
             <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($erro); ?>
+            <?= htmlspecialchars($errorMessage); ?>
           </div>
         <?php endif; ?>
 

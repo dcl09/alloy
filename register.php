@@ -11,12 +11,12 @@ if (isset($_SESSION['user_id'])) {
 require_once(__DIR__ . '/templates/common.php');
 require_once(__DIR__ . '/templates/public/register.php');
 
-$erro = "";
-if (isset($_SESSION['erro_registo'])) {
-    $erro = $_SESSION['erro_registo'];
-    unset($_SESSION['erro_registo']);
+$errorMessage = "";
+if (isset($_SESSION['register_error'])) {
+    $errorMessage = $_SESSION['register_error'];
+    unset($_SESSION['register_error']);
 }
 
 output_header('Registo', 'register', ['css/pages/login.css']);
-output_register($erro);
+output_register($errorMessage);
 output_footer();

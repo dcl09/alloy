@@ -8,9 +8,9 @@ class MemberOverviewController implements ProfileTabController
     {
         $title = 'Overview';
         $subtitle = 'Control Panel';
-        $mensagem_sucesso = $_SESSION['mensagem_sucesso'] ?? "";
-        unset($_SESSION['mensagem_sucesso']);
+        $successMessage = $_SESSION['success_message'] ?? "";
+        unset($_SESSION['success_message']);
 
-        return [$user, $mensagem_sucesso, $title, $subtitle];
+        return [$user, $successMessage, $title, $subtitle];
     }
 }
