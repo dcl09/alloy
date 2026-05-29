@@ -36,8 +36,7 @@ $role_menus = [
         'reviews' => ['label' => 'Reviews', 'file' => 'member/reviews.php', 'function' => 'output_member_reviews', 'controller' => ReviewsController::class],
         'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment', 'controller' => ReserveEquipmentController::class],
         'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes', 'controller' => SupportAndDisputesController::class],
-        'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_member_settings'],
-        'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
+        'profile_settings' => ['label' => 'Profile Settings', 'file' => 'member/profile_settings.php', 'function' => 'output_member_profile_settings', 'controller' => ProfileSettingsController::class]
     ],
     'Trainer' => [
         'overview' => ['label' => 'Overview', 'file' => 'trainer/overview.php', 'function' => 'output_trainer_overview', 'controller' => TrainerOverviewController::class],
