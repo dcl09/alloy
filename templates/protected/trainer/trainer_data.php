@@ -1,27 +1,46 @@
 <?php
+
+declare(strict_types=1);
+
+require_once(__DIR__ . '/../../components/profile_titles.php');
+require_once(__DIR__ . '/../../components/user_info_form.php');
+require_once(__DIR__ . '/../../components/change_password_form.php');
 require_once(__DIR__ . '/../../components/form_helpers.php');
-function output_trainer_data(User $user, string $successMessage)
-{ ?>
-  <header class="flex justify-between items-end mb-8">
-    <div>
-      <span class="text-xs uppercase text-muted">Professional Profile</span>
-      <h1 class="text-xl font-bold text-on-surface">Trainer Data</h1>
+
+function output_trainer_data(User $user, string $successMessage, string $errorMessage, string $title, string $subtitle)
+{
+  output_profile_title($title, $subtitle, false);
+?>
+
+  <?php if (!empty($successMessage)): ?>
+    <div class="flex items-center gap-2 mb-8 p-4 rounded" style="color: var(--success); background: rgba(76, 175, 80, 0.08); border-left: 4px solid var(--success); font-size: 0.875rem; font-weight: 600;">
+      <span class="material-symbols-outlined" style="font-size: 20px;">check_circle</span>
+      <?= htmlspecialchars($successMessage) ?>
     </div>
-  </header>
+  <?php endif; ?>
 
-  <div class="profile-grid profile-grid-full">
+  <?php if (!empty($errorMessage)): ?>
+    <div class="error-message flex items-center gap-2 mb-8">
+      <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
+      <?= htmlspecialchars($errorMessage) ?>
+    </div>
+  <?php endif; ?>
 
-    <section class="card p-6">
-      <h2 class="text-lg font-bold text-on-surface mb-2">Your Biography & Specialties</h2>
+  <div class="flex flex-col gap-8 w-full max-w-4xl">
 
-      <?php if (!empty($successMessage)): ?>
-        <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
-          <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
-          <?php echo $successMessage; ?>
-        </p>
-      <?php endif; ?>
+    <!-- Personal Information Section -->
+    <article class="card p-8 flex flex-col">
+      <h2 class="text-xl font-bold text-on-surface mb-8">Personal Information</h2>
+      <?php
+      output_user_info_form($user, 'profile');
+      ?>
+    </article>
 
-      <form method="POST" action="../actions/action_edit_profile.php">
+    <!-- Professional Profile Section -->
+    <article class="card p-8 flex flex-col">
+      <h2 class="text-xl font-bold text-on-surface mb-8">Biography & Specialties</h2>
+
+      <form method="POST" action="/actions/action_edit_profile.php" class="flex flex-col flex-1">
         <input type="hidden" name="current_tab" value="profile">
 
         <div class="info-grid">
@@ -35,10 +54,22 @@ function output_trainer_data(User $user, string $successMessage)
           ?>
         </div>
 
-        <div class="flex gap-4 justify-end mt-6">
-          <button type="submit" class="btn btn-neutral btn-md">Save</button>
+        <div class="flex gap-4 justify-end items-center mt-10 pt-6" style="border-top: 1px solid var(--outline-variant);">
+          <button type="reset" class="btn btn-reset">Reset</button>
+          <button type="submit" class="btn btn-neutral btn-md">Save Changes</button>
         </div>
       </form>
-    </section>
+    </article>
+
+    <!-- Security Section -->
+    <article class="card p-8 flex flex-col">
+      <h2 class="text-xl font-bold text-on-surface mb-8">Security</h2>
+      <?php
+      output_change_password_form('protected_pages/profile.php?tab=profile');
+      ?>
+    </article>
+
   </div>
-<?php } ?>
+<?php
+}
+?>

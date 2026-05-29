@@ -42,9 +42,7 @@ $role_menus = [
         'overview' => ['label' => 'Overview', 'file' => 'trainer/overview.php', 'function' => 'output_trainer_overview', 'controller' => TrainerOverviewController::class],
         'my_schedule' => ['label' => 'My Schedule', 'file' => 'trainer/my_schedule.php', 'function' => 'output_trainer_schedule', 'controller' => TrainerScheduleController::class],
         'my_students' => ['label' => 'My Students', 'file' => 'trainer/my_students.php', 'function' => 'output_trainer_my_students', 'controller' => MyStudentsController::class],
-        'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_trainer_settings'],
-        'profile' => ['label' => 'Profile', 'file' => 'trainer/trainer_data.php', 'function' => 'output_trainer_data', 'controller' => TrainerDataController::class],
-        'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
+        'profile' => ['label' => 'Profile Settings', 'file' => 'trainer/trainer_data.php', 'function' => 'output_trainer_data', 'controller' => TrainerDataController::class]
     ],
     'Admin' => [
         'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],
@@ -52,8 +50,7 @@ $role_menus = [
         'class_catalog' => ['label' => 'Class Catalog', 'file' => 'admin/class_catalog.php', 'function' => 'output_admin_class_catalog', 'controller' => ClassCatalogController::class],
         'schedule_management' => ['label' => 'Schedule & Trainers', 'file' => 'admin/schedule_management.php', 'function' => 'output_admin_schedule', 'controller' => ScheduleController::class],
         'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'admin/support_and_disputes.php', 'function' => 'output_admin_support_and_disputes', 'controller' => AdminSupportController::class],
-        'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_admin_settings'],
-        'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
+        'profile_settings' => ['label' => 'Profile Settings', 'file' => 'admin/profile_settings.php', 'function' => 'output_admin_profile_settings', 'controller' => AdminProfileController::class]
     ]
 ];
 
