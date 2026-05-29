@@ -66,38 +66,41 @@ function output_header(string $title, string $active, array $css_extra = [], arr
 
 function output_footer()
 {
+  $is_logged_in = isset($_SESSION['user_id']);
+  $grid_class = $is_logged_in ? 'footer-logged-in' : 'footer-logged-out';
   ?>
     <footer class="main-footer">
-      <div class="footer-container">
+      <div class="footer-container <?= $grid_class ?>">
         <div class="footer-brand">
           <p class="footer-logo">ALLOY</p>
           <p class="footer-desc">
             The leading fitness club network in Portugal, focused on delivering
-            premium training experiences and real results
+            premium training experiences and real results.
           </p>
         </div>
 
         <nav class="footer-nav" aria-label="Explore">
           <h3 class="footer-title">Explore</h3>
           <ul>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="classes.php">Group Classes</a></li>
-            <li><a href="trainers.php">Trainers</a></li>
+            <li><a href="/classes.php">Group Classes</a></li>
+            <li><a href="/trainers.php">Trainers</a></li>
+            <li><a href="/equipment.php">Equipment</a></li>
           </ul>
         </nav>
 
-        <nav class="footer-nav" aria-label="Legal">
-          <h3 class="footer-title">Legal</h3>
-          <ul>
-            <li><a href="#">Privacy</a></li>
-            <li><a href="#">Terms</a></li>
-            <li><a href="#">Contacts</a></li>
-          </ul>
-        </nav>
+        <?php if (!$is_logged_in): ?>
+          <nav class="footer-nav" aria-label="Members">
+            <h3 class="footer-title">Members</h3>
+            <ul>
+              <li><a href="/login.php">Login</a></li>
+              <li><a href="/register.php">Join Now</a></li>
+            </ul>
+          </nav>
+        <?php endif; ?>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 ALLOY Health &amp; Fitness. All rights reserved.</p>
+        <p>&copy; <?= date('Y') ?> ALLOY Health &amp; Fitness. All rights reserved.</p>
       </div>
     </footer>
   </body>
@@ -105,3 +108,4 @@ function output_footer()
   </html>
 <?php
 }
+?>
