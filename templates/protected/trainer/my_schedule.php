@@ -1,17 +1,18 @@
 <?php
+
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
 function output_trainer_schedule(string $title, string $subtitle, array $classes)
 {
-    ouput_profile_title($title, $subtitle);
+    output_profile_title($title, $subtitle);
 ?>
 
     <!-- edit schedule modal (we keep this hidden by default) -->
     <div id="edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm hidden" aria-hidden="true">
         <div class="card p-8 max-w-lg w-full mx-4 shadow-lg relative" role="dialog" aria-modal="true">
-            
+
             <div class="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
                 <h2 class="text-xl font-bold text-on-surface">Edit Schedule</h2>
                 <button type="button" id="cancel-modal-btn" onclick="closeEditModal()" class="text-muted hover:text-on-surface">
@@ -64,54 +65,53 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
         </div>
     <?php else: ?>
         <div class="classes-grid">
-            <?php foreach ($classes as $class): 
+            <?php foreach ($classes as $class):
                 $start = strtotime($class->start_time);
                 $end = strtotime($class->end_time);
                 $day_str = date('M d', $start);
                 $time_str = date('H:i', $start);
                 $duration = round(($end - $start) / 60);
-                
+
                 // data for script
                 $js_start = date('Y-m-d\TH:i', $start);
                 $js_end = date('Y-m-d\TH:i', $end);
                 $img_url = ltrim($class->gymClass->image_url, '/');
             ?>
-            <article class="card shadow hover-zoom-img flex flex-col h-full">
-                <div class="card-image-wrapper">
-                    <img src="/<?= htmlspecialchars($img_url) ?>" alt="<?= htmlspecialchars($class->gymClass->name) ?>" class="card-img" loading="lazy" />
-                    <div class="absolute top-4 left-4 bg-surface-container-high bg-opacity-90 backdrop-blur-md rounded px-3 py-2 border border-outline-variant">
-                        <span class="block text-[10px] text-tertiary uppercase tracking-wider font-bold"><?= date('l', $start) ?></span>
-                        <span class="block text-lg font-bold text-on-surface leading-none"><?= htmlspecialchars($day_str) ?></span>
-                    </div>
-                </div>
-
-                <div class="card-content flex-1 flex flex-col">
-                    <div class="mb-4">
-                        <span class="badge badge-tertiary mb-2 inline-block"><?= htmlspecialchars($class->gymClass->category) ?></span>
-                        <h3 class="text-xl font-bold text-on-surface leading-tight"><?= htmlspecialchars($class->gymClass->name) ?></h3>
-                    </div>
-
-                    <div class="flex items-center justify-between text-sm text-muted mb-6 mt-auto">
-                        <div class="flex items-center gap-2">
-                            <span class="material-symbols-outlined text-tertiary">schedule</span>
-                            <span><?= htmlspecialchars($time_str) ?> (<?= $duration ?>m)</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="material-symbols-outlined text-tertiary">groups</span>
-                            <span><?= (int)$class->current_enrolled ?> / <?= (int)$class->capacity ?></span>
+                <article class="card shadow hover-zoom-img flex flex-col h-full">
+                    <div class="card-image-wrapper">
+                        <img src="/<?= htmlspecialchars($img_url) ?>" alt="<?= htmlspecialchars($class->gymClass->name) ?>" class="card-img" loading="lazy" />
+                        <div class="absolute top-4 left-4 bg-surface-container-high bg-opacity-90 backdrop-blur-md rounded px-3 py-2 border border-outline-variant">
+                            <span class="block text-[10px] text-tertiary uppercase tracking-wider font-bold"><?= date('l', $start) ?></span>
+                            <span class="block text-lg font-bold text-on-surface leading-none"><?= htmlspecialchars($day_str) ?></span>
                         </div>
                     </div>
 
-                    <button 
-                        type="button" 
-                        class="btn btn-ghost btn-sm w-full border-outline-variant hover:bg-surface-container-high"
-                        onclick="openEditModal(<?= $class->id ?>, '<?= htmlspecialchars($class->gymClass->name) ?>', '<?= $js_start ?>', '<?= $js_end ?>', <?= $class->capacity ?>)"
-                    >
-                        <span class="material-symbols-outlined text-sm align-middle mr-1">edit</span>
-                        Edit Schedule
-                    </button>
-                </div>
-            </article>
+                    <div class="card-content flex-1 flex flex-col">
+                        <div class="mb-4">
+                            <span class="badge badge-tertiary mb-2 inline-block"><?= htmlspecialchars($class->gymClass->category) ?></span>
+                            <h3 class="text-xl font-bold text-on-surface leading-tight"><?= htmlspecialchars($class->gymClass->name) ?></h3>
+                        </div>
+
+                        <div class="flex items-center justify-between text-sm text-muted mb-6 mt-auto">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-tertiary">schedule</span>
+                                <span><?= htmlspecialchars($time_str) ?> (<?= $duration ?>m)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-tertiary">groups</span>
+                                <span><?= (int)$class->current_enrolled ?> / <?= (int)$class->capacity ?></span>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-ghost btn-sm w-full border-outline-variant hover:bg-surface-container-high"
+                            onclick="openEditModal(<?= $class->id ?>, '<?= htmlspecialchars($class->gymClass->name) ?>', '<?= $js_start ?>', '<?= $js_end ?>', <?= $class->capacity ?>)">
+                            <span class="material-symbols-outlined text-sm align-middle mr-1">edit</span>
+                            Edit Schedule
+                        </button>
+                    </div>
+                </article>
             <?php endforeach; ?>
         </div>
 

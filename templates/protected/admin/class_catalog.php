@@ -1,13 +1,14 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_admin_class_catalog(array $classes, ?GymClass $edit_class, string $mensagem_sucesso, string $erro) {
-    ouput_profile_title('Class Catalog', 'Manage gym classes');
-    
+function output_admin_class_catalog(array $classes, ?GymClass $edit_class, string $mensagem_sucesso, string $erro)
+{
+    output_profile_title('Class Catalog', 'Manage gym classes');
+
     if ($mensagem_sucesso): ?>
         <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($mensagem_sucesso) ?></p>
     <?php endif;
-    
+
     if ($erro): ?>
         <div class="error-message"><?= htmlspecialchars($erro) ?></div>
     <?php endif; ?>
@@ -26,10 +27,10 @@ function output_admin_class_catalog(array $classes, ?GymClass $edit_class, strin
                 <div class="flex flex-col gap-4 mb-6">
                     <div class="flex flex-col gap-2">
                         <label class="form-label">Class Name</label>
-                        <input type="text" name="name" class="input-base w-full" required 
-                               value="<?= $edit_class ? htmlspecialchars($edit_class->name) : '' ?>">
+                        <input type="text" name="name" class="input-base w-full" required
+                            value="<?= $edit_class ? htmlspecialchars($edit_class->name) : '' ?>">
                     </div>
-                    
+
                     <div class="flex flex-col gap-2">
                         <label class="form-label">Category</label>
                         <select name="category" class="input-base w-full" required>
@@ -66,30 +67,30 @@ function output_admin_class_catalog(array $classes, ?GymClass $edit_class, strin
         <div class="profile-grid-full">
             <h3 class="text-lg font-bold text-on-surface mb-4">Existing Classes</h3>
             <div class="classes-grid">
-                <?php foreach ($classes as $class): 
+                <?php foreach ($classes as $class):
                     $img = $class->image_url ?? '/img/classes/default.jpeg';
                 ?>
-                <article class="card shadow flex flex-col h-full">
-                    <div class="card-image-wrapper">
-                        <img src="/<?= htmlspecialchars(ltrim($img, '/')) ?>" alt="<?= htmlspecialchars($class->name) ?>" class="card-img">
-                        <span class="badge badge-primary-container card-badge"><?= htmlspecialchars($class->category) ?></span>
-                    </div>
-                    <div class="card-content flex flex-col flex-1">
-                        <h4 class="text-md font-bold text-on-surface mb-1"><?= htmlspecialchars($class->name) ?></h4>
-                        <p class="text-xs text-muted mb-4 flex-1"><?= htmlspecialchars($class->description) ?></p>
-                        
-                        <div class="flex justify-between items-center mt-auto">
-                            <a href="?tab=class_catalog&edit_id=<?= $class->id ?>" class="btn btn-ghost btn-sm">Edit</a>
-                            
-                            <form method="POST" action="/actions/action_admin_gym_class.php" onsubmit="return confirm('Are you sure? This will delete all scheduled instances.');">
-                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
-                                <input type="hidden" name="action" value="delete">
-                                <input type="hidden" name="id" value="<?= $class->id ?>">
-                                <button type="submit" class="btn btn-ghost btn-sm hover-to-danger">Delete</button>
-                            </form>
+                    <article class="card shadow flex flex-col h-full">
+                        <div class="card-image-wrapper">
+                            <img src="/<?= htmlspecialchars(ltrim($img, '/')) ?>" alt="<?= htmlspecialchars($class->name) ?>" class="card-img">
+                            <span class="badge badge-primary-container card-badge"><?= htmlspecialchars($class->category) ?></span>
                         </div>
-                    </div>
-                </article>
+                        <div class="card-content flex flex-col flex-1">
+                            <h4 class="text-md font-bold text-on-surface mb-1"><?= htmlspecialchars($class->name) ?></h4>
+                            <p class="text-xs text-muted mb-4 flex-1"><?= htmlspecialchars($class->description) ?></p>
+
+                            <div class="flex justify-between items-center mt-auto">
+                                <a href="?tab=class_catalog&edit_id=<?= $class->id ?>" class="btn btn-ghost btn-sm">Edit</a>
+
+                                <form method="POST" action="/actions/action_admin_gym_class.php" onsubmit="return confirm('Are you sure? This will delete all scheduled instances.');">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <input type="hidden" name="id" value="<?= $class->id ?>">
+                                    <button type="submit" class="btn btn-ghost btn-sm hover-to-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
                 <?php endforeach; ?>
             </div>
         </div>

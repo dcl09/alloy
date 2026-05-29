@@ -2,20 +2,20 @@
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
 function output_admin_schedule(
-    array $schedule, 
-    array $gym_classes, 
-    array $trainers, 
-    array $gyms, 
-    ?ScheduledClass $edit_schedule, 
-    string $mensagem_sucesso, 
+    array $schedule,
+    array $gym_classes,
+    array $trainers,
+    array $gyms,
+    ?ScheduledClass $edit_schedule,
+    string $mensagem_sucesso,
     string $erro
 ) {
-    ouput_profile_title('Schedule Management', 'Assign trainers & manage times');
+    output_profile_title('Schedule Management', 'Assign trainers & manage times');
 
     if ($mensagem_sucesso): ?>
         <p style="color: var(--success); font-size: 14px; margin-bottom: 24px; font-weight: 600;"><?= htmlspecialchars($mensagem_sucesso) ?></p>
     <?php endif; ?>
-    
+
     <?php if ($erro): ?>
         <div class="error-message"><?= htmlspecialchars($erro) ?></div>
     <?php endif; ?>
@@ -32,14 +32,14 @@ function output_admin_schedule(
 
                 <div class="flex flex-col gap-4 mb-6">
                     <?php if (!$edit_schedule): ?>
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label">Class Type</label>
-                        <select name="gym_class_id" class="input-base w-full" required>
-                            <?php foreach ($gym_classes as $gc): ?>
-                                <option value="<?= $gc->id ?>"><?= htmlspecialchars($gc->name) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="form-label">Class Type</label>
+                            <select name="gym_class_id" class="input-base w-full" required>
+                                <?php foreach ($gym_classes as $gc): ?>
+                                    <option value="<?= $gc->id ?>"><?= htmlspecialchars($gc->name) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                     <?php else: ?>
                         <div class="p-2 bg-surface-container-low rounded mb-2">
                             <strong class="text-on-surface"><?= htmlspecialchars($edit_schedule->gymClass->name) ?></strong>
@@ -59,34 +59,41 @@ function output_admin_schedule(
                     </div>
 
                     <div class="flex gap-6">
-                         <div class="flex flex-1 flex-col gap-2">
+                        <div class="flex flex-1 flex-col gap-2">
                             <label class="form-label">Date & Start Time</label>
-                            <input type="datetime-local" name="start_time" class="input-base w-full" required 
-                                   value="<?= $edit_schedule ? date('Y-m-d\TH:i', strtotime($edit_schedule->start_time)) : '' ?>">
+                            <input type="datetime-local" name="start_time" class="input-base w-full" required
+                                value="<?= $edit_schedule ? date('Y-m-d\TH:i', strtotime($edit_schedule->start_time)) : '' ?>">
                         </div>
-                         <div class="flex flex-1 flex-col gap-2">
+                        <div class="flex flex-1 flex-col gap-2">
                             <label class="form-label">End Time</label>
-                            <input type="datetime-local" name="end_time" class="input-base w-full" required 
-                                   value="<?= $edit_schedule ? date('Y-m-d\TH:i', strtotime($edit_schedule->end_time)) : '' ?>">
+                            <input type="datetime-local" name="end_time" class="input-base w-full" required
+                                value="<?= $edit_schedule ? date('Y-m-d\TH:i', strtotime($edit_schedule->end_time)) : '' ?>">
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2">
                         <label class="form-label">Capacity</label>
-                        <input type="number" name="capacity" class="input-base w-full" required 
-                               value="<?= $edit_schedule ? $edit_schedule->capacity : '20' ?>">
+                        <input type="number" name="capacity" class="input-base w-full" required
+                            value="<?= $edit_schedule ? $edit_schedule->capacity : '20' ?>">
                     </div>
 
                     <?php if ($edit_schedule): ?>
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label">Status</label>
-                        <select name="status" class="input-base w-full">
-                            <option value="Scheduled" <?= $edit_schedule->status === 'Scheduled' ? 'selected' : '' ?>>Scheduled</option>
-                            <option value=" cancelled" <?= $edit_schedule->status === 'Cancelled' ? 'selected' : '' ?>>Cancelled</option>
-                        </select>
-                    </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="input-base w-full">
+                                <option value="Scheduled" <?= $edit_schedule->status === 'Scheduled' ? 'selected' : '' ?>>Scheduled</option>
+                                <option value="Cancelled" <?= $edit_schedule->status === 'Cancelled' ? 'selected' : '' ?>>Cancelled</option>
+                            </select>
+                        </div>
                     <?php else: ?>
-                         <input type="hidden" name="gym_id" value="1">
+                        <div class="flex flex-col gap-2">
+                            <label class="form-label">Gym Location</label>
+                            <select name="gym_id" class="input-base w-full" required>
+                                <?php foreach ($gyms as $gym): ?>
+                                    <option value="<?= $gym['id'] ?>"><?= htmlspecialchars($gym['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                     <?php endif; ?>
                 </div>
 
@@ -107,32 +114,31 @@ function output_admin_schedule(
                     <span class="schedule-header-col">Time / Capacity</span>
                     <div class="schedule-header-actions">Actions</div>
                 </div>
-                <?php foreach ($schedule as $item): 
+                <?php foreach ($schedule as $item):
                     $date = date('M d, H:i', strtotime($item->start_time));
                     $isPast = strtotime($item->start_time) < time();
                 ?>
-                <div class="list-item-split items-center <?= $isPast ? 'text-muted' : '' ?>">
-                    <div class="flex flex-col">
-                        <strong class="text-on-surface"><?= htmlspecialchars($item->gymClass->name) ?></strong>
-                        <span class="text-xs"><?= htmlspecialchars($item->trainer_name) ?></span>
+                    <div class="list-item-split items-center <?= $isPast ? 'text-muted' : '' ?>">
+                        <div class="flex flex-col">
+                            <strong class="text-on-surface"><?= htmlspecialchars($item->gymClass->name) ?></strong>
+                            <span class="text-xs"><?= htmlspecialchars($item->trainer_name) ?></span>
+                        </div>
+                        <div class="text-right flex flex-col">
+                            <span class="text-sm font-medium"><?= $date ?></span>
+                            <span class="text-xs text-muted"><?= $item->current_enrolled ?>/<?= $item->capacity ?> Enrolled</span>
+                        </div>
+                        <div class="flex gap-2 justify-end schedule-header-actions">
+                            <a href="?tab=schedule_management&edit_id=<?= $item->id ?>" class="btn btn-ghost btn-sm">Edit</a>
+                            <form method="POST" action="/actions/action_admin_scheduled_class.php" onsubmit="return confirm('Remove this class from schedule?');">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="<?= $item->id ?>">
+                                <button type="submit" class="btn btn-ghost btn-sm hover-to-danger">Remove</button>
+                            </form>
+                        </div>
                     </div>
-                    <div class="text-right flex flex-col">
-                        <span class="text-sm font-medium"><?= $date ?></span>
-                        <span class="text-xs text-muted"><?= $item->current_enrolled ?>/<?= $item->capacity ?> Enrolled</span>
-                    </div>
-                    <div class="flex gap-2 justify-end schedule-header-actions">
-                        <a href="?tab=schedule_management&edit_id=<?= $item->id ?>" class="btn btn-ghost btn-sm">Edit</a>
-                        <form method="POST" action="/actions/action_admin_scheduled_class.php" onsubmit="return confirm('Remove this class from schedule?');">
-                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
-                            <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="id" value="<?= $item->id ?>">
-                            <button type="submit" class="btn btn-ghost btn-sm hover-to-danger">Remove</button>
-                        </form>
-                    </div>
-                </div>
                 <?php endforeach; ?>
             </div>
         </div>
     </div>
 <?php } ?>
-```

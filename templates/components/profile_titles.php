@@ -1,5 +1,5 @@
 <?php
-function ouput_profile_title(string $title, string $subtitle, bool $overviewAndHasClasses = false)
+function output_profile_title(string $title, string $subtitle, bool $overviewAndHasClasses = false)
 {
 ?>
     <header class="flex justify-between items-end mb-8">

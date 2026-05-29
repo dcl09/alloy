@@ -3,7 +3,7 @@ require_once(__DIR__ . '/../../components/profile_titles.php');
 
 function output_member_overview(User $user, string $mensagem_sucesso, string $title, string $subtitle)
 {
-    ouput_profile_title($title, $subtitle, true);
+    output_profile_title($title, $subtitle, true);
 ?>
     <div class="profile-grid">
 

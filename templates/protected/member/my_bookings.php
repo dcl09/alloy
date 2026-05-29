@@ -7,7 +7,7 @@ require_once(__DIR__ . '/../../components/classes_card.php');
 
 function output_member_my_bookings(string $title, string $subtitle, array $my_classes, array $my_booked_ids)
 {
-    ouput_profile_title($title, $subtitle);
+    output_profile_title($title, $subtitle);
 
     if (empty($my_classes)) {
         echo '<p class="text-on-surface-variant mb-8">You are not enrolled in any upcoming classes.</p>';

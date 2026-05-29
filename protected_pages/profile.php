@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 session_start();
 
 if (!isset($_SESSION['user_id'])) {
@@ -11,7 +12,6 @@ require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/user.class.php');
 require_once(__DIR__ . '/../templates/common.php');
 require_once(__DIR__ . '/../templates/protected/profile_layout.php');
-
 require_once(__DIR__ . '/controllers/autoloader.php');
 
 $db = getDatabaseConnection();
@@ -31,16 +31,18 @@ if (isset($_SESSION['mensagem_sucesso'])) {
 $role_menus = [
     'Member' => [
         'overview' => ['label' => 'Overview', 'file' => 'member/overview.php', 'function' => 'output_member_overview', 'controller' => MemberOverviewController::class],
-        'class_booking'  => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking'],
-        'my_bookings'  => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings'],
-        'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment'],
-        'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes'],
+        'class_booking' => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking', 'controller' => ClassBookingController::class],
+        'my_bookings' => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings', 'controller' => MyBookingsController::class],
+        'reviews' => ['label' => 'Reviews', 'file' => 'member/reviews.php', 'function' => 'output_member_reviews', 'controller' => ReviewsController::class],
+        'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment', 'controller' => ReserveEquipmentController::class],
+        'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes', 'controller' => SupportAndDisputesController::class],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_member_settings'],
         'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
     ],
     'Trainer' => [
         'overview' => ['label' => 'Overview', 'file' => 'trainer/overview.php', 'function' => 'output_trainer_overview', 'controller' => TrainerOverviewController::class],
-        'my_students' => ['label' => 'My Students', 'file' => 'trainer/my_students.php', 'function' => 'output_trainer_my_students'],
+        'my_schedule' => ['label' => 'My Schedule', 'file' => 'trainer/my_schedule.php', 'function' => 'output_trainer_schedule', 'controller' => TrainerScheduleController::class],
+        'my_students' => ['label' => 'My Students', 'file' => 'trainer/my_students.php', 'function' => 'output_trainer_my_students', 'controller' => MyStudentsController::class],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_trainer_settings'],
         'profile' => ['label' => 'Profile', 'file' => 'trainer/trainer_data.php', 'function' => 'output_trainer_data', 'controller' => TrainerDataController::class],
         'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
@@ -48,7 +50,9 @@ $role_menus = [
     'Admin' => [
         'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],
         'users' => ['label' => 'Manage Users', 'file' => 'admin/users.php', 'function' => 'output_admin_users', 'controller' => AdminUsersController::class],
-        'equipment' => ['label' => 'Manage Equipment', 'file' => 'admin/equipment.php', 'function' => 'output_admin_equipment'],
+        'class_catalog' => ['label' => 'Class Catalog', 'file' => 'admin/class_catalog.php', 'function' => 'output_admin_class_catalog', 'controller' => ClassCatalogController::class],
+        'schedule_management' => ['label' => 'Schedule & Trainers', 'file' => 'admin/schedule_management.php', 'function' => 'output_admin_schedule', 'controller' => ScheduleController::class],
+        'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'admin/support_and_disputes.php', 'function' => 'output_admin_support_and_disputes', 'controller' => AdminSupportController::class],
         'settings' => ['label' => 'Settings', 'file' => 'settings.php', 'function' => 'output_admin_settings'],
         'security' => ['label' => 'Segurança', 'file' => 'change_password.php', 'function' => 'output_change_password']
     ]
@@ -84,6 +88,6 @@ if (isset($tab_config['controller']) && class_exists($tab_config['controller']))
 
 $partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
 
-output_header('Profile', 'profile', ['/css/pages/profile.css']);
+output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css', '/css/pages/equipment.css']);
 output_profile($user, $menu_items, $tab_config['function'], $args, $partial_view_to_include);
 output_footer();

@@ -9,7 +9,7 @@ require_once(__DIR__ . '/../../../includes/csrf.php');
 
 function output_member_reserve_equipment(array $filter_items, string $title, string $subtitle, array $all_equipment, array $my_reservations, array $currently_in_use_ids)
 {
-    ouput_profile_title($title, $subtitle);
+    output_profile_title($title, $subtitle);
 ?>
     <input type="hidden" id="csrf_token_store" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
 <?php
