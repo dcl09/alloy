@@ -52,7 +52,7 @@ function output_equipment_cards(array $equipments, bool $show_actions = false, a
                     </div>
 
                     <?php if ($show_actions): ?>
-                        <div class="w-full pt-4" style="margin-top: auto; border-top: 1px solid var(--outline-variant);">
+                        <div class="w-full pt-4">
                             <?php if ($is_reserved):
                                 $start_dt = new DateTime($reservation_data['start_time']);
                                 $end_dt = new DateTime($reservation_data['end_time']);
