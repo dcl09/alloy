@@ -49,7 +49,7 @@ $filter_items = [
     ]
 ];
 
-output_header('Classes', 'classes', ['/css/pages/classes.css']);
+output_header('Classes', 'classes', ['/css/pages/classes.css'], ['/js/classes.js']);
 output_classes_header();
 output_filter($filter_items);
 output_classes_cards($all_gym_classes);

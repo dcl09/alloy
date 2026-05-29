@@ -36,7 +36,7 @@ $filter_items = [
     ]
 ];
 
-output_header('Equipment', 'equipment', ['/css/pages/equipment.css']);
+output_header('Equipment', 'equipment', ['/css/pages/equipment.css'], ['/js/equipment.js']);
 output_equipment_header();
 output_filter($filter_items);
 output_equipment_cards($all_equipment);

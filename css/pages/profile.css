@@ -124,3 +124,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Sidebar */
+@media (max-width: 1024px) {
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.5);
+  }
+}
