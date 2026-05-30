@@ -1,56 +1,61 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_member_overview(User $user, string $successMessage, string $title, string $subtitle)
+function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $myUpcomingClasses, array $machineStats)
 {
-    output_profile_title($title, $subtitle, true);
+    $nextClassTimeStr = "--:--";
+    $agora = time();
+
+    foreach ($myUpcomingClasses as $class) {
+        $horaInicio = strtotime($class->start_time);
+        if ($horaInicio > $agora) {
+            $nextClassTimeStr = date('H:i', $horaInicio);
+            break;
+        }
+    }
+
+    output_profile_title($title, $subtitle, true, $nextClassTimeStr);
 ?>
+    <?php if (!empty($successMessage)): ?>
+        <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+            <?= htmlspecialchars($successMessage); ?>
+        </p>
+    <?php endif; ?>
+
     <div class="profile-grid">
 
         <article class="card p-6">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Personal Information</h2>
+            <h2 class="text-lg font-bold text-on-surface mb-6">Upcoming Classes</h2>
 
-            <?php if (!empty($successMessage)): ?>
-                <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
-                    <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
-                    <?php echo $successMessage; ?>
-                </p>
+            <?php if (empty($myUpcomingClasses)): ?>
+                <p class="text-sm text-muted">You are not enrolled in any classes yet.</p>
+            <?php else: ?>
+                <div class="flex flex-col">
+                    <?php foreach ($myUpcomingClasses as $class): 
+                        $timestamp = strtotime($class->start_time);
+                        $dateFormatted = date('D, d M', $timestamp);
+                        $timeFormatted = date('H:i', $timestamp);
+                    ?>
+                        <div class="list-item-split items-center">
+                            <div class="flex flex-col">
+                                <strong class="text-base text-on-surface"><?= htmlspecialchars($class->gymClass->name); ?></strong>
+                                <span class="text-sm text-muted"><?= htmlspecialchars($class->trainer_name); ?></span>
+                            </div>
+                            
+                            <div class="text-on-surface font-medium">
+                                <?= $dateFormatted; ?> à(s) <?= $timeFormatted; ?>
+                            </div>
+
+                            <form method="POST" action="/actions/action_cancel_class.php" onsubmit="return confirm('Do you really want to cancel your enrollment?');">
+                                <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
+                                <input type="hidden" name="class_schedule_id" value="<?= $class->id; ?>">
+                                <button type="submit" class="btn btn-danger btn-sm" style="padding: var(--space-2) var(--space-4);">Cancelar</button>
+                            </form>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
             <?php endif; ?>
-
-            <form method="POST" action="/actions/action_edit_profile.php" enctype="multipart/form-data">
-                <input type="hidden" name="current_tab" value="overview">
-                <div class="info-grid">
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label" for="first_name">First Name</label>
-                        <input type="text" id="first_name" name="first_name" value="<?php echo $user->firstName; ?>" class="input-base w-full" required>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label" for="last_name">Last Name</label>
-                        <input type="text" id="last_name" name="last_name" value="<?php echo $user->lastName ?? ''; ?>" class="input-base w-full">
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label" for="email">Email</label>
-                        <input type="email" id="email" name="email" value="<?php echo $user->email; ?>" class="input-base w-full" required>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label" for="phone">Phone Number</label>
-                        <input type="text" id="phone" name="phone" value="<?php echo $user->phone; ?>" class="input-base w-full">
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label class="form-label" for="foto_perfil">Change Profile Photo</label>
-                        <input type="file" id="foto_perfil" name="foto_perfil" class="input-base w-full" accept="image/*" style="padding: 6px;">
-                    </div>
-                </div>
-
-                <div class="flex gap-4 justify-end mt-4">
-                    <button type="reset" class="btn btn-reset">Reset All</button>
-                    <button type="submit" class="btn btn-neutral btn-md">Save</button>
-                </div>
-            </form>
         </article>
 
         <div class="profile-grid-right">
@@ -60,17 +65,23 @@ function output_member_overview(User $user, string $successMessage, string $titl
 
                 <div class="list-item-split">
                     <span class="text-muted">Treadmills</span>
-                    <strong class="text-tertiary">X/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['treadmills']['avail']; ?>/<?= $machineStats['treadmills']['total']; ?> Available
+                    </strong>
                 </div>
 
                 <div class="list-item-split">
                     <span class="text-muted">Bikes</span>
-                    <strong class="text-tertiary">Y/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['bikes']['avail']; ?>/<?= $machineStats['bikes']['total']; ?> Available
+                    </strong>
                 </div>
 
                 <div class="list-item-split">
                     <span class="text-muted">Benches</span>
-                    <strong class="text-tertiary">Z/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['benches']['avail']; ?>/<?= $machineStats['benches']['total']; ?> Available
+                    </strong>
                 </div>
             </article>
 
@@ -81,37 +92,7 @@ function output_member_overview(User $user, string $successMessage, string $titl
 
         </div>
 
-        <article class="card p-6 profile-grid-full">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Upcoming Classes</h2>
-
-            <div class="list-item-split items-center">
-                <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Class 1</strong>
-                    <span class="text-sm text-muted">Trainer 1</span>
-                </div>
-                <div class="text-on-surface">Day, Time</div>
-                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
-            </div>
-
-            <div class="list-item-split items-center">
-                <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Class 2</strong>
-                    <span class="text-sm text-muted">Trainer 2</span>
-                </div>
-                <div class="text-on-surface">Day, Time</div>
-                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
-            </div>
-
-            <div class="list-item-split items-center">
-                <div class="flex flex-col">
-                    <strong class="text-base text-on-surface">Class 3</strong>
-                    <span class="text-sm text-muted">Trainer 3</span>
-                </div>
-                <div class="text-on-surface">Day, Time</div>
-                <button type="button" class="btn btn-danger btn-sm">Cancelar</button>
-            </div>
-        </article>
-
     </div>
 <?php
 }
+?>
