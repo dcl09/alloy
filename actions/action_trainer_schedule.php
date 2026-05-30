@@ -9,20 +9,23 @@ require_once(__DIR__ . '/../database/scheduled_class.class.php');
 require_once(__DIR__ . '/../includes/csrf.php');
 
 if (!isset($_SESSION['user_id'])) {
+    if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
     header("Location: /login.php");
     exit;
 }
 
-$db = getDatabaseConnection();
-$user = User::getById($db, (int)$_SESSION['user_id']);
+ $db = getDatabaseConnection();
+ $user = User::getById($db, (int)$_SESSION['user_id']);
 
 if (!$user || $user->role !== 'Trainer') {
+    if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
     header("Location: /index.php");
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
         $_SESSION['erro'] = "Invalid CSRF token.";
         header("Location: ../protected_pages/profile.php?tab=my_schedule");
         exit;
@@ -53,12 +56,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception("End time must be after start time.");
             }
 
-            ScheduledClass::updateSchedule($db, $id, $trainer_id, $start_time, $end_time, $capacity, $class->status);
+            $success = ScheduledClass::updateSchedule($db, $id, $trainer_id, $start_time, $end_time, $capacity, $class->status);
+            
+            if (isset($_POST['ajax'])) {
+                header('Content-Type: application/json');
+                if ($success) {
+                    echo json_encode(['status' => 'success', 'message' => "Schedule updated successfully."]);
+                } else {
+                    echo json_encode(['status' => 'error', 'message' => "Failed to update schedule."]);
+                }
+                exit();
+            }
+
             $_SESSION['success_message'] = "Schedule updated successfully.";
         }
     } catch (\PDOException $e) {
+        if (isset($_POST['ajax'])) {
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'error', 'message' => "Database error: " . $e->getMessage()]);
+            exit();
+        }
         $_SESSION['erro'] = "Database error: " . $e->getMessage();
     } catch (\Exception $e) {
+        if (isset($_POST['ajax'])) {
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+            exit();
+        }
         $_SESSION['erro'] = $e->getMessage();
     }
 }
