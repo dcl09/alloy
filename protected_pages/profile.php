@@ -45,7 +45,7 @@ $role_menus = [
         'profile' => ['label' => 'Profile Settings', 'file' => 'trainer/trainer_data.php', 'function' => 'output_trainer_data', 'controller' => TrainerDataController::class]
     ],
     'Admin' => [
-        'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview'],
+        'overview' => ['label' => 'Overview', 'file' => 'admin/overview.php', 'function' => 'output_admin_overview', 'controller' => AdminOverviewController::class],
         'users' => ['label' => 'Manage Users', 'file' => 'admin/users.php', 'function' => 'output_admin_users', 'controller' => AdminUsersController::class],
         'class_catalog' => ['label' => 'Class Catalog', 'file' => 'admin/class_catalog.php', 'function' => 'output_admin_class_catalog', 'controller' => ClassCatalogController::class],
         'schedule_management' => ['label' => 'Schedule & Trainers', 'file' => 'admin/schedule_management.php', 'function' => 'output_admin_schedule', 'controller' => ScheduleController::class],

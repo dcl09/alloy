@@ -1,5 +1,5 @@
 <?php
-function output_profile_title(string $title, string $subtitle, bool $overviewAndHasClasses = false)
+function output_profile_title(string $title, string $subtitle, bool $overviewAndHasClasses = false, string $nextClassTime = "--:--")
 {
 ?>
     <header class="flex justify-between items-end mb-8">
@@ -11,7 +11,7 @@ function output_profile_title(string $title, string $subtitle, bool $overviewAnd
         <?php if ($overviewAndHasClasses) { ?>
             <div class="widget-highlight">
                 <small class="block text-xs uppercase text-muted">Next Class</small>
-                <strong class="text-base text-on-surface">AB:CD</strong>
+                <strong class="text-base text-on-surface"><?= htmlspecialchars($nextClassTime) ?></strong>
             </div>
         <?php } ?>
     </header>
