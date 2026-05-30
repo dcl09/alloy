@@ -258,11 +258,15 @@ class ScheduledClass {
     }
 
     public static function updateSchedule(PDO $db, int $id, int $trainer_id, string $start_time, string $end_time, int $capacity, string $status): bool {
+        $start_time = str_replace('T', ' ', $start_time);
+        $end_time = str_replace('T', ' ', $end_time);
         $stmt = $db->prepare('UPDATE Scheduled_Class SET trainer_id = ?, start_time = ?, end_time = ?, capacity = ?, status = ? WHERE id = ?');
         return $stmt->execute([$trainer_id, $start_time, $end_time, $capacity, $status, $id]);
     }
     
     public static function createSchedule(PDO $db, int $gym_class_id, int $trainer_id, int $gym_id, string $start_time, string $end_time, int $capacity): bool {
+        $start_time = str_replace('T', ' ', $start_time);
+        $end_time = str_replace('T', ' ', $end_time);
         $stmt = $db->prepare('INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES (?, ?, ?, ?, ?, ?, "Scheduled")');
         return $stmt->execute([$gym_class_id, $trainer_id, $gym_id, $start_time, $end_time, $capacity]);
     }

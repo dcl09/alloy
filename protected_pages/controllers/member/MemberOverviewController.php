@@ -20,7 +20,7 @@ class MemberOverviewController implements ProfileTabController
         $allEquipment = Equipment::getAll($db);      
         $reservedEquipmentIds = [];
 
-        $agoraString = date('Y-m-d H:i:s', strtotime('+1 hour'));
+        $agoraString = date('Y-m-d H:i:s');
         
         try {
             $queryRes = "SELECT equipment_id FROM Equipment_Reservation WHERE datetime(start_time) <= datetime(?) AND datetime(end_time) >= datetime(?)";

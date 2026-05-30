@@ -69,6 +69,8 @@ class EquipmentReservation
     public static function createReservation(PDO $db, int $user_id, int $equipment_id, string $start_time, string $end_time): bool
     {
         try {
+            $start_time = str_replace('T', ' ', $start_time);
+            $end_time = str_replace('T', ' ', $end_time);
             $stmt = $db->prepare('INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) VALUES (?, ?, ?, ?)');
             return $stmt->execute([$user_id, $equipment_id, $start_time, $end_time]);
         } catch (PDOException $e) {

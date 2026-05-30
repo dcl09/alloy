@@ -19,8 +19,8 @@ if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
 $db = getDatabaseConnection();
 $userId = (int)$_SESSION['user_id'];
 $equipmentId = (int)$_POST['equipment_id'];
-$startTime = $_POST['start_time'];
-$endTime = $_POST['end_time'];
+$start_time = str_replace('T', ' ', $_POST['start_time']);
+$end_time = str_replace('T', ' ', $_POST['end_time']);
 $isAjax = isset($_POST['ajax']) && $_POST['ajax'] === '1';
 
 $success = EquipmentReservation::createReservation($db, $userId, $equipmentId, $startTime, $endTime);

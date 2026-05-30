@@ -37,7 +37,7 @@ function output_member_overview(User $user, string $successMessage, string $titl
                         $dateFormatted = date('D, d M', $timestamp);
                         $timeFormatted = date('H:i', $timestamp);
                     ?>
-                        <div class="list-item-split items-center">
+                        <div class="list-item-split items-center" style="padding: var(--space-4) 0;">
                             <div class="flex flex-col">
                                 <strong class="text-base text-on-surface"><?= htmlspecialchars($class->gymClass->name); ?></strong>
                                 <span class="text-sm text-muted"><?= htmlspecialchars($class->trainer_name); ?></span>
@@ -46,13 +46,7 @@ function output_member_overview(User $user, string $successMessage, string $titl
                             <div class="text-on-surface font-medium">
                                 <?= $dateFormatted; ?> à(s) <?= $timeFormatted; ?>
                             </div>
-
-                            <form method="POST" action="/actions/action_cancel_class.php" onsubmit="return confirm('Do you really want to cancel your enrollment?');">
-                                <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
-                                <input type="hidden" name="class_schedule_id" value="<?= $class->id; ?>">
-                                <button type="submit" class="btn btn-danger btn-sm" style="padding: var(--space-2) var(--space-4);">Cancelar</button>
-                            </form>
-                        </div>
+                            </div>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
