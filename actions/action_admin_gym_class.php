@@ -9,20 +9,23 @@ require_once(__DIR__ . '/../database/gym_class.class.php');
 require_once(__DIR__ . '/../includes/csrf.php');
 
 if (!isset($_SESSION['user_id'])) {
+    if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
     header("Location: /login.php");
     exit;
 }
 
-$db = getDatabaseConnection();
-$user = User::getById($db, (int)$_SESSION['user_id']);
+ $db = getDatabaseConnection();
+ $user = User::getById($db, (int)$_SESSION['user_id']);
 
 if (!$user || $user->role !== 'Admin') {
+    if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
     header("Location: /index.php");
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        if (isset($_POST['ajax'])) { http_response_code(403); exit(); }
         $_SESSION['erro'] = "Invalid CSRF token.";
         header("Location: ../protected_pages/profile.php?tab=class_catalog");
         exit;
@@ -80,14 +83,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['success_message'] = "Class updated successfully.";
         } elseif ($action === 'delete' && $id) {
             GymClass::delete($db, $id);
+            
+            if (isset($_POST['ajax'])) {
+                header('Content-Type: application/json');
+                echo json_encode(['status' => 'success', 'message' => "Class deleted successfully."]);
+                exit();
+            }
+            
             $_SESSION['success_message'] = "Class deleted successfully.";
         } else {
             $_SESSION['erro'] = "Invalid action.";
         }
     } catch (\PDOException $e) {
+        if (isset($_POST['ajax'])) {
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'error', 'message' => "Database error: " . $e->getMessage()]);
+            exit();
+        }
         $_SESSION['erro'] = "Database error: " . $e->getMessage();
     } catch (\Exception $e) {
-        $_SESSION[' erro'] = "Error: " . $e->getMessage();
+        if (isset($_POST['ajax'])) {
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'error', 'message' => "Error: " . $e->getMessage()]);
+            exit();
+        }
+        $_SESSION['erro'] = "Error: " . $e->getMessage();
     }
 }
 
