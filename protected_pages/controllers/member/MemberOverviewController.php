@@ -15,7 +15,16 @@ class MemberOverviewController implements ProfileTabController
         $successMessage = $_SESSION['success_message'] ?? "";
         unset($_SESSION['success_message']);
 
-        $myUpcomingClasses = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
+        $allEnrolled = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
+        
+        $myUpcomingClasses = [];
+        $agoraTimestamp = time();
+
+        foreach ($allEnrolled as $class) {
+            if (strtotime($class->start_time) >= $agoraTimestamp) {
+                $myUpcomingClasses[] = $class;
+            }
+        }
 
         $allEquipment = Equipment::getAll($db);      
         $reservedEquipmentIds = [];
