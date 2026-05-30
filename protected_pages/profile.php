@@ -14,21 +14,21 @@ require_once(__DIR__ . '/../templates/common.php');
 require_once(__DIR__ . '/../templates/protected/profile_layout.php');
 require_once(__DIR__ . '/controllers/autoloader.php');
 
-$db = getDatabaseConnection();
+ $db = getDatabaseConnection();
 
-$user = User::getById($db, (int)$_SESSION['user_id']);
+ $user = User::getById($db, (int)$_SESSION['user_id']);
 
 if (!$user) {
     die(header('Location: /logout.php'));
 }
 
-$successMessage = "";
+ $successMessage = "";
 if (isset($_SESSION['success_message'])) {
     $successMessage = $_SESSION['success_message'];
     unset($_SESSION['success_message']);
 }
 
-$role_menus = [
+ $role_menus = [
     'Member' => [
         'overview' => ['label' => 'Overview', 'file' => 'member/overview.php', 'function' => 'output_member_overview', 'controller' => MemberOverviewController::class],
         'class_booking' => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking', 'controller' => ClassBookingController::class],
@@ -54,18 +54,18 @@ $role_menus = [
     ]
 ];
 
-$allowed_tabs = $role_menus[$user->role] ?? [];
-$default_tab = array_key_first($allowed_tabs);
+ $allowed_tabs = $role_menus[$user->role] ?? [];
+ $default_tab = array_key_first($allowed_tabs);
 
-$current_tab = $_GET['tab'] ?? $default_tab;
+ $current_tab = $_GET['tab'] ?? $default_tab;
 
 if (!array_key_exists($current_tab, $allowed_tabs)) {
     $current_tab = $default_tab;
 }
 
-$tab_config = $allowed_tabs[$current_tab];
+ $tab_config = $allowed_tabs[$current_tab];
 
-$menu_items = [];
+ $menu_items = [];
 foreach ($allowed_tabs as $tab_id => $tab_data) {
     $menu_items[] = [
         'label'  => $tab_data['label'],
@@ -82,8 +82,8 @@ if (isset($tab_config['controller']) && class_exists($tab_config['controller']))
     $args = [$user];
 }
 
-$partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
+ $partial_view_to_include = __DIR__ . '/../templates/protected/' . $tab_config['file'];
 
-output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css', '/css/pages/equipment.css'], ['/js/equipment.js', '/js/classes.js']);
+output_header('Profile', 'profile', ['/css/pages/profile.css', '/css/pages/classes.css', '/css/pages/equipment.css'], ['/js/equipment.js', '/js/classes.js', '/js/profile.js']);
 output_profile($user, $menu_items, $tab_config['function'], $args, $partial_view_to_include);
 output_footer();
