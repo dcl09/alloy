@@ -7,7 +7,8 @@ function output_trainers_cards(array $trainers_infos)
         foreach ($trainers_infos as $trainer_info) {
             $trainer_name = $trainer_info["trainer_name"];   
             $trainer_bio = $trainer_info["trainer_bio"];
-            output_trainer_card($trainer_name, $trainer_bio);
+            $upcoming = $trainer_info["upcoming_classes"] ?? [];
+            output_trainer_card($trainer_name, $trainer_bio, $upcoming);
         }
         ?>
 
@@ -25,15 +26,11 @@ function output_trainers_cards(array $trainers_infos)
 <?php
 }
 
-function output_trainer_card(string $trainer_name, string $trainer_bio)
+function output_trainer_card(string $trainer_name, string $trainer_bio, array $upcoming_classes)
 {
-    // TODO: get trainer info from DB
-    // getPfp from trainer
-
 ?>
     <article class="card shadow hover-zoom-img">
         <div class="card-image-wrapper">
-            <!-- TODO: add image fetching logic -->
             <img src="/img/profile/foto_de_perfil.png" alt="profile-picture"class="card-img" loading="lazy" />
             <div class="card-gradient" aria-hidden="true"></div>
         </div>
@@ -46,12 +43,30 @@ function output_trainer_card(string $trainer_name, string $trainer_bio)
                 </div>
             </div>
 
-            <div class="flex justify-between items-center">
-                <p class="flex items-center gap-1 text-sm text-muted mb-0">
-                    <?= htmlspecialchars($trainer_bio) ?>
-                </p>
-            </div>
+            <p class="text-sm text-muted mb-4 line-clamp-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                <?= htmlspecialchars($trainer_bio) ?>
+            </p>
+
+            <?php if (!empty($upcoming_classes)): ?>
+                <div class="mt-auto border-t border-outline-variant pt-4">
+                    <h4 class="text-xs font-bold text-on-surface uppercase tracking-wide mb-2">Upcoming Classes</h4>
+                    <div class="flex flex-col gap-2">
+                        <?php foreach ($upcoming_classes as $class): 
+                            $start = strtotime($class->start_time);
+                            $day = date('D', $start);
+                            $time = date('H:i', $start);
+                            $name = $class->gymClass->name;
+                        ?>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-on-surface-variant"><?= htmlspecialchars($name) ?></span>
+                                <span class="font-bold text-primary"><?= $day ?> <?= $time ?></span>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
     </article>
 <?php
 }
+?>
