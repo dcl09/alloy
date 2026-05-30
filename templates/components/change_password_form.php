@@ -6,6 +6,7 @@ function output_change_password_form(string $originPage)
 {
 ?>
     <form method="POST" action="/actions/action_change_password.php" class="flex flex-col flex-1">
+        <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
         <input type="hidden" name="pagina_origem" value="<?= htmlspecialchars($originPage) ?>">
 
         <div class="info-grid">

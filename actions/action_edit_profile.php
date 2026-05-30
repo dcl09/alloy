@@ -3,6 +3,11 @@
 declare(strict_types=1);
 session_start();
 
+if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    http_response_code(403);
+    exit();
+}
+
 if (!isset($_SESSION['user_id'])) {
     die(header("Location: ../login.php"));
 }

@@ -81,6 +81,7 @@ function output_admin_users(array $all_users, string $successMessage = "", strin
                             <a href="profile.php?tab=users&action=edit&id=<?= $u->id ?>" class="btn btn-ghost btn-sm">Edit</a>
 
                             <form method="POST" action="../actions/action_admin_toggle_activate.php">
+                                <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
                                 <input type="hidden" name="user_id" value="<?= $u->id; ?>">
                                 <input type="hidden" name="current_status" value="<?= $u->is_active; ?>">
 
@@ -122,6 +123,7 @@ function output_admin_create_user_form(string $errorMessagerMessage = "")
     <div class="profile-grid profile-grid-full">
         <article class="card p-6" style="max-width: 600px;">
             <form method="POST" action="../actions/action_admin_create_user.php" class="flex flex-col gap-4">
+                <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
 
                 <div class="flex gap-4">
                     <div class="flex flex-col gap-1 flex-1">
@@ -193,6 +195,7 @@ function output_admin_edit_user_form(User $user, string $errorMessagerMessage = 
     <div class="profile-grid profile-grid-full">
         <article class="card p-6" style="max-width: 600px;">
             <form method="POST" action="../actions/action_admin_edit_user.php" class="flex flex-col gap-4">
+                <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
 
                 <input type="hidden" name="user_id" value="<?= $user->id; ?>">
 

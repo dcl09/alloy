@@ -16,6 +16,7 @@ function output_login(?string $errorMessage)
         <?php endif; ?>
 
         <form method="POST" action="actions/action_login.php">
+          <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
           <div class="flex flex-col gap-4 mb-8">
 
             <div class="flex flex-col gap-2">

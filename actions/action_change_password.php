@@ -4,6 +4,11 @@ declare(strict_types=1);
 require_once('../database/connection.db.php');
 require_once('../database/user.class.php');
 
+if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+    http_response_code(403);
+    exit();
+}
+
 session_start();
 
 if (!isset($_SESSION['user_id'])) {

@@ -41,6 +41,7 @@ function output_trainer_data(User $user, string $successMessage, string $errorMe
       <h2 class="text-xl font-bold text-on-surface mb-8">Biography & Specialties</h2>
 
       <form method="POST" action="/actions/action_edit_profile.php" class="flex flex-col flex-1">
+        <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
         <input type="hidden" name="current_tab" value="profile">
 
         <div class="info-grid">

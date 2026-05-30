@@ -6,6 +6,7 @@ function output_user_info_form(User $user, string $currentTab)
 {
 ?>
     <form method="POST" action="/actions/action_edit_profile.php" enctype="multipart/form-data" class="flex flex-col flex-1">
+        <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
         <input type="hidden" name="current_tab" value="<?= htmlspecialchars($currentTab) ?>">
 
         <div class="info-grid">

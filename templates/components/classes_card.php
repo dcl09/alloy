@@ -96,6 +96,7 @@ function output_class_card(
                     </span>
                     <?php if ($is_enrolled): ?>
                         <form method="POST" action="/actions/action_cancel_class.php" class="mb-0">
+                            <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
                             <input type="hidden" name="class_schedule_id" value="<?= $class->id ?>">
                             <button type="submit" class="btn btn-tertiary btn-sm hover-to-danger min-w-action">
                                 <div class="text-swap">
@@ -106,6 +107,7 @@ function output_class_card(
                         </form>
                     <?php else: ?>
                         <form method="POST" action="/actions/action_book_class.php" class="mb-0">
+                            <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
                             <input type="hidden" name="class_schedule_id" value="<?= $class->id ?>">
                             <button type="submit" class="btn btn-neutral btn-sm min-w-action">
                                 Enroll
