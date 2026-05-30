@@ -531,11 +531,11 @@
 
 /* Grid utility */
 .col-span-2 {
-    grid-column: span 2;
+  grid-column: span 2;
 }
 
 .col-span-full {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
 }
 
 .admin-table th {
@@ -555,4 +555,15 @@
 }
 .z-\[100\] {
   z-index: 100;
+}
+
+/* Animation to remove items */
+
+.item-exit-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease !important;
+  opacity: 0 !important;
+  transform: translateY(-10px) !important;
+  pointer-events: none;
 }

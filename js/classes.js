@@ -197,3 +197,89 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* Make book and cancel actions not reload screen*/
+document.addEventListener("submit", async (e) => {
+  const form = e.target;
+  const action = form.getAttribute("action");
+
+  if (
+    action === "/actions/action_book_class.php" ||
+    action === "/actions/action_cancel_class.php"
+  ) {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+
+    btn.style.opacity = "0.5";
+    btn.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      formData.append("ajax", "1");
+
+      const response = await fetch(action, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      const isCancel = action === "/actions/action_cancel_class.php";
+      const isMyBookings =
+        window.location.pathname.includes("profile.php") &&
+        window.location.search.includes("tab=my_bookings");
+      const card = form.closest("article.card");
+
+      if (isCancel && isMyBookings && card) {
+        card.classList.add("item-exit-active");
+        setTimeout(() => card.remove(), 300);
+        return;
+      }
+
+      if (card) {
+        const spotsSpan = card.querySelector(
+          ".text-xs.text-muted.font-semibold.flex",
+        );
+        if (spotsSpan) {
+          let text = spotsSpan.innerHTML;
+          let match = text.match(/(\d+)\s*\/\s*(\d+)/);
+          if (match) {
+            let current = parseInt(match[1], 10);
+            let max = parseInt(match[2], 10);
+            current = isCancel ? current - 1 : current + 1;
+            spotsSpan.innerHTML = spotsSpan.innerHTML.replace(
+              /\d+\s*\/\s*\d+/,
+              `${current} / ${max}`,
+            );
+          }
+        }
+      }
+
+      btn.style.opacity = "0";
+
+      setTimeout(() => {
+        if (isCancel) {
+          form.setAttribute("action", "/actions/action_book_class.php");
+          btn.className = "btn btn-neutral btn-sm min-w-action";
+          btn.innerHTML = "Enroll";
+        } else {
+          form.setAttribute("action", "/actions/action_cancel_class.php");
+          btn.className =
+            "btn btn-tertiary btn-sm hover-to-danger min-w-action";
+          btn.innerHTML = `
+            <div class="text-swap">
+                <span class="text-swap-default">Enrolled</span>
+                <span class="text-swap-hover">Cancel</span>
+            </div>
+          `;
+        }
+        btn.disabled = false;
+        btn.style.opacity = "1";
+      }, 200);
+    } catch (error) {
+      console.error("Async Error:", error);
+      btn.style.opacity = "1";
+      btn.disabled = false;
+    }
+  }
+});

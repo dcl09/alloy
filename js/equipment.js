@@ -204,3 +204,126 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// Make cancel and reserve equipment not reload page
+document.addEventListener("submit", async (e) => {
+  const form = e.target;
+  const action = form.getAttribute("action");
+
+  if (
+    action === "/actions/action_cancel_equipment.php" ||
+    action === "/actions/action_reserve_equipment.php"
+  ) {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+
+    btn.style.opacity = "0.5";
+    btn.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      formData.append("ajax", "1");
+
+      const response = await fetch(action, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      const isCancel = action === "/actions/action_cancel_equipment.php";
+      const isMyBookings =
+        window.location.pathname.includes("profile.php") &&
+        window.location.search.includes("tab=my_bookings");
+      const card = form.closest("article.card");
+
+      if (isCancel && isMyBookings && card) {
+        card.classList.add("item-exit-active");
+        setTimeout(() => card.remove(), 300);
+        return;
+      }
+
+      const formContainer = form.parentElement;
+      const equipmentId = form.querySelector(
+        'input[name="equipment_id"]',
+      ).value;
+      const csrfToken = form.querySelector('input[name="csrf_token"]').value;
+
+      let timeStr = "";
+
+      if (!isCancel) {
+        const data = await response.json();
+        if (data.start_time && data.end_time) {
+          const startDt = new Date(data.start_time);
+          const endDt = new Date(data.end_time);
+          const day =
+            String(startDt.getDate()).padStart(2, "0") +
+            " / " +
+            String(startDt.getMonth() + 1).padStart(2, "0");
+          const hours =
+            String(startDt.getHours()).padStart(2, "0") +
+            ":" +
+            String(startDt.getMinutes()).padStart(2, "0") +
+            " - " +
+            String(endDt.getHours()).padStart(2, "0") +
+            ":" +
+            String(endDt.getMinutes()).padStart(2, "0");
+          timeStr = `<div class="flex justify-between items-center mb-4 px-1"><span class="text-xs font-bold text-on-surface uppercase tracking-wide">Reserved: ${day}</span><span class="text-sm text-tertiary font-bold">${hours}</span></div>`;
+        }
+      }
+
+      formContainer.style.transition = "opacity 0.2s ease";
+      formContainer.style.opacity = "0";
+
+      setTimeout(() => {
+        if (isCancel) {
+          const now = new Date();
+          const tzOffset = now.getTimezoneOffset() * 60000;
+          const localNow = new Date(now - tzOffset);
+          const minDate = localNow.toISOString().slice(0, 16);
+          const maxDate = new Date(localNow.getTime() + 7 * 24 * 60 * 60 * 1000)
+            .toISOString()
+            .slice(0, 16);
+
+          formContainer.innerHTML = `
+              <form method="POST" action="/actions/action_reserve_equipment.php" class="mb-0 flex flex-col gap-4 w-full">
+                <input type="hidden" name="csrf_token" value="${csrfToken}">
+                <input type="hidden" name="equipment_id" value="${equipmentId}">
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-muted text-sm">schedule</span>
+                        <input type="datetime-local" name="start_time" class="input-base text-xs w-full" required min="${minDate}" max="${maxDate}" style="padding: 0.5rem;">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-muted text-sm">update</span>
+                        <input type="datetime-local" name="end_time" class="input-base text-xs w-full" required style="padding: 0.5rem;">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-neutral btn-sm min-w-action w-full">Reserve</button>
+              </form>
+            `;
+        } else {
+          formContainer.innerHTML = `
+              <form method="POST" action="/actions/action_cancel_equipment.php" class="mb-0 w-full">
+                <input type="hidden" name="csrf_token" value="${csrfToken}">
+                <input type="hidden" name="equipment_id" value="${equipmentId}">
+                ${timeStr}
+                <button type="submit" class="btn btn-tertiary btn-sm hover-to-danger min-w-action w-full">
+                    <div class="text-swap">
+                        <span class="text-swap-default">Cancel Reservation</span>
+                        <span class="text-swap-hover">Confirm</span>
+                    </div>
+                </button>
+              </form>
+            `;
+        }
+
+        formContainer.style.opacity = "1";
+      }, 200);
+    } catch (error) {
+      console.error("Async Error:", error);
+      btn.style.opacity = "1";
+      btn.disabled = false;
+    }
+  }
+});

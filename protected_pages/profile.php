@@ -32,9 +32,9 @@ $role_menus = [
     'Member' => [
         'overview' => ['label' => 'Overview', 'file' => 'member/overview.php', 'function' => 'output_member_overview', 'controller' => MemberOverviewController::class],
         'class_booking' => ['label' => 'Book Class', 'file' => 'member/class_booking.php', 'function' => 'output_member_class_booking', 'controller' => ClassBookingController::class],
+        'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment', 'controller' => ReserveEquipmentController::class],
         'my_bookings' => ['label' => 'My Bookings', 'file' => 'member/my_bookings.php', 'function' => 'output_member_my_bookings', 'controller' => MyBookingsController::class],
         'reviews' => ['label' => 'Reviews', 'file' => 'member/reviews.php', 'function' => 'output_member_reviews', 'controller' => ReviewsController::class],
-        'reserve_equipment' => ['label' => 'Reserve Equipment', 'file' => 'member/reserve_equipment.php', 'function' => 'output_member_reserve_equipment', 'controller' => ReserveEquipmentController::class],
         'support_and_disputes' => ['label' => 'Support & Disputes', 'file' => 'member/support_and_disputes.php', 'function' => 'output_member_support_and_disputes', 'controller' => SupportAndDisputesController::class],
         'profile_settings' => ['label' => 'Profile Settings', 'file' => 'member/profile_settings.php', 'function' => 'output_member_profile_settings', 'controller' => ProfileSettingsController::class]
     ],

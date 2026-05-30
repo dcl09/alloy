@@ -88,7 +88,9 @@ function output_class_card(
                     </span>
                 </div>
             </div>
-            <?php if ($show_actions): ?>
+            <?php if ($show_actions):
+                $csrf_token = function_exists('generate_csrf_token') ? generate_csrf_token() : '';
+            ?>
                 <div class="flex justify-between items-center mt-2">
                     <span class="text-xs text-muted font-semibold flex items-center gap-1">
                         <span class="material-symbols-outlined" style="font-size: 16px;">groups</span>
@@ -96,7 +98,7 @@ function output_class_card(
                     </span>
                     <?php if ($is_enrolled): ?>
                         <form method="POST" action="/actions/action_cancel_class.php" class="mb-0">
-                            <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
                             <input type="hidden" name="class_schedule_id" value="<?= $class->id ?>">
                             <button type="submit" class="btn btn-tertiary btn-sm hover-to-danger min-w-action">
                                 <div class="text-swap">
@@ -107,7 +109,7 @@ function output_class_card(
                         </form>
                     <?php else: ?>
                         <form method="POST" action="/actions/action_book_class.php" class="mb-0">
-                            <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token) ?>">
                             <input type="hidden" name="class_schedule_id" value="<?= $class->id ?>">
                             <button type="submit" class="btn btn-neutral btn-sm min-w-action">
                                 Enroll
