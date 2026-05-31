@@ -5,8 +5,8 @@ function output_register(?string $errorMessage)
     <div class="w-full max-w-lg">
 
       <article class="card p-8">
-        <h2 class="text-xl font-bold text-on-surface mb-2">Criar Nova Conta</h2>
-        <p class="text-sm text-muted mb-8">Preenche os dados abaixo para te registares no Ginásio</p>
+        <h2 class="text-xl font-bold text-on-surface mb-2">Create New Account</h2>
+        <p class="text-sm text-muted mb-8">Fill in the details below to register at the Gym</p>
 
         <?php if (!empty($errorMessage)): ?>
           <div class="error-message flex items-center gap-2 mb-6">
@@ -26,11 +26,11 @@ function output_register(?string $errorMessage)
 
             <div class="flex gap-4">
               <div class="flex flex-1 flex-col gap-2">
-                <label class="form-label" for="first_name">Primeiro Nome</label>
+                <label class="form-label" for="first_name">First Name</label>
                 <input type="text" name="first_name" id="first_name" class="input-base w-full" required>
               </div>
               <div class="flex flex-1 flex-col gap-2">
-                <label class="form-label" for="last_name">Apelido (Opcional)</label>
+                <label class="form-label" for="last_name">Last Name (Optional)</label>
                 <input type="text" name="last_name" id="last_name" class="input-base w-full">
               </div>
             </div>
@@ -41,7 +41,7 @@ function output_register(?string $errorMessage)
             </div>
 
             <div class="flex flex-col gap-2">
-              <label class="form-label" for="phone">Telemóvel</label>
+              <label class="form-label" for="phone">Phone</label>
               <input type="tel" name="phone" id="phone" class="input-base w-full" required>
             </div>
 
@@ -53,8 +53,8 @@ function output_register(?string $errorMessage)
           </div>
 
           <div class="flex justify-between items-center gap-4">
-            <a href="login.php" class="text-sm text-primary">Já tens conta? Entra aqui</a>
-            <button type="submit" class="btn btn-primary btn-md">Registar</button>
+            <a href="login.php" class="text-sm text-primary">Already have an account? Sign in here</a>
+            <button type="submit" class="btn btn-primary btn-md">Register</button>
           </div>
         </form>
 

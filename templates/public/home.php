@@ -27,7 +27,7 @@ function output_hero(string $promoDate)
             <span
                 class="material-symbols-outlined"
                 aria-hidden="true"
-                style="font-variation-settings: "FILL" 1">chat_bubble</span>
+                style="font-variation-settings: 'FILL' 1">chat_bubble</span>
             Want to join?
         </button>
     </section>
@@ -127,76 +127,42 @@ function output_inspo()
 <?php
 }
 
-function output_testimonials($db)
+function output_testimonials(PDO $db)
 {
     require_once(__DIR__ . '/../components/stars.php');
     require_once(__DIR__ . '/../../database/review.class.php');
 
-    $aggregates = Review::getAggregatedRatings($db);
     $reviews = Review::getRecentReviews($db, 8);
-    
-    $is_empty = empty($reviews);
 ?>
     <section class="testimonials-section container">
         <h2 class="text-title-lg mb-4 text-on-surface">What Our Members Say</h2>
-        <p class="text-on-surface-variant mb-12 max-w-xl">Trust in the process.</p>
-
-        <?php if (!$is_empty): ?>
-            <p class="text-on-surface-variant mb-12 max-w-xl">Trust in the process.</p>
-        <?php endif; ?>
-
-        <?php if (!empty($aggregates)): ?>
-            <div class="aggregate-grid mb-12">
-                <?php foreach ($aggregates as $agg):
-                    $img = $agg['image_url'] ?? '/img/classes/default.jpeg';
-                ?>
-                    <article class="card shadow hover-shade" style="padding: var(--space-4); display: flex; align-items: center; gap: var(--space-4);">
-                        <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($agg['name']) ?>" class="rounded" style="width: 48px; height: 48px; object-fit: cover;">
-                        <div class="flex flex-col" style="flex: 1; min-width: 0;">
-                            <h3 class="text-sm font-bold text-on-surface tracking-tight"><?= htmlspecialchars($agg['name']) ?></h3>
-                            <div class="flex items-center gap-2">
-                                <?= render_stars((float)$agg['avg_rating'], 'text-xs') ?>
-                                <span class="text-xs font-bold text-tertiary"><?= number_format((float)$agg['avg_rating'], 2) ?></span>
-                                <span class="text-xs text-muted">(<?= (int)$agg['review_count'] ?>)</span>
-                            </div>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
+        <p class="text-on-surface-variant mb-12 max-w-xl">Real feedback from our community.</p>
 
         <?php if (!empty($reviews)): ?>
             <div class="reviews-grid-dense">
                 <?php foreach ($reviews as $review): ?>
-                    <article class="card p-6 flex flex-col gap-4">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <span class="badge badge-primary-container mb-2"><?= htmlspecialchars($review->gym_class_name) ?></span>
-                                <?= render_stars((float)$review->rating, 'text-sm') ?>
-                            </div>
-                            <span class="material-symbols-outlined text-primary-container" style="font-size: 2rem; opacity: 0.2;" aria-hidden="true">format_quote</span>
+                    <article class="card p-8 flex flex-col gap-6 bg-surface-container-low" style="border: 1px solid var(--outline-variant);">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-primary tracking-wide uppercase"><?= htmlspecialchars($review->gym_class_name) ?></span>
+                            <?= render_stars((float)$review->rating, 'text-sm') ?>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed" style="flex: 1;">
+
+                        <p class="text-base text-on-surface leading-relaxed italic flex-1">
                             "<?= htmlspecialchars($review->comment) ?>"
                         </p>
-                        <div class="flex items-center gap-3 pt-2" style="border-top: 1px solid var(--outline-variant);">
-                            <div class="w-8 h-8 rounded-full bg-surface-high flex items-center justify-center">
-                                <span class="material-symbols-outlined text-muted" style="font-size: 16px;">person</span>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-on-surface"><?= htmlspecialchars($review->user_name) ?></p>
-                                <p class="text-xs text-muted"><?= date('M Y', strtotime($review->created_at)) ?></p>
-                            </div>
+
+                        <div class="pt-4 mt-2" style="border-top: 1px solid var(--outline-variant);">
+                            <strong class="block text-sm text-on-surface"><?= htmlspecialchars($review->user_name) ?></strong>
+                            <span class="block text-xs text-muted mt-1"><?= date('F Y', strtotime($review->created_at)) ?></span>
                         </div>
                     </article>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="text-center p-12">
+            <div class="text-center p-12 bg-surface-container-low rounded border border-outline-variant">
                 <p class="text-on-surface-variant">Be the first to share your experience.</p>
             </div>
         <?php endif; ?>
-
     </section>
 <?php
 }
@@ -254,5 +220,4 @@ function output_promo()
     </section>
 <?php
 }
-
-
+?>
