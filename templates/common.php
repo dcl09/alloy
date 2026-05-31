@@ -53,7 +53,6 @@ function output_header(string $title, string $active, array $css_extra = [], arr
         <div class="header-actions">
           <?php if ($is_logged_in): ?>
             <a href="/protected_pages/profile.php" class="btn btn-primary btn-sm">Private Area</a>
-            <span class="material-symbols-outlined icon-user" aria-label="Profile">person</span>
           <?php else: ?>
             <a href="/login.php" class="btn btn-ghost btn-sm">Login</a>
             <a href="/register.php" class="btn btn-primary btn-sm">Register</a>
