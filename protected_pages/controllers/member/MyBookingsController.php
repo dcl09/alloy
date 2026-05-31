@@ -17,6 +17,11 @@ class MyBookingsController implements ProfileTabController
         $title = 'My Bookings';
         $subtitle = 'Your Upcoming Sessions';
 
+        date_default_timezone_set('Europe/Lisbon');
+        $current_time = date('Y-m-d H:i:s');
+
+        EquipmentReservation::deleteExpired($db, $current_time);
+
         $my_classes = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
 
         $my_booked_ids = array_map(function ($class) {
@@ -33,8 +38,6 @@ class MyBookingsController implements ProfileTabController
             }
         }
 
-        date_default_timezone_set('Europe/Lisbon');
-        $current_time = date('Y-m-d H:i:s');
         $currently_in_use_ids = EquipmentReservation::getCurrentlyInUseEquipmentIds($db, $current_time);
 
         return [$title, $subtitle, $my_classes, $my_booked_ids, $reserved_equipment, $my_reservations, $currently_in_use_ids];

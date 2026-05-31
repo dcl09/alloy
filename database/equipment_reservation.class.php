@@ -83,4 +83,10 @@ class EquipmentReservation
         $stmt = $db->prepare('DELETE FROM Equipment_Reservation WHERE user_id = ? AND equipment_id = ?');
         return $stmt->execute([$user_id, $equipment_id]);
     }
+
+    public static function deleteExpired(PDO $db, string $current_time): bool
+    {
+        $stmt = $db->prepare('DELETE FROM Equipment_Reservation WHERE DATETIME(end_time) < DATETIME(?)');
+        return $stmt->execute([$current_time]);
+    }
 }

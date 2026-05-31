@@ -15,6 +15,11 @@ class ReserveEquipmentController implements ProfileTabController
         $title = 'Reserve Equipment';
         $subtitle = 'Available Machines';
 
+        date_default_timezone_set('Europe/Lisbon');
+        $current_time = date('Y-m-d H:i:s');
+
+        EquipmentReservation::deleteExpired($db, $current_time);
+
         $all_equipment = Equipment::getAll($db);
         $categories = Equipment::getCategories($db);
 
@@ -39,10 +44,6 @@ class ReserveEquipmentController implements ProfileTabController
         ];
 
         $my_reservations = EquipmentReservation::getUserReservationsDetails($db, (int)$user->id);
-
-        date_default_timezone_set('Europe/Lisbon');
-        $current_time = date('Y-m-d H:i:s');
-
         $currently_in_use_ids = EquipmentReservation::getCurrentlyInUseEquipmentIds($db, $current_time);
 
         return [$filter_items, $title, $subtitle, $all_equipment, $my_reservations, $currently_in_use_ids];

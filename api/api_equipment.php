@@ -20,6 +20,8 @@ if (isset($_SESSION['user_id'])) {
     date_default_timezone_set('Europe/Lisbon');
     $current_time = date('Y-m-d H:i:s');
 
+    EquipmentReservation::deleteExpired($db, $current_time);
+
     $userReservations = EquipmentReservation::getUserReservationsDetails($db, (int)$_SESSION['user_id']);
     $currentlyInUseIds = EquipmentReservation::getCurrentlyInUseEquipmentIds($db, $current_time);
 }
