@@ -18,6 +18,5 @@ output_inspo();
 output_testimonials($db);
 output_gallery();
 output_promo();
-output_services();
 
 output_footer();

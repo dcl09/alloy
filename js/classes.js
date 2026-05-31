@@ -122,17 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         classesContainer.appendChild(article);
       });
-
-      if (!isProtected) {
-        const adDiv = document.createElement("div");
-        adDiv.className = "card-ad shadow";
-        adDiv.innerHTML = `
-                <h2 class="card-ad-title">Need Personalized Support?</h2>
-                <p class="card-ad-desc">Our Personal Trainers help you reach your goals faster.</p>
-                <button class="btn btn-inverted btn-md" type="button">Learn More</button>
-            `;
-        classesContainer.appendChild(adDiv);
-      }
     }
   }
 

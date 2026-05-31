@@ -249,45 +249,4 @@ function output_promo()
 <?php
 }
 
-function output_services()
-{
-?>
-    <section class="services-section container" style="margin-bottom: 96px">
-        <div class="services-grid">
-            <article class="service-card">
-                <img
-                    src="img/home/personal_trainer.jpeg"
-                    alt="Personal trainer assisting client"
-                    class="service-bg" />
-                <div class="service-overlay"></div>
-                <div class="service-content">
-                    <h3 class="service-title">Personal Training</h3>
-                    <p class="service-desc">
-                        Reach your goals faster with exclusive plans.
-                    </p>
-                    <span
-                        class="material-symbols-outlined service-link"
-                        aria-hidden="true">arrow_forward</span>
-                </div>
-            </article>
 
-            <article class="service-card">
-                <img
-                    src="img/home/nutrition.jpeg"
-                    alt="Healthy fresh salad and supplements"
-                    class="service-bg" />
-                <div class="service-overlay"></div>
-                <div class="service-content">
-                    <h3 class="service-title">Nutrition</h3>
-                    <p class="service-desc">
-                        The perfect balance between what you eat and how you train.
-                    </p>
-                    <span
-                        class="material-symbols-outlined service-link"
-                        aria-hidden="true">arrow_forward</span>
-                </div>
-            </article>
-        </div>
-    </section>
-<?php
-}

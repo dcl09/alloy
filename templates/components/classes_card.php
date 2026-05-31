@@ -12,18 +12,7 @@ function output_classes_cards(
             $is_enrolled = in_array($class->id, $user_booked_classes);
             output_class_card($class, $show_actions, $is_enrolled, $class->current_enrolled);
         }
-        if (!$show_actions) {
         ?>
-            <div class="card-ad shadow">
-                <h2 class="card-ad-title">Need Personalized Support?</h2>
-                <p class="card-ad-desc">
-                    Our Personal Trainers help you reach your goals faster.
-                </p>
-                <button class="btn btn-inverted btn-md" type="button">
-                    Learn More
-                </button>
-            </div>
-        <?php } ?>
     </div>
 <?php
 }
