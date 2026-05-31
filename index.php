@@ -13,11 +13,10 @@ $db = getDatabaseConnection();
 output_header('Home', 'home', ['/css/pages/home.css']);
 
 output_hero("1ST MAY");
-output_features();
 output_inspo();
-output_testimonials($db);
 output_gallery();
+output_features();
+output_testimonials($db);
 output_promo();
-output_services();
 
 output_footer();
