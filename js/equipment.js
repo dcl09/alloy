@@ -1,3 +1,12 @@
+var escapeHtml = (unsafe) => {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   const filterCategory = document.getElementById("filter-category");
   const filterStatus = document.getElementById("filter-status");
@@ -7,14 +16,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!filterCategory || !filterStatus || !equipmentContainer) return;
 
   const fetchFilteredEquipment = async () => {
-    const url = `/api/equipment?category=${encodeURIComponent(filterCategory.value)}&status=${encodeURIComponent(filterStatus.value)}`;
+    const url = `/api/api_equipment.php?category=${encodeURIComponent(filterCategory.value)}&status=${encodeURIComponent(filterStatus.value)}`;
 
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
 
       const data = await response.json();
-      renderEquipmentDOM(data.equipment || []);
+      renderEquipmentDOM(data);
     } catch (error) {
       console.error("Ajax Error:", error);
       equipmentContainer.innerHTML =
@@ -89,13 +98,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const maxDate = maxDateObj.toISOString().slice(0, 16);
 
     equipmentData.forEach((eq) => {
+      const safeIdentifier = escapeHtml(eq.identifier);
+      const safeCategory = escapeHtml(eq.category_name);
+
       const badgeClass =
-        colorMapping[eq.category] || "badge-primary-container";
+        colorMapping[safeCategory] || "badge-primary-container";
 
       let statusBadge = "";
       if (eq.status === "Maintenance") {
         statusBadge = `<span class="badge bg-error text-background">Maintenance</span>`;
-      } else if (isProtected && eq.status === "In Use") {
+      } else if (isProtected && eq.is_currently_in_use) {
         statusBadge = `<span class="badge" style="background-color: var(--in-use); color: var(--on-in-use);">In Use</span>`;
       } else {
         statusBadge = `<span class="badge" style="background-color: var(--available); color: var(--on-available);">Available</span>`;
@@ -182,14 +194,14 @@ document.addEventListener("DOMContentLoaded", () => {
       article.style.minHeight = "24rem";
       article.innerHTML = `
                 <div class="card-image-tall" style="flex-shrink: 0;">
-                    <img src="/${eq.image_url}" alt="${eq.identifier}" class="card-img" loading="lazy" />
-                    <span class="badge ${badgeClass} card-badge">${eq.category}</span>
+                    <img src="/${eq.image_url}" alt="${safeIdentifier}" class="card-img" loading="lazy" />
+                    <span class="badge ${badgeClass} card-badge">${safeCategory}</span>
                     <div class="card-gradient" aria-hidden="true"></div>
                 </div>
                 <div class="card-content flex flex-col flex-1">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <h3 class="text-lg font-bold text-on-surface mb-1">${eq.identifier}</h3>
+                            <h3 class="text-lg font-bold text-on-surface mb-1">${safeIdentifier}</h3>
                         </div>
                         <div class="flex flex-col items-end">
                             ${statusBadge}

@@ -120,6 +120,13 @@ class User
 
     public function save(PDO $db): bool
     {
+        $this->firstName = trim(strip_tags($this->firstName));
+        $this->lastName = $this->lastName ? trim(strip_tags($this->lastName)) : null;
+        $this->email = filter_var($this->email, FILTER_SANITIZE_EMAIL);
+        $this->phone = trim(strip_tags($this->phone));
+        $this->bio = $this->bio ? trim(strip_tags($this->bio)) : null;
+        $this->specializations = $this->specializations ? trim(strip_tags($this->specializations)) : null;
+
         $stmt = $db->prepare('
             UPDATE User SET first_name = ?, last_name = ?, email = ?, phone = ?, profile_image_url = ?, bio = ?, specializations = ?
             WHERE id = ?
@@ -211,6 +218,11 @@ class User
 
     public static function updateByAdmin(PDO $db, int $id, string $username, string $email, string $firstName, ?string $lastName, string $phone, string $role, string $password, ?int $plan_id = null): bool
     {
+        $firstName = trim(strip_tags($firstName));
+        $lastName = $lastName ? trim(strip_tags($lastName)) : null;
+        $phone = trim(strip_tags($phone));
+        $email = filter_var($email, FILTER_SANITIZE_EMAIL);
+
         if (!empty($password)) {
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
             $stmt = $db->prepare('
