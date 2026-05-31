@@ -9,10 +9,8 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
     output_profile_title($title, $subtitle);
 ?>
 
-    <!-- edit schedule modal (we keep this hidden by default) -->
     <div id="edit-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-80 backdrop-blur-sm hidden" aria-hidden="true">
         <div class="card p-8 max-w-lg w-full mx-4 shadow-lg relative" role="dialog" aria-modal="true">
-
             <div class="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
                 <h2 class="text-xl font-bold text-on-surface">Edit Schedule</h2>
                 <button type="button" id="cancel-modal-btn" onclick="closeEditModal()" class="text-muted hover:text-on-surface">
@@ -68,23 +66,24 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
             <?php foreach ($classes as $class):
                 $start = strtotime($class->start_time);
                 $end = strtotime($class->end_time);
-                $day_str = date('M d', $start);
+                
+                $day_str = date('l', $start); 
                 $time_str = date('H:i', $start);
                 $duration = round(($end - $start) / 60);
+                
                 $img_url = ltrim($class->gymClass->image_url, '/');
             ?>
                 <article class="card shadow hover-zoom-img flex flex-col h-full">
                     <div class="card-image-wrapper">
                         <img src="/<?= htmlspecialchars($img_url) ?>" alt="<?= htmlspecialchars($class->gymClass->name) ?>" class="card-img" loading="lazy" />
-                        <span class="badge badge-tertiary card-badge"><?= htmlspecialchars($class->gymClass->category) ?></span>
+                        
+                        <span class="badge badge-tertiary card-badge"><?= htmlspecialchars($day_str) ?></span>
+                        
                         <div class="card-gradient" aria-hidden="true"></div>
                     </div>
 
-                    <div class="card-content flex-1 flex flex-col">
+                    <div class="card-content flex flex-col flex-1">
                         <div class="mb-4">
-                            <span class="badge badge-tertiary mb-2 inline-block">
-                                <?= htmlspecialchars(date('l', $start)) ?>
-                            </span>
                             <h3 class="text-xl font-bold text-on-surface leading-tight">
                                 <?= htmlspecialchars($class->gymClass->name) ?>
                             </h3>
@@ -95,8 +94,8 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
                                 <span class="material-symbols-outlined text-tertiary">schedule</span>
                                 <span><?= htmlspecialchars($time_str) ?> (<?= $duration ?>m)</span>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-tertiary">groups</span>
+                            <div class="flex items-center gap-2 font-bold text-primary">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">groups</span>
                                 <span><?= (int)$class->current_enrolled ?> / <?= (int)$class->capacity ?></span>
                             </div>
                         </div>
