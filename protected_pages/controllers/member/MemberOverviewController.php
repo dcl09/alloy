@@ -10,7 +10,7 @@ class MemberOverviewController implements ProfileTabController
     public function getTemplateArgs(PDO $db, User $user): array
     {
         $title = 'Overview';
-        $subtitle = 'Control Panel';
+        $subtitle = 'General Information';
         
         $successMessage = $_SESSION['success_message'] ?? "";
         unset($_SESSION['success_message']);

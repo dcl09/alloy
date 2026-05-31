@@ -8,7 +8,7 @@ class AdminOverviewController implements ProfileTabController
     public function getTemplateArgs(PDO $db, User $user): array
     {
         $title = 'Dashboard';
-        $subtitle = 'General system status and activity';
+        $subtitle = 'General Statistics';
         
         $successMessage = $_SESSION['success_message'] ?? "";
         unset($_SESSION['success_message']);
