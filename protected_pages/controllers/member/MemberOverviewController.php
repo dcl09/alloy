@@ -7,7 +7,7 @@ require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
 require_once(__DIR__ . '/../../../database/enrollment.class.php');
 require_once(__DIR__ . '/../../../database/equipment.class.php');
 require_once(__DIR__ . '/../../../database/equipment_reservation.class.php');
-require_once(__DIR__ . '/../../../database/plan.class.php'); // <- Adicionado a nova classe
+require_once(__DIR__ . '/../../../database/plan.class.php');
 
 class MemberOverviewController implements ProfileTabController
 {
@@ -72,8 +72,26 @@ class MemberOverviewController implements ProfileTabController
             }
         }
 
-        $has_open_tickets = false;
+        $my_reservations = EquipmentReservation::getUserReservationsDetails($db, (int)$user->id);
+        $activeReservationsCount = 0;
+        foreach ($my_reservations as $eq_id => $res) {
+            if (strtotime($res['end_time']) > $agoraTimestamp) {
+                $activeReservationsCount++;
+            }
+        }
 
+        $planName = 'No Plan';
+        if ($user->plan_id) {
+            $plans = Plan::getAll($db);
+            foreach ($plans as $p) {
+                if ($p['id'] === $user->plan_id) {
+                    $planName = $p['name'];
+                    break;
+                }
+            }
+        }
+
+        $has_open_tickets = false;
         try {
             $stmt = $db->prepare("SELECT COUNT(*) FROM Dispute WHERE user_id = ? AND status = 'Open'");
             $stmt->execute([$user->id]);
@@ -84,6 +102,6 @@ class MemberOverviewController implements ProfileTabController
         } catch (PDOException $e) {
         }
 
-        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $machineStats, $has_open_tickets];
+        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $nextClass, $machineStats, $activeReservationsCount, $planName, $has_open_tickets];
     }
 }
