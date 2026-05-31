@@ -40,6 +40,7 @@ foreach ($filtered as $c) {
         'image_url' => ltrim($c->gymClass->image_url, '/'),
         'trainer_name' => $c->trainer_name,
         'day' => date('l', $start),
+        'date_display' => date('D, M d', $start),
         'hour' => date('H:i', $start),
         'duration' => round(($end - $start) / 60),
         'capacity' => $c->capacity,

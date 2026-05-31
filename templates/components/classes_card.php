@@ -4,15 +4,26 @@ require_once(__DIR__ . '/stars.php');
 function output_classes_cards(
     array $scheduled_classes,
     bool $show_actions = false,
-    array $user_booked_classes = [],
+    array $user_booked_classes = []
 ) {
 ?>
     <div class="classes-grid">
-        <?php foreach ($scheduled_classes as $class) {
-            $is_enrolled = in_array($class->id, $user_booked_classes);
-            output_class_card($class, $show_actions, $is_enrolled, $class->current_enrolled);
+        <?php
+        if (empty($scheduled_classes)) {
+            echo '
+            <div class="col-span-full flex flex-col items-center justify-center min-h-empty mb-16">
+                <span class="material-symbols-outlined text-muted text-3xl mb-4" aria-hidden="true">search_off</span>
+                <h2 class="text-xl font-bold text-on-surface mb-2">No classes found</h2>
+                <p class="text-muted text-base">Try adjusting your filters to find what you\'re looking for.</p>
+            </div>';
+        } else {
+            foreach ($scheduled_classes as $class) {
+                $is_enrolled = in_array($class->id, $user_booked_classes);
+                output_class_card($class, $show_actions, $is_enrolled, $class->current_enrolled);
+            }
         }
-        if (!$show_actions) {
+
+        if (!$show_actions && !empty($scheduled_classes)) {
         ?>
             <div class="card-ad shadow">
                 <h2 class="card-ad-title">Need Personalized Support?</h2>
@@ -46,7 +57,8 @@ function output_class_card(
     $end = strtotime($class->end_time);
     $duration_minutes = round(($end - $start) / 60);
     $formatted_hour = date('H:i', $start);
-    $day_of_week = date('l', $start);
+
+    $date_display = date('D, M d', $start);
 ?>
     <article class="card shadow hover-zoom-img">
         <div class="card-image-wrapper">
@@ -61,7 +73,7 @@ function output_class_card(
                         <?= htmlspecialchars($class->gymClass->name) ?>
                     </h3>
                     <p class="text-xs font-semibold text-primary uppercase tracking-wider">
-                        <?= htmlspecialchars($day_of_week) ?>
+                        <?= htmlspecialchars($date_display) ?>
                     </p>
                     <?php if ($class->gymClass->avg_rating !== null): ?>
                         <div class="flex items-center gap-2 mt-1">

@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <h3 class="text-lg font-bold text-on-surface mb-1">${c.name}</h3>
-                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${c.day}</p>
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${c.date_display}</p>
                         </div>
                         <div class="flex flex-col items-center minimum-width-hour">
                             <span class="text-lg font-bold text-on-surface leading-tight">${c.hour}</span>
