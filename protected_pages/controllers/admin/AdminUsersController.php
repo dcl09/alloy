@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once(__DIR__ . '/../../../database/plan.class.php');
+
 class AdminUsersController implements ProfileTabController
 {
     public function getTemplateArgs(PDO $db, User $user): array
@@ -14,6 +16,8 @@ class AdminUsersController implements ProfileTabController
         $errorMessagerMessage = $_SESSION['error_message'] ?? "";
         unset($_SESSION['error_message']);
 
-        return [$all_users, $successMessage, $errorMessagerMessage];
+        $plans = Plan::getAll($db);
+
+        return [$all_users, $successMessage, $errorMessagerMessage, $plans];
     }
 }

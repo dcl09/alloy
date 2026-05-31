@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
 require_once(__DIR__ . '/../../../database/equipment.class.php');
 require_once(__DIR__ . '/../../../database/equipment_reservation.class.php');
+require_once(__DIR__ . '/../../../database/plan.class.php'); // <- Adicionado a nova classe
 
 class MemberOverviewController implements ProfileTabController
 {
@@ -77,6 +78,17 @@ class MemberOverviewController implements ProfileTabController
             }
         }
 
-        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $nextClass, $machineStats, $activeReservationsCount];
+        $planName = 'No Plan';
+        if ($user->plan_id) {
+            $plans = Plan::getAll($db);
+            foreach ($plans as $p) {
+                if ($p['id'] === $user->plan_id) {
+                    $planName = $p['name'];
+                    break;
+                }
+            }
+        }
+
+        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $nextClass, $machineStats, $activeReservationsCount, $planName];
     }
 }

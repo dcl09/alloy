@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 session_start();
 
 require_once(__DIR__ . '/../database/connection.db.php');
@@ -35,6 +34,8 @@ $phone = trim($_POST['phone'] ?? '');
 $password = $_POST['password'] ?? '';
 $role = $_POST['role'] ?? 'Member';
 
+$plan_id = !empty($_POST['plan_id']) ? (int)$_POST['plan_id'] : null;
+
 if ($target_id === 0 || empty($first_name) || empty($username) || empty($email) || empty($phone)) {
     $_SESSION['error_message'] = "All mandatory fields must be filled.";
     header("Location: ../protected_pages/profile.php?tab=users&action=edit&id=$target_id");
@@ -42,7 +43,7 @@ if ($target_id === 0 || empty($first_name) || empty($username) || empty($email) 
 }
 
 try {
-    $sucesso = User::updateByAdmin($db, $target_id, $username, $email, $first_name, $last_name, $phone, $role, $password);
+    $sucesso = User::updateByAdmin($db, $target_id, $username, $email, $first_name, $last_name, $phone, $role, $password, $plan_id);
 
     if ($sucesso) {
         $_SESSION['success_message'] = "Account updated successfully!";

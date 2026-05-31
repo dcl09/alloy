@@ -81,7 +81,7 @@ class User
             $row['phone']
         );
     }
-                    
+
     public static function login(PDO $db, string $username, string $password): ?User
     {
         $stmt = $db->prepare('SELECT * FROM User WHERE username = ? AND is_active = 1');
@@ -110,7 +110,7 @@ class User
         );
     }
 
-    public static function register(PDO $db, string $username, string $email, string $password, string $firstName, ?string $lastName, string $phone): bool 
+    public static function register(PDO $db, string $username, string $email, string $password, string $firstName, ?string $lastName, string $phone): bool
     {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
@@ -209,23 +209,23 @@ class User
         ]);
     }
 
-    public static function updateByAdmin(PDO $db, int $id, string $username, string $email, string $firstName, ?string $lastName, string $phone, string $role, string $password): bool
+    public static function updateByAdmin(PDO $db, int $id, string $username, string $email, string $firstName, ?string $lastName, string $phone, string $role, string $password, ?int $plan_id = null): bool
     {
         if (!empty($password)) {
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
             $stmt = $db->prepare('
                 UPDATE User 
-                SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?, password = ?
+                SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?, password = ?, plan_id = ?
                 WHERE id = ?
             ');
-            return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $password_hash, $id]);
-        } 
-        
+            return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $password_hash, $plan_id, $id]);
+        }
+
         $stmt = $db->prepare('
             UPDATE User 
-            SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?
+            SET username = ?, email = ?, first_name = ?, last_name = ?, phone = ?, role = ?, plan_id = ?
             WHERE id = ?
         ');
-        return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $id]);
+        return $stmt->execute([$username, $email, $firstName, $lastName, $phone, $role, $plan_id, $id]);
     }
 }

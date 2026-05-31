@@ -1,87 +1,125 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $myUpcomingClasses, array $machineStats)
+function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $myUpcomingClasses, ?ScheduledClass $nextClass, array $machineStats, int $activeReservationsCount, string $planName = 'No Plan')
 {
     $nextClassTimeStr = "--:--";
-    $agora = time();
-
-    foreach ($myUpcomingClasses as $class) {
-        $horaInicio = strtotime($class->start_time);
-        if ($horaInicio > $agora) {
-            $nextClassTimeStr = date('H:i', $horaInicio);
-            break;
-        }
+    if ($nextClass) {
+        $nextClassTimeStr = date('H:i', strtotime($nextClass->start_time));
     }
 
     output_profile_title($title, $subtitle, true, $nextClassTimeStr);
 ?>
     <?php if (!empty($successMessage)): ?>
-        <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+        <p style="color: var(--success); font-size: 14px; margin-bottom: 32px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
             <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
             <?= htmlspecialchars($successMessage); ?>
         </p>
     <?php endif; ?>
 
-    <div class="profile-grid">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-8); margin-bottom: var(--space-12);">
+        <article class="card p-8 flex flex-col justify-between" style="min-height: 120px;">
+            <small class="text-xs uppercase text-muted font-semibold tracking-widest mb-4">My Active Plan</small>
+            <strong class="text-3xl font-black text-on-surface"><?= htmlspecialchars($planName) ?></strong>
+        </article>
 
-        <article class="card p-6">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Upcoming Classes</h2>
+        <article class="card p-8 flex flex-col justify-between" style="min-height: 120px;">
+            <small class="text-xs uppercase text-muted font-semibold tracking-widest mb-4">Upcoming Classes</small>
+            <strong class="text-3xl font-black text-on-surface"><?= count($myUpcomingClasses) ?></strong>
+        </article>
+
+        <article class="card p-8 flex flex-col justify-between" style="min-height: 120px;">
+            <small class="text-xs uppercase text-muted font-semibold tracking-widest mb-4">Equip. Reserved</small>
+            <strong class="text-3xl font-black text-on-surface"><?= $activeReservationsCount ?></strong>
+        </article>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: var(--space-8);">
+
+        <article class="card p-8 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-xl font-bold text-on-surface">Your Schedule</h2>
+                <a href="?tab=class_booking" class="btn btn-ghost btn-sm text-xs">Book More</a>
+            </div>
 
             <?php if (empty($myUpcomingClasses)): ?>
-                <p class="text-sm text-muted">You are not enrolled in any classes yet.</p>
+                <div class="flex flex-col items-center justify-center p-8 text-center bg-surface-container-low rounded border border-outline-variant h-full">
+                    <p class="text-base text-on-surface font-semibold mb-2">No upcoming classes</p>
+                    <p class="text-sm text-muted mb-6">You haven't booked any classes yet.</p>
+                    <a href="?tab=class_booking" class="btn btn-primary btn-sm">View Schedule</a>
+                </div>
             <?php else: ?>
-                <div class="flex flex-col">
-                    <?php foreach ($myUpcomingClasses as $class): 
+                <div class="flex flex-col gap-4">
+                    <?php
+                    foreach (array_slice($myUpcomingClasses, 0, 4) as $class):
                         $timestamp = strtotime($class->start_time);
                         $dateFormatted = date('D, d M', $timestamp);
                         $timeFormatted = date('H:i', $timestamp);
+                        $isNext = ($nextClass !== null && $nextClass->id === $class->id);
                     ?>
-                        <div class="list-item-split items-center" style="padding: var(--space-4) 0;">
-                            <div class="flex flex-col">
-                                <strong class="text-base text-on-surface"><?= htmlspecialchars($class->gymClass->name); ?></strong>
-                                <span class="text-sm text-muted"><?= htmlspecialchars($class->trainer_name); ?></span>
+                        <div class="flex justify-between items-center rounded <?= $isNext ? 'bg-primary-container bg-opacity-20 border-l-4 border-primary' : 'bg-surface-container-low' ?>" style="padding: var(--space-4) var(--space-6);">
+                            <div class="flex flex-col gap-1">
+                                <strong class="text-base text-on-surface flex items-center gap-2">
+                                    <?= htmlspecialchars($class->gymClass->name); ?>
+                                    <?php if ($isNext): ?>
+                                        <span class="badge badge-tertiary" style="font-size: 9px; padding: 3px 6px;">NEXT</span>
+                                    <?php endif; ?>
+                                </strong>
+                                <span class="text-xs text-muted">with <?= htmlspecialchars($class->trainer_name); ?></span>
                             </div>
-                            
-                            <div class="text-on-surface font-medium">
-                                <?= $dateFormatted; ?> à(s) <?= $timeFormatted; ?>
+
+                            <div class="text-on-surface font-medium text-right flex flex-col gap-1">
+                                <span class="text-sm font-bold"><?= $timeFormatted; ?></span>
+                                <span class="text-xs text-muted"><?= $dateFormatted; ?></span>
                             </div>
-                            </div>
+                        </div>
                     <?php endforeach; ?>
+
+                    <?php if (count($myUpcomingClasses) > 4): ?>
+                        <a href="?tab=my_bookings" class="text-xs text-center text-primary mt-4 uppercase font-bold tracking-wide hover:underline">View all <?= count($myUpcomingClasses) ?> bookings</a>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         </article>
 
-        <div class="profile-grid-right">
+        <div class="flex flex-col gap-8 h-full">
 
-            <article class="card p-6">
-                <h2 class="text-lg font-bold text-on-surface mb-6">Machines in Use</h2>
+            <article class="card p-8 flex flex-col">
+                <h2 class="text-xl font-bold text-on-surface mb-8">Machines in Use</h2>
 
-                <div class="list-item-split">
-                    <span class="text-muted">Treadmills</span>
-                    <strong class="text-tertiary">
-                        <?= $machineStats['treadmills']['avail']; ?>/<?= $machineStats['treadmills']['total']; ?> Available
-                    </strong>
+                <div class="flex flex-col gap-4 flex-1">
+                    <div class="flex justify-between items-center bg-surface-container-low rounded" style="padding: var(--space-4) var(--space-6);">
+                        <span class="text-sm font-semibold text-muted">Treadmills</span>
+                        <strong class="text-tertiary text-sm">
+                            <?= $machineStats['treadmills']['avail']; ?>/<?= $machineStats['treadmills']['total']; ?> Available
+                        </strong>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-surface-container-low rounded" style="padding: var(--space-4) var(--space-6);">
+                        <span class="text-sm font-semibold text-muted">Bikes</span>
+                        <strong class="text-tertiary text-sm">
+                            <?= $machineStats['bikes']['avail']; ?>/<?= $machineStats['bikes']['total']; ?> Available
+                        </strong>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-surface-container-low rounded" style="padding: var(--space-4) var(--space-6);">
+                        <span class="text-sm font-semibold text-muted">Benches</span>
+                        <strong class="text-tertiary text-sm">
+                            <?= $machineStats['benches']['avail']; ?>/<?= $machineStats['benches']['total']; ?> Available
+                        </strong>
+                    </div>
                 </div>
 
-                <div class="list-item-split">
-                    <span class="text-muted">Bikes</span>
-                    <strong class="text-tertiary">
-                        <?= $machineStats['bikes']['avail']; ?>/<?= $machineStats['bikes']['total']; ?> Available
-                    </strong>
-                </div>
-
-                <div class="list-item-split">
-                    <span class="text-muted">Benches</span>
-                    <strong class="text-tertiary">
-                        <?= $machineStats['benches']['avail']; ?>/<?= $machineStats['benches']['total']; ?> Available
-                    </strong>
-                </div>
+                <a href="?tab=reserve_equipment" class="btn btn-ghost btn-md w-full mt-8">Reserve Equipment</a>
             </article>
 
-            <div class="card-bordered-center">
-                <small class="text-sm font-semibold text-on-surface">Need help with your plan?</small>
-                <button class="btn btn-primary btn-md">Talk to a Trainer</button>
+            <div class="card p-8 bg-surface-container-low mt-auto" style="border: 1px solid var(--outline-variant);">
+                <h3 class="text-base font-bold text-on-surface mb-3">Need to leave feedback?</h3>
+                <p class="text-xs text-muted mb-6 leading-relaxed">Did a machine break? Did you love the last class? Let us know!</p>
+                <div class="flex gap-4">
+                    <a href="?tab=reviews" class="btn btn-neutral btn-sm flex-1 text-center">Rate Class</a>
+                    <a href="?tab=support_and_disputes" class="btn btn-ghost btn-sm flex-1 text-center">Report Issue</a>
+                </div>
             </div>
 
         </div>

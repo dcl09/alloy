@@ -1,5 +1,5 @@
 <?php
-function output_admin_users(array $all_users, string $successMessage = "", string $errorMessagerMessage = "")
+function output_admin_users(array $all_users, string $successMessage = "", string $errorMessagerMessage = "", array $plans = [])
 {
 
     if (isset($_GET['action']) && $_GET['action'] === 'create') {
@@ -19,7 +19,7 @@ function output_admin_users(array $all_users, string $successMessage = "", strin
         }
 
         if ($user_to_edit) {
-            output_admin_edit_user_form($user_to_edit, $errorMessagerMessage);
+            output_admin_edit_user_form($user_to_edit, $errorMessagerMessage, $plans);
             return;
         }
     }
@@ -56,6 +56,11 @@ function output_admin_users(array $all_users, string $successMessage = "", strin
                     $badge_role = 'badge-secondary';
                     if ($u->role === 'Admin') $badge_role = 'badge-primary';
                     if ($u->role === 'Trainer') $badge_role = 'badge-tertiary';
+
+                    $plan_name = "No Plan";
+                    foreach ($plans as $p) {
+                        if ($p['id'] === $u->plan_id) $plan_name = $p['name'];
+                    }
                 ?>
                     <div class="list-item-split items-center">
 
@@ -64,7 +69,12 @@ function output_admin_users(array $all_users, string $successMessage = "", strin
                                 <?= htmlspecialchars($u->getFullName()); ?>
                                 <span class="text-xs text-muted">(<?= htmlspecialchars($u->username); ?>)</span>
                             </strong>
-                            <span class="text-sm text-muted"><?= htmlspecialchars($u->email); ?></span>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-sm text-muted"><?= htmlspecialchars($u->email); ?></span>
+                                <?php if ($u->role === 'Member'): ?>
+                                    <span class="text-xs text-primary font-bold ml-2 border-l border-outline-variant pl-2">Plan: <?= htmlspecialchars($plan_name) ?></span>
+                                <?php endif; ?>
+                            </div>
                         </div>
 
                         <div class="flex items-center gap-4">
@@ -174,7 +184,7 @@ function output_admin_create_user_form(string $errorMessagerMessage = "")
 <?php
 }
 
-function output_admin_edit_user_form(User $user, string $errorMessagerMessage = "")
+function output_admin_edit_user_form(User $user, string $errorMessagerMessage = "", array $plans = [])
 {
 ?>
     <header class="flex justify-between items-end mb-8">
@@ -225,19 +235,34 @@ function output_admin_edit_user_form(User $user, string $errorMessagerMessage = 
                     <input type="text" name="phone" value="<?= htmlspecialchars($user->phone ?? ''); ?>" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
                 </div>
 
+                <div class="flex gap-4">
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="text-sm font-semibold text-on-surface">Role</label>
+                        <select name="role" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                            <option value="Member" <?= $user->role === 'Member' ? 'selected' : ''; ?>>Member</option>
+                            <option value="Trainer" <?= $user->role === 'Trainer' ? 'selected' : ''; ?>>Trainer</option>
+                            <option value="Admin" <?= $user->role === 'Admin' ? 'selected' : ''; ?>>Admin</option>
+                        </select>
+                    </div>
+
+                    <?php if ($user->role === 'Member'): ?>
+                        <div class="flex flex-col gap-1 flex-1">
+                            <label class="text-sm font-semibold text-on-surface">Gym Plan</label>
+                            <select name="plan_id" style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                                <option value="">No Plan</option>
+                                <?php foreach ($plans as $plan): ?>
+                                    <option value="<?= $plan['id'] ?>" <?= $user->plan_id === $plan['id'] ? 'selected' : '' ?>><?= htmlspecialchars($plan['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
                 <div class="flex flex-col gap-1">
                     <label class="text-sm font-semibold text-on-surface">New Password (Leave blank to keep current)</label>
                     <input type="password" name="password" style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
                 </div>
 
-                <div class="flex flex-col gap-1">
-                    <label class="text-sm font-semibold text-on-surface">Role</label>
-                    <select name="role" required style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
-                        <option value="Member" <?= $user->role === 'Member' ? 'selected' : ''; ?>>Member</option>
-                        <option value="Trainer" <?= $user->role === 'Trainer' ? 'selected' : ''; ?>>Trainer</option>
-                        <option value="Admin" <?= $user->role === 'Admin' ? 'selected' : ''; ?>>Admin</option>
-                    </select>
-                </div>
 
                 <div class="flex justify-end gap-2 mt-4">
                     <a href="profile.php?tab=users" class="btn btn-ghost btn-md">Cancel</a>

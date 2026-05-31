@@ -17,7 +17,13 @@ function output_profile(User $user, array $menu_items, string $output_function, 
                         if ($user->role !== 'Member') {
                             echo htmlspecialchars(strtoupper($user->role));
                         } else {
-                            echo $user->plan_id ? "PLANO ATIVO" : 'SEM PLANO';
+                            if ($user->plan_id === 1) {
+                                echo 'GOLD PLAN';
+                            } elseif ($user->plan_id === 2) {
+                                echo 'SILVER PLAN';
+                            } else {
+                                echo 'NO PLAN';
+                            }
                         }
                         ?>
                     </p>
