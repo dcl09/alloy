@@ -7,7 +7,7 @@ session_start();
 date_default_timezone_set('Europe/Lisbon');
 
 if (!isset($_SESSION['user_id'])) {
-    die(header('Location: login.php'));
+    die(header('Location: /login.php'));
 }
 
 require_once(__DIR__ . '/../database/connection.db.php');
