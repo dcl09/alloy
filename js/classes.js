@@ -1,4 +1,12 @@
-// Filters for Class
+var escapeHtml = (unsafe) => {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   const filterActivity = document.getElementById("filter-activity");
   const filterInstructor = document.getElementById("filter-instructor");
@@ -8,14 +16,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (filterActivity && filterInstructor && filterDay && classesContainer) {
     const fetchFilteredClasses = async () => {
-      const url = `/api/classes?activity=${encodeURIComponent(filterActivity.value)}&instructor=${encodeURIComponent(filterInstructor.value)}&day=${encodeURIComponent(filterDay.value)}`;
+      const url = `../api/api_classes.php?activity=${encodeURIComponent(filterActivity.value)}&instructor=${encodeURIComponent(filterInstructor.value)}&day=${encodeURIComponent(filterDay.value)}`;
 
       try {
         const response = await fetch(url);
         if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
 
         const data = await response.json();
-        renderClassesDOM(data.classes || []);
+        renderClassesDOM(data);
       } catch (error) {
         console.error("Falha no AJAX:", error);
         classesContainer.innerHTML =
@@ -62,6 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
       classesData.forEach((c) => {
         const badgeClass = colorMapping[c.category] || "badge-primary";
 
+        const safeName = escapeHtml(c.name);
+        const safeCategory = escapeHtml(c.category);
+        const safeDay = escapeHtml(c.date_display);
+        const safeTrainer = escapeHtml(c.trainer_name);
+        const safeHour = escapeHtml(c.hour);
+        const safeDuration = String(c.duration);
+
         let actionsHtml = "";
         if (isProtected) {
           const actionPath = c.is_enrolled
@@ -80,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex justify-between items-center mt-2">
                         <span class="text-xs text-muted font-semibold flex items-center gap-1">
                             <span class="material-symbols-outlined" style="font-size: 16px;">groups</span>
-                            ${c.enrolled} / ${c.capacity} Spots
+                            ${c.current_enrolled} / ${c.capacity} Spots
                         </span>
                         <form method="POST" action="${actionPath}" class="mb-0">
                             <input type="hidden" name="class_schedule_id" value="${c.id}">
@@ -93,27 +108,27 @@ document.addEventListener("DOMContentLoaded", () => {
         article.className = "card shadow hover-zoom-img";
         article.innerHTML = `
                 <div class="card-image-wrapper">
-                    <img src="${c.image_url}" alt="${c.name}" class="card-img" loading="lazy" />
-                    <span class="badge ${badgeClass} card-badge">${c.category}</span>
+                    <img src="/${c.image_url}" alt="${safeName}" class="card-img" loading="lazy" />
+                    <span class="badge ${badgeClass} card-badge">${safeCategory}</span>
                     <div class="card-gradient" aria-hidden="true"></div>
                 </div>
                 <div class="card-content">
                     <div class="flex justify-between items-start mb-4">
                         <div>
-                            <h3 class="text-lg font-bold text-on-surface mb-1">${c.name}</h3>
-                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${c.day}</p>
+                            <h3 class="text-lg font-bold text-on-surface mb-1">${safeName}</h3>
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${safeDay}</p>
                         </div>
                         <div class="flex flex-col items-center minimum-width-hour">
-                            <span class="text-lg font-bold text-on-surface leading-tight">${c.hour}</span>
+                            <span class="text-lg font-bold text-on-surface leading-tight">${safeHour}</span>
                         </div>
                     </div>
                     <div class="flex justify-between items-center ${isProtected ? "mb-4" : ""}">
                         <p class="flex items-center gap-1 text-sm text-muted mb-0">
                             <span class="material-symbols-outlined" aria-hidden="true">person</span>
-                            ${c.trainer_name}
+                            ${safeTrainer}
                         </p>
                         <div class="flex flex-col items-center minimum-width-hour">
-                            <span class="text-xs text-muted">${c.duration_min} min</span>
+                            <span class="text-xs text-muted">${safeDuration} min</span>
                         </div>
                     </div>
                     ${actionsHtml}

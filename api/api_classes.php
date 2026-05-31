@@ -8,7 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/scheduled_class.class.php');
-require_once(__DIR__ . '/../database/enrollment.class.php'); // Necessário para as reservas
+require_once(__DIR__ . '/../database/enrollment.class.php');
 
 $db = getDatabaseConnection();
 $all_classes = ScheduledClass::getUpcomingClasses($db);
