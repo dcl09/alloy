@@ -19,18 +19,20 @@ if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
 $db = getDatabaseConnection();
 $userId = (int)$_SESSION['user_id'];
 $equipmentId = (int)$_POST['equipment_id'];
+
 $start_time = str_replace('T', ' ', $_POST['start_time']);
 $end_time = str_replace('T', ' ', $_POST['end_time']);
+
 $isAjax = isset($_POST['ajax']) && $_POST['ajax'] === '1';
 
-$success = EquipmentReservation::createReservation($db, $userId, $equipmentId, $startTime, $endTime);
+$success = EquipmentReservation::createReservation($db, $userId, $equipmentId, $start_time, $end_time);
 
 if ($isAjax) {
     header('Content-Type: application/json');
     echo json_encode([
         'status' => $success ? 'success' : 'error',
-        'start_time' => $startTime,
-        'end_time' => $endTime
+        'start_time' => $start_time,
+        'end_time' => $end_time
     ]);
     exit();
 }
