@@ -177,7 +177,10 @@ INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_t
 (4, 5, 1, '2026-06-02 19:30:00', '2026-06-02 20:30:00', 12, 'Scheduled'),
 (1, 3, 1, '2026-06-03 09:00:00', '2026-06-03 10:00:00', 20, 'Scheduled'),
 (3, 5, 1, '2026-06-04 18:30:00', '2026-06-04 19:25:00', 25, 'Scheduled'),
-(4, 3, 1, '2026-06-05 20:00:00', '2026-06-05 21:00:00', 15, 'Scheduled');
+(4, 3, 1, '2026-06-05 20:00:00', '2026-06-05 21:00:00', 15, 'Scheduled'),
+(1, 3, 1, '2026-05-31 10:00:00', '2026-05-31 11:00:00', 20, 'Scheduled'),
+(2, 4, 1, '2026-05-31 15:00:00', '2026-05-31 16:00:00', 15, 'Scheduled'),
+(3, 5, 1, '2026-05-31 18:30:00', '2026-05-31 19:30:00', 25, 'Scheduled');
 
 INSERT INTO Equipment_Category (name) VALUES ('Cardio');
 INSERT INTO Equipment_Category (name) VALUES ('Chest');
@@ -223,3 +226,15 @@ VALUES (3, 6, '2026-05-28 18:10:00', '2026-05-28 18:55:00');
 
 INSERT INTO Equipment_Reservation (user_id, equipment_id, start_time, end_time) 
 VALUES (4, 7, '2026-05-28 18:00:00', '2026-05-28 18:45:00');
+
+INSERT INTO Enrollment (user_id, class_schedule_id, status) VALUES 
+(2, 8, 'Enrolled'),
+(2, 9, 'Enrolled'),
+(2, 2, 'Enrolled');
+
+INSERT INTO Dispute (user_id, type, description, status) VALUES 
+(2, 'Equipment', 'A passadeira nº2 faz um barulho metálico muito estranho a partir dos 12km/h.', 'Open'),
+(2, 'Class', 'O estúdio de Yoga estava demasiado quente e o ar condicionado parecia avariado.', 'In Analysis');
+
+UPDATE Equipment SET status = 'Maintenance' WHERE id = 1;
+UPDATE Equipment SET status = 'Maintenance' WHERE id = 3;
