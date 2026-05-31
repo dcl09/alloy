@@ -1,7 +1,8 @@
 <?php
 require_once(__DIR__ . '/gym_class.class.php');
 
-class ScheduledClass {
+class ScheduledClass
+{
     public int $id;
     public int $gym_class_id;
     public int $trainer_id;
@@ -41,7 +42,11 @@ class ScheduledClass {
         $this->current_enrolled = $current_enrolled;
     }
 
-    public static function getUpcomingClasses(PDO $db): array {
+    public static function getUpcomingClasses(PDO $db): array
+    {
+        date_default_timezone_set('Europe/Lisbon');
+        $current_time = date('Y-m-d H:i:s');
+
         $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
         CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name,
         (SELECT COUNT(*) FROM Enrollment e WHERE e.class_schedule_id = cs.id AND e.status = 'Enrolled') AS current_enrolled,
@@ -50,10 +55,11 @@ class ScheduledClass {
         FROM Scheduled_Class cs
         JOIN Gym_Class cc ON cs.gym_class_id = cc.id
         JOIN User u ON cs.trainer_id = u.id
-        WHERE cs.status = 'Scheduled'
+        WHERE cs.status = 'Scheduled' AND DATETIME(cs.end_time) >= DATETIME(?)
         ORDER BY cs.start_time ASC";
 
-        $stmt = $db->query($query);
+        $stmt = $db->prepare($query);
+        $stmt->execute([$current_time]);
         $scheduledClasses = [];
 
         while ($row = $stmt->fetch()) {
@@ -82,8 +88,8 @@ class ScheduledClass {
         }
         return $scheduledClasses;
     }
-
-    public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array {
+    public static function getByTrainerWithEnrollments(PDO $db, int $trainer_id, string $trainer_name): array
+    {
         $stmt = $db->prepare("
             SELECT sc.*, gc.name AS class_name, gc.description AS class_desc, gc.image_url AS class_img, gc.category AS class_category,
             su.first_name, su.last_name, su.profile_image_url,
@@ -137,7 +143,11 @@ class ScheduledClass {
         return array_values($classes);
     }
 
-    public static function getEnrolledClassesByUser(PDO $db, int $user_id): array {
+    public static function getEnrolledClassesByUser(PDO $db, int $user_id): array
+    {
+        date_default_timezone_set('Europe/Lisbon');
+        $current_time = date('Y-m-d H:i:s');
+
         $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
         CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name,
         (SELECT COUNT(*) FROM Enrollment e2 WHERE e2.class_schedule_id = cs.id AND e2.status = 'Enrolled') AS current_enrolled,
@@ -147,11 +157,11 @@ class ScheduledClass {
         JOIN Gym_Class cc ON cs.gym_class_id = cc.id
         JOIN User u ON cs.trainer_id = u.id
         JOIN Enrollment e ON cs.id = e.class_schedule_id
-        WHERE e.user_id = ? AND e.status = 'Enrolled' AND cs.status = 'Scheduled'
+        WHERE e.user_id = ? AND e.status = 'Enrolled' AND cs.status = 'Scheduled' AND DATETIME(cs.end_time) >= DATETIME(?)
         ORDER BY cs.start_time ASC";
 
         $stmt = $db->prepare($query);
-        $stmt->execute([$user_id]);
+        $stmt->execute([$user_id, $current_time]);
         $scheduledClasses = [];
 
         while ($row = $stmt->fetch()) {
@@ -180,8 +190,8 @@ class ScheduledClass {
         }
         return $scheduledClasses;
     }
-
-    public static function getAllForAdmin(PDO $db): array {
+    public static function getAllForAdmin(PDO $db): array
+    {
         $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
         CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name,
         (SELECT COUNT(*) FROM Enrollment e WHERE e.class_schedule_id = cs.id AND e.status = 'Enrolled') AS current_enrolled
@@ -200,7 +210,8 @@ class ScheduledClass {
                 $row['class_desc'] ?? '',
                 $row['class_img'] ?? '',
                 $row['class_category'] ?? '',
-                null, null
+                null,
+                null
             );
             $scheduledClasses[] = new ScheduledClass(
                 (int)$row['id'],
@@ -219,19 +230,20 @@ class ScheduledClass {
         return $scheduledClasses;
     }
 
-    public static function getByIdForAdmin(PDO $db, int $id): ?ScheduledClass {
-         $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
+    public static function getByIdForAdmin(PDO $db, int $id): ?ScheduledClass
+    {
+        $query = "SELECT cs.*, cc.name AS class_name, cc.description AS class_desc, cc.image_url AS class_img, cc.category AS class_category,
         CASE WHEN u.last_name IS NULL THEN u.first_name ELSE u.first_name || ' ' || u.last_name END AS trainer_name
         FROM Scheduled_Class cs
         JOIN Gym_Class cc ON cs.gym_class_id = cc.id
         JOIN User u ON cs.trainer_id = u.id
         WHERE cs.id = ?";
-        
+
         $stmt = $db->prepare($query);
         $stmt->execute([$id]);
         $row = $stmt->fetch();
 
-        if(!$row) return null;
+        if (!$row) return null;
 
         $gymClassObj = new GymClass(
             (int)$row['gym_class_id'],
@@ -239,9 +251,10 @@ class ScheduledClass {
             $row['class_desc'] ?? '',
             $row['class_img'] ?? '',
             $row['class_category'] ?? '',
-            null, null
+            null,
+            null
         );
-        
+
         return new ScheduledClass(
             (int)$row['id'],
             (int)$row['gym_class_id'],
@@ -257,21 +270,24 @@ class ScheduledClass {
         );
     }
 
-    public static function updateSchedule(PDO $db, int $id, int $trainer_id, string $start_time, string $end_time, int $capacity, string $status): bool {
+    public static function updateSchedule(PDO $db, int $id, int $trainer_id, string $start_time, string $end_time, int $capacity, string $status): bool
+    {
         $start_time = str_replace('T', ' ', $start_time);
         $end_time = str_replace('T', ' ', $end_time);
         $stmt = $db->prepare('UPDATE Scheduled_Class SET trainer_id = ?, start_time = ?, end_time = ?, capacity = ?, status = ? WHERE id = ?');
         return $stmt->execute([$trainer_id, $start_time, $end_time, $capacity, $status, $id]);
     }
-    
-    public static function createSchedule(PDO $db, int $gym_class_id, int $trainer_id, int $gym_id, string $start_time, string $end_time, int $capacity): bool {
+
+    public static function createSchedule(PDO $db, int $gym_class_id, int $trainer_id, int $gym_id, string $start_time, string $end_time, int $capacity): bool
+    {
         $start_time = str_replace('T', ' ', $start_time);
         $end_time = str_replace('T', ' ', $end_time);
         $stmt = $db->prepare('INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES (?, ?, ?, ?, ?, ?, "Scheduled")');
         return $stmt->execute([$gym_class_id, $trainer_id, $gym_id, $start_time, $end_time, $capacity]);
     }
-    
-    public static function deleteSchedule(PDO $db, int $id): bool {
+
+    public static function deleteSchedule(PDO $db, int $id): bool
+    {
         $stmt = $db->prepare('DELETE FROM Scheduled_Class WHERE id = ?');
         return $stmt->execute([$id]);
     }
