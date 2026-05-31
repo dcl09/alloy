@@ -38,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $gym_class_id = (int)$_POST['gym_class_id'];
             $trainer_id = (int)$_POST['trainer_id'];
             $gym_id = (int)$_POST['gym_id'];
-            $start_time = $_POST['start_time'];
-            $end_time = $_POST['end_time'];
+            $start_time = str_replace('T', ' ', $_POST['start_time']);
+            $end_time = str_replace('T', ' ', $_POST['end_time']);
             $capacity = (int)$_POST['capacity'];
 
             ScheduledClass::createSchedule($db, $gym_class_id, $trainer_id, $gym_id, $start_time, $end_time, $capacity);

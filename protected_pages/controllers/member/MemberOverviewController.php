@@ -11,23 +11,66 @@ class MemberOverviewController implements ProfileTabController
     public function getTemplateArgs(PDO $db, User $user): array
     {
         $title = 'Overview';
-        $subtitle = 'Control Panel';
+        $subtitle = 'General Information';
         
-        $my_classes = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
-
-        require_once(__DIR__ . '/../../../database/dispute.class.php');
-        $tickets = Dispute::getByUserId($db, $user->id);
-        $has_open_tickets = false;
-        foreach ($tickets as $t) {
-            if ($t->status === 'Open') {
-                $has_open_tickets = true;
-                break;
-            }
-        }
-
         $successMessage = $_SESSION['success_message'] ?? "";
         unset($_SESSION['success_message']);
 
-        return [$user, $successMessage, $title, $subtitle, $my_classes, $has_open_tickets];
+        $allEnrolled = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
+        
+        $myUpcomingClasses = [];
+        $agoraTimestamp = time();
+
+        foreach ($allEnrolled as $class) {
+            if (strtotime($class->start_time) >= $agoraTimestamp) {
+                $myUpcomingClasses[] = $class;
+            }
+        }
+
+        $allEquipment = Equipment::getAll($db);      
+        $reservedEquipmentIds = [];
+
+        $agoraString = date('Y-m-d H:i:s');
+        
+        try {
+            $queryRes = "SELECT equipment_id FROM Equipment_Reservation WHERE datetime(start_time) <= datetime(?) AND datetime(end_time) >= datetime(?)";
+            $stmtRes = $db->prepare($queryRes);
+            $stmtRes->execute([$agoraString, $agoraString]);
+            
+            $reservedEquipmentIds = $stmtRes->fetchAll(PDO::FETCH_COLUMN) ?: [];
+            $reservedEquipmentIds = array_map('intval', $reservedEquipmentIds);
+        } catch (PDOException $e) {
+            $reservedEquipmentIds = [];
+        }
+
+        $machineStats = [
+            'treadmills' => ['avail' => 0, 'total' => 0],
+            'bikes'      => ['avail' => 0, 'total' => 0],
+            'benches'    => ['avail' => 0, 'total' => 0]
+        ];
+
+        foreach ($allEquipment as $item) {
+            $name = strtolower($item->identifier);
+            $key = null;
+
+            if (strpos($name, 'treadmill') !== false || strpos($name, 'elliptical') !== false) {
+                $key = 'treadmills';
+            } elseif (strpos($name, 'bike') !== false || strpos($name, 'cycl') !== false) {
+                $key = 'bikes';
+            } elseif (strpos($name, 'bench') !== false || strpos($name, 'press') !== false) {
+                $key = 'benches';
+            }
+
+            if ($key) {
+                $machineStats[$key]['total']++;
+                $isOccupiedNow = in_array((int)$item->id, $reservedEquipmentIds) || $item->status === 'In Use';
+                
+                if ($item->status === 'Available' && !$isOccupiedNow) {
+                    $machineStats[$key]['avail']++;
+                }
+            }
+        }
+
+        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $machineStats];
     }
 }

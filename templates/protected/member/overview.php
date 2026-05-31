@@ -3,18 +3,52 @@ require_once(__DIR__ . '/../../components/profile_titles.php');
 
 function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $my_classes, bool $has_open_tickets)
 {
-    output_profile_title($title, $subtitle, true);
+    $nextClassTimeStr = "--:--";
+    $agora = time();
+
+    foreach ($myUpcomingClasses as $class) {
+        $horaInicio = strtotime($class->start_time);
+        if ($horaInicio > $agora) {
+            $nextClassTimeStr = date('H:i', $horaInicio);
+            break;
+        }
+    }
+
+    output_profile_title($title, $subtitle, true, $nextClassTimeStr);
 ?>
+    <?php if (!empty($successMessage)): ?>
+        <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+            <?= htmlspecialchars($successMessage); ?>
+        </p>
+    <?php endif; ?>
+
     <div class="profile-grid">
 
         <article class="card p-6">
-            <h2 class="text-lg font-bold text-on-surface mb-6">Personal Information</h2>
+            <h2 class="text-lg font-bold text-on-surface mb-6">Upcoming Classes</h2>
 
-            <?php if (!empty($successMessage)): ?>
-                <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
-                    <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
-                    <?php echo $successMessage; ?>
-                </p>
+            <?php if (empty($myUpcomingClasses)): ?>
+                <p class="text-sm text-muted">You are not enrolled in any classes yet.</p>
+            <?php else: ?>
+                <div class="flex flex-col">
+                    <?php foreach ($myUpcomingClasses as $class): 
+                        $timestamp = strtotime($class->start_time);
+                        $dateFormatted = date('D, d M', $timestamp);
+                        $timeFormatted = date('H:i', $timestamp);
+                    ?>
+                        <div class="list-item-split items-center" style="padding: var(--space-4) 0;">
+                            <div class="flex flex-col">
+                                <strong class="text-base text-on-surface"><?= htmlspecialchars($class->gymClass->name); ?></strong>
+                                <span class="text-sm text-muted"><?= htmlspecialchars($class->trainer_name); ?></span>
+                            </div>
+                            
+                            <div class="text-on-surface font-medium">
+                                <?= $dateFormatted; ?> à(s) <?= $timeFormatted; ?>
+                            </div>
+                            </div>
+                    <?php endforeach; ?>
+                </div>
             <?php endif; ?>
 
             <form method="POST" action="/actions/action_edit_profile.php" enctype="multipart/form-data">
@@ -61,17 +95,23 @@ function output_member_overview(User $user, string $successMessage, string $titl
 
                 <div class="list-item-split">
                     <span class="text-muted">Treadmills</span>
-                    <strong class="text-tertiary">X/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['treadmills']['avail']; ?>/<?= $machineStats['treadmills']['total']; ?> Available
+                    </strong>
                 </div>
 
                 <div class="list-item-split">
                     <span class="text-muted">Bikes</span>
-                    <strong class="text-tertiary">Y/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['bikes']['avail']; ?>/<?= $machineStats['bikes']['total']; ?> Available
+                    </strong>
                 </div>
 
                 <div class="list-item-split">
                     <span class="text-muted">Benches</span>
-                    <strong class="text-tertiary">Z/10 Available</strong>
+                    <strong class="text-tertiary">
+                        <?= $machineStats['benches']['avail']; ?>/<?= $machineStats['benches']['total']; ?> Available
+                    </strong>
                 </div>
             </article>
 

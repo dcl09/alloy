@@ -1,47 +1,8 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
-require_once(__DIR__ . '/../../../database/connection.db.php');
-require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
 
-function output_admin_overview(User $user, string $successMessage, string $title, string $subtitle)
+function output_admin_overview(User $user, string $successMessage, string $title, string $subtitle, array $stats, array $todayClasses, array $ticketStats)
 {
-    $db = getDatabaseConnection();
-    $todayDate = date('Y-m-d');
-
-    $todayClasses = [];
-    try {
-        $all_upcoming = ScheduledClass::getUpcomingClasses($db);
-        foreach ($all_upcoming as $c) {
-            if (date('Y-m-d', strtotime($c->start_time)) === $todayDate) {
-                $todayClasses[] = $c;
-            }
-        }
-    } catch (Exception $e) {
-    }
-
-    $ongoingClasses = count($todayClasses);
-
-    $totalMembers = 0;
-    $totalTrainers = 0;
-    try {
-        $totalMembers = $db->query("SELECT COUNT(*) FROM User WHERE role = 'Member'")->fetchColumn() ?: 0;
-        $totalTrainers = $db->query("SELECT COUNT(*) FROM User WHERE role = 'Trainer'")->fetchColumn() ?: 0;
-    } catch (PDOException $e) {}
-
-    $maintenanceCount = 0;
-    try {
-        $maintenanceCount = $db->query("SELECT COUNT(*) FROM Equipment WHERE status = 'Maintenance'")->fetchColumn() ?: 0;
-    } catch (PDOException $e) {
-        $maintenanceCount = 0; 
-    }
-
-    $ticketsOpen = 0;
-    $ticketsReview = 0;
-    try {
-        $ticketsOpen = $db->query("SELECT COUNT(*) FROM Dispute WHERE status = 'Open'")->fetchColumn() ?: 0;
-        $ticketsReview = $db->query("SELECT COUNT(*) FROM Dispute WHERE status = 'Under Review'")->fetchColumn() ?: 0;
-    } catch (PDOException $e) {}
-
     $nextClassTimeStr = "--:--";
     $agora = time();
     foreach ($todayClasses as $c) {
@@ -61,7 +22,7 @@ function output_admin_overview(User $user, string $successMessage, string $title
             <small class="text-xs uppercase text-muted font-semibold tracking-wide">Total Members</small>
             <div class="flex items-center gap-3 mt-2">
                 <span class="material-symbols-outlined text-primary" style="font-size: 28px;">groups</span>
-                <strong class="text-2xl font-bold text-on-surface"><?= $totalMembers ?></strong>
+                <strong class="text-2xl font-bold text-on-surface"><?= $stats['total_members'] ?></strong>
             </div>
         </article>
 
@@ -69,7 +30,7 @@ function output_admin_overview(User $user, string $successMessage, string $title
             <small class="text-xs uppercase text-muted font-semibold tracking-wide">Total Trainers</small>
             <div class="flex items-center gap-3 mt-2">
                 <span class="material-symbols-outlined text-tertiary" style="font-size: 28px;">fitness_center</span>
-                <strong class="text-2xl font-bold text-on-surface"><?= $totalTrainers ?></strong>
+                <strong class="text-2xl font-bold text-on-surface"><?= $stats['total_trainers'] ?></strong>
             </div>
         </article>
 
@@ -77,7 +38,7 @@ function output_admin_overview(User $user, string $successMessage, string $title
             <small class="text-xs uppercase text-muted font-semibold tracking-wide">Today's Classes</small>
             <div class="flex items-center gap-3 mt-2">
                 <span class="material-symbols-outlined text-secondary" style="font-size: 28px;">bolt</span>
-                <strong class="text-2xl font-bold text-on-surface"><?= $ongoingClasses ?></strong>
+                <strong class="text-2xl font-bold text-on-surface"><?= $stats['ongoing_classes'] ?></strong>
             </div>
         </article>
 
@@ -121,12 +82,12 @@ function output_admin_overview(User $user, string $successMessage, string $title
 
                 <div class="list-item-split">
                     <span class="text-muted">Open Pending</span>
-                    <strong class="text-error"><?= $ticketsOpen ?> Tickets</strong>
+                    <strong class="text-error"><?= $ticketStats['open'] ?> Tickets</strong>
                 </div>
 
                 <div class="list-item-split">
                     <span class="text-muted">Under Review</span>
-                    <strong class="text-tertiary"><?= $ticketsReview ?> Tickets</strong>
+                    <strong class="text-tertiary"><?= $ticketStats['under_review'] ?> Tickets</strong>
                 </div>
             </article>
 
@@ -136,7 +97,7 @@ function output_admin_overview(User $user, string $successMessage, string $title
                     <small class="text-sm font-bold uppercase tracking-wide">Maintenance Alert</small>
                 </div>
                 <p class="text-xs text-on-surface-variant mt-1">
-                    Existem <strong><?= $maintenanceCount ?></strong> equipamentos marcados como inativos ou a necessitar de reparação mecânica.
+                    Existem <strong><?= $stats['maintenance_count'] ?></strong> equipamentos marcados como inativos ou a necessitar de reparação mecânica.
                 </p>
                 <a href="?tab=equipment" class="btn btn-danger btn-sm mt-2 text-center" style="width: 100%; display: block;">
                     Review Equipment

@@ -13,7 +13,13 @@ function output_profile(User $user, array $menu_items, string $output_function, 
                         <?php echo $user->getFullName(); ?>
                     </h3>
                     <p class="sidebar-plan">
-                        <?php echo $user->plan_id ? "PLANO ATIVO" : 'SEM PLANO'; ?>
+                        <?php
+                        if ($user->role !== 'Member') {
+                            echo htmlspecialchars(strtoupper($user->role));
+                        } else {
+                            echo $user->plan_id ? "PLANO ATIVO" : 'SEM PLANO';
+                        }
+                        ?>
                     </p>
                 </div>
 
