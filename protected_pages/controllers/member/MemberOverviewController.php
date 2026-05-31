@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+require_once(__DIR__ . '/../../../database/connection.db.php');
 require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
+require_once(__DIR__ . '/../../../database/enrollment.class.php');
 require_once(__DIR__ . '/../../../database/equipment.class.php');
 
 class MemberOverviewController implements ProfileTabController
@@ -70,6 +72,17 @@ class MemberOverviewController implements ProfileTabController
             }
         }
 
-        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $machineStats];
+        $has_open_tickets = false;
+        
+        try {
+            $stmt = $db->prepare("SELECT COUNT(*) FROM Dispute WHERE user_id = ? AND status = 'Open'");
+            $stmt->execute([$user->id]);
+            $count = $stmt->fetchColumn();
+            if ($count > 0) {
+                $has_open_tickets = true;
+            }
+        } catch (PDOException $e) {}
+
+        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $machineStats, $has_open_tickets];
     }
 }
