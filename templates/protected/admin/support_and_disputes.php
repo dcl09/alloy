@@ -22,14 +22,6 @@ function output_admin_support_and_disputes(User $user, array $all_tickets = [])
         </p>
     <?php endif; ?>
 
-    <?php if (isset($_SESSION['error_message'])): ?>
-        <div class="error-message flex items-center gap-2 mb-6">
-            <span class="material-symbols-outlined" style="font-size: 20px;">error</span>
-            <?= htmlspecialchars($_SESSION['error_message']);
-            unset($_SESSION['error_message']); ?>
-        </div>
-    <?php endif; ?>
-
     <div class="profile-grid profile-grid-full">
         <article class="card p-6">
             <h2 class="text-lg font-bold text-on-surface mb-6">Registered Tickets</h2>
@@ -42,9 +34,10 @@ function output_admin_support_and_disputes(User $user, array $all_tickets = [])
                         $badge_class = 'badge-secondary';
                         if ($ticket->status === 'In Analysis') $badge_class = 'badge-tertiary';
                         if ($ticket->status === 'Resolved') $badge_class = 'badge-success';
+
+                        if ($ticket->status === 'Resolved') continue;
                     ?>
                         <div class="list-item-split items-center">
-
                             <div class="flex flex-col gap-1">
                                 <strong class="text-base text-on-surface">
                                     <?= htmlspecialchars($ticket->user_fullname); ?>
@@ -59,28 +52,68 @@ function output_admin_support_and_disputes(User $user, array $all_tickets = [])
                             </div>
 
                             <div class="flex gap-4 items-center">
-                                <form method="POST" action="../actions/action_update_dispute.php" class="flex gap-2">
+                                <form method="POST" action="../actions/action_update_dispute.php" class="flex gap-2 dispute-form">
                                     <input type="hidden" name="ticket_id" value="<?= $ticket->id; ?>">
                                     <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
 
-                                    <select name="new_status" required style="padding: 4px 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); font-size: 13px;">
+                                    <select name="new_status" required style="padding: 4px 8px; border-radius: 6px; border: 1px solid var(--outline-variant); background: var(--surface-container-high); color: var(--on-surface); font-size: 13px;">
                                         <option value="Open" <?= $ticket->status === 'Open' ? 'selected' : ''; ?>>Open</option>
                                         <option value="In Analysis" <?= $ticket->status === 'In Analysis' ? 'selected' : ''; ?>>In Analysis</option>
-                                        <option value="Resolved" <?= $ticket->status === 'Resolved' ? 'selected' : ''; ?>>Resolved</option>
+                                        <option value="Resolved">Resolved</option>
                                     </select>
-
                                     <button type="submit" class="btn btn-ghost btn-sm">Update</button>
                                 </form>
 
-                                <span class="badge <?= $badge_class ?>"><?= htmlspecialchars($ticket->status); ?></span>
+                                <span class="badge <?= $badge_class ?> ticket-badge"><?= htmlspecialchars($ticket->status); ?></span>
                             </div>
-
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </article>
     </div>
+
+    <script>
+        document.addEventListener("submit", async (e) => {
+            if (e.target.matches('.dispute-form')) {
+                e.preventDefault();
+                const form = e.target;
+                const select = form.querySelector('select[name="new_status"]');
+                const newStatus = select.value;
+                const row = form.closest('.list-item-split');
+                const btn = form.querySelector('button');
+
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+
+                try {
+                    const formData = new FormData(form);
+                    formData.append('ajax', '1');
+
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (!response.ok) throw new Error("Request failed");
+
+                    if (newStatus === 'Resolved') {
+                        row.classList.add('item-exit-active');
+                        setTimeout(() => row.remove(), 300);
+                    } else {
+                        const badge = row.querySelector('.ticket-badge');
+                        badge.textContent = newStatus;
+                        badge.className = newStatus === 'In Analysis' ? 'badge badge-tertiary ticket-badge' : 'badge badge-secondary ticket-badge';
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                    }
+                } catch (error) {
+                    console.error(error);
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                }
+            }
+        });
+    </script>
 <?php
 }
 ?>
