@@ -171,37 +171,13 @@ INSERT INTO Gym_Class (name, description, image_url, category) VALUES
 -- Aulas marcadas
 
 INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(1, 3, 1, '2026-05-25 08:30:00', '2026-05-25 09:30:00', 20, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(3, 4, 1, '2026-05-25 18:15:00', '2026-05-25 19:10:00', 25, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(2, 4, 1, '2026-05-26 12:45:00', '2026-05-26 13:30:00', 15, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(4, 5, 1, '2026-05-26 19:30:00', '2026-05-26 20:30:00', 12, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(1, 3, 1, '2026-05-27 09:00:00', '2026-05-27 10:00:00', 20, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(3, 5, 1, '2026-05-27 18:30:00', '2026-05-27 19:25:00', 25, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(2, 4, 1, '2026-05-28 13:00:00', '2026-05-28 13:45:00', 15, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(4, 3, 1, '2026-05-28 20:00:00', '2026-05-28 21:00:00', 15, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(3, 4, 1, '2026-05-29 17:00:00', '2026-05-29 17:55:00', 25, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(4, 5, 1, '2026-05-30 10:30:00', '2026-05-30 11:30:00', 18, 'Scheduled');
-
-INSERT INTO Scheduled_Class (gym_class_id, trainer_id, gym_id, start_time, end_time, capacity, status) VALUES 
-(1, 3, 1, '2026-05-31 11:00:00', '2026-05-31 12:00:00', 30, 'Scheduled');
+(1, 3, 1, '2026-06-01 08:30:00', '2026-06-01 09:30:00', 20, 'Scheduled'),
+(3, 4, 1, '2026-06-01 18:15:00', '2026-06-01 19:10:00', 25, 'Scheduled'),
+(2, 4, 1, '2026-06-02 12:45:00', '2026-06-02 13:30:00', 15, 'Scheduled'),
+(4, 5, 1, '2026-06-02 19:30:00', '2026-06-02 20:30:00', 12, 'Scheduled'),
+(1, 3, 1, '2026-06-03 09:00:00', '2026-06-03 10:00:00', 20, 'Scheduled'),
+(3, 5, 1, '2026-06-04 18:30:00', '2026-06-04 19:25:00', 25, 'Scheduled'),
+(4, 3, 1, '2026-06-05 20:00:00', '2026-06-05 21:00:00', 15, 'Scheduled');
 
 INSERT INTO Equipment_Category (name) VALUES ('Cardio');
 INSERT INTO Equipment_Category (name) VALUES ('Chest');
