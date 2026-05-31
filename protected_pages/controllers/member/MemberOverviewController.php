@@ -4,43 +4,42 @@ declare(strict_types=1);
 
 require_once(__DIR__ . '/../../../database/scheduled_class.class.php');
 require_once(__DIR__ . '/../../../database/equipment.class.php');
+require_once(__DIR__ . '/../../../database/equipment_reservation.class.php');
 
 class MemberOverviewController implements ProfileTabController
 {
     public function getTemplateArgs(PDO $db, User $user): array
     {
         $title = 'Overview';
-        $subtitle = 'General Information';
-        
+        $subtitle = 'Welcome back, ' . htmlspecialchars($user->firstName) . '!';
+
         $successMessage = $_SESSION['success_message'] ?? "";
         unset($_SESSION['success_message']);
 
-        $allEnrolled = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
-        
-        $myUpcomingClasses = [];
+        date_default_timezone_set('Europe/Lisbon');
+        $current_time = date('Y-m-d H:i:s');
         $agoraTimestamp = time();
 
+        $allEnrolled = ScheduledClass::getEnrolledClassesByUser($db, $user->id);
+        $myUpcomingClasses = [];
+        $nextClass = null;
+
         foreach ($allEnrolled as $class) {
-            if (strtotime($class->start_time) >= $agoraTimestamp) {
+            if (strtotime($class->end_time) >= $agoraTimestamp) {
                 $myUpcomingClasses[] = $class;
+
+                if ($nextClass === null && strtotime($class->start_time) >= $agoraTimestamp) {
+                    $nextClass = $class;
+                }
             }
         }
 
-        $allEquipment = Equipment::getAll($db);      
-        $reservedEquipmentIds = [];
-
-        $agoraString = date('Y-m-d H:i:s');
-        
-        try {
-            $queryRes = "SELECT equipment_id FROM Equipment_Reservation WHERE datetime(start_time) <= datetime(?) AND datetime(end_time) >= datetime(?)";
-            $stmtRes = $db->prepare($queryRes);
-            $stmtRes->execute([$agoraString, $agoraString]);
-            
-            $reservedEquipmentIds = $stmtRes->fetchAll(PDO::FETCH_COLUMN) ?: [];
-            $reservedEquipmentIds = array_map('intval', $reservedEquipmentIds);
-        } catch (PDOException $e) {
-            $reservedEquipmentIds = [];
+        if ($nextClass === null && count($myUpcomingClasses) > 0) {
+            $nextClass = $myUpcomingClasses[0];
         }
+
+        $allEquipment = Equipment::getAll($db);
+        $reservedEquipmentIds = EquipmentReservation::getCurrentlyInUseEquipmentIds($db, $current_time);
 
         $machineStats = [
             'treadmills' => ['avail' => 0, 'total' => 0],
@@ -62,14 +61,22 @@ class MemberOverviewController implements ProfileTabController
 
             if ($key) {
                 $machineStats[$key]['total']++;
-                $isOccupiedNow = in_array((int)$item->id, $reservedEquipmentIds) || $item->status === 'In Use';
-                
+                $isOccupiedNow = in_array((int)$item->id, $reservedEquipmentIds) || $item->status === 'In Use' || $item->status === 'Maintenance';
+
                 if ($item->status === 'Available' && !$isOccupiedNow) {
                     $machineStats[$key]['avail']++;
                 }
             }
         }
 
-        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $machineStats];
+        $my_reservations = EquipmentReservation::getUserReservationsDetails($db, (int)$user->id);
+        $activeReservationsCount = 0;
+        foreach ($my_reservations as $eq_id => $res) {
+            if (strtotime($res['end_time']) > $agoraTimestamp) {
+                $activeReservationsCount++;
+            }
+        }
+
+        return [$user, $successMessage, $title, $subtitle, $myUpcomingClasses, $nextClass, $machineStats, $activeReservationsCount];
     }
 }
