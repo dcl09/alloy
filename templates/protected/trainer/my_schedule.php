@@ -71,25 +71,23 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
                 $day_str = date('M d', $start);
                 $time_str = date('H:i', $start);
                 $duration = round(($end - $start) / 60);
-
-                // data for script
-                $js_start = date('Y-m-d\TH:i', $start);
-                $js_end = date('Y-m-d\TH:i', $end);
                 $img_url = ltrim($class->gymClass->image_url, '/');
             ?>
                 <article class="card shadow hover-zoom-img flex flex-col h-full">
                     <div class="card-image-wrapper">
                         <img src="/<?= htmlspecialchars($img_url) ?>" alt="<?= htmlspecialchars($class->gymClass->name) ?>" class="card-img" loading="lazy" />
-                        <div class="absolute top-4 left-4 bg-surface-container-high bg-opacity-90 backdrop-blur-md rounded px-3 py-2 border border-outline-variant">
-                            <span class="block text-[10px] text-tertiary uppercase tracking-wider font-bold"><?= date('l', $start) ?></span>
-                            <span class="block text-lg font-bold text-on-surface leading-none"><?= htmlspecialchars($day_str) ?></span>
-                        </div>
+                        <span class="badge badge-tertiary card-badge"><?= htmlspecialchars($class->gymClass->category) ?></span>
+                        <div class="card-gradient" aria-hidden="true"></div>
                     </div>
 
                     <div class="card-content flex-1 flex flex-col">
                         <div class="mb-4">
-                            <span class="badge badge-tertiary mb-2 inline-block"><?= htmlspecialchars($class->gymClass->category) ?></span>
-                            <h3 class="text-xl font-bold text-on-surface leading-tight"><?= htmlspecialchars($class->gymClass->name) ?></h3>
+                            <span class="badge badge-tertiary mb-2 inline-block">
+                                <?= htmlspecialchars(date('l', $start)) ?>
+                            </span>
+                            <h3 class="text-xl font-bold text-on-surface leading-tight">
+                                <?= htmlspecialchars($class->gymClass->name) ?>
+                            </h3>
                         </div>
 
                         <div class="flex items-center justify-between text-sm text-muted mb-6 mt-auto">
@@ -106,7 +104,7 @@ function output_trainer_schedule(string $title, string $subtitle, array $classes
                         <button
                             type="button"
                             class="btn btn-ghost btn-sm w-full border-outline-variant hover:bg-surface-container-high"
-                            onclick="openEditModal(<?= $class->id ?>, '<?= htmlspecialchars($class->gymClass->name) ?>', '<?= $js_start ?>', '<?= $js_end ?>', <?= $class->capacity ?>)">
+                            onclick="openEditModal(<?= $class->id ?>, '<?= htmlspecialchars($class->gymClass->name) ?>', '<?= date('Y-m-d\TH:i', $start) ?>', '<?= date('Y-m-d\TH:i', $end) ?>', <?= $class->capacity ?>)">
                             <span class="material-symbols-outlined text-sm align-middle mr-1">edit</span>
                             Edit Schedule
                         </button>

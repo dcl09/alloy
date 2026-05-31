@@ -1,7 +1,7 @@
 <?php
 require_once(__DIR__ . '/../../components/profile_titles.php');
 
-function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $my_classes, bool $has_open_tickets)
+function output_member_overview(User $user, string $successMessage, string $title, string $subtitle, array $myUpcomingClasses, array $machineStats, bool $has_open_tickets)
 {
     $nextClassTimeStr = "--:--";
     $agora = time();

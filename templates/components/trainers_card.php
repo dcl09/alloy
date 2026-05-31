@@ -11,16 +11,6 @@ function output_trainers_cards(array $trainers_infos)
             output_trainer_card($trainer_name, $trainer_bio, $upcoming);
         }
         ?>
-
-        <div class="card-ad shadow">
-            <h2 class="card-ad-title">Need Personalized Support?</h2>
-            <p class="card-ad-desc">
-                Our Personal Trainers help you reach your goals faster.
-            </p>
-            <button class="btn btn-inverted btn-md" type="button">
-                Learn More
-            </button>
-        </div>
     </div>
     </main>
 <?php

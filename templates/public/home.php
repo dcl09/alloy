@@ -1,11 +1,8 @@
 <?php
 
-// TODO: check if we should pass free promo date as string and
-// add logic to convert date to string (if needed)
 function output_hero(string $promoDate)
 {
 ?>
-    <!-- Hero Section -->
     <section class="hero-section">
         <div class="hero-bg">
             <img
@@ -26,11 +23,11 @@ function output_hero(string $promoDate)
             </div>
         </div>
 
-        <button class="btn-floating" aria-label="Chat with us">
+        <button class="btn-floating" aria-label="Join Now" onclick="window.location.href='/register.php'">
             <span
                 class="material-symbols-outlined"
                 aria-hidden="true"
-                style="font-variation-settings: &quot;FILL&quot; 1">chat_bubble</span>
+                style="font-variation-settings: "FILL" 1">chat_bubble</span>
             Want to join?
         </button>
     </section>
@@ -137,10 +134,16 @@ function output_testimonials($db)
 
     $aggregates = Review::getAggregatedRatings($db);
     $reviews = Review::getRecentReviews($db, 8);
+    
+    $is_empty = empty($reviews);
 ?>
     <section class="testimonials-section container">
         <h2 class="text-title-lg mb-4 text-on-surface">What Our Members Say</h2>
         <p class="text-on-surface-variant mb-12 max-w-xl">Trust in the process.</p>
+
+        <?php if (!$is_empty): ?>
+            <p class="text-on-surface-variant mb-12 max-w-xl">Trust in the process.</p>
+        <?php endif; ?>
 
         <?php if (!empty($aggregates)): ?>
             <div class="aggregate-grid mb-12">
@@ -188,11 +191,16 @@ function output_testimonials($db)
                     </article>
                 <?php endforeach; ?>
             </div>
+        <?php else: ?>
+            <div class="text-center p-12">
+                <p class="text-on-surface-variant">Be the first to share your experience.</p>
+            </div>
         <?php endif; ?>
+
     </section>
 <?php
 }
-// TODO: fetch images from DB
+
 function output_gallery()
 {
 ?>
@@ -225,10 +233,8 @@ function output_gallery()
 <?php
 }
 
-// TODO: fetch promos from DB
 function output_promo()
 {
-    /* might need to restructure the website's styling to accommodate for dynamic promotions */
 ?>
     <section class="promo-section container">
         <div class="promo-card">
@@ -242,7 +248,7 @@ function output_promo()
                 <p class="text-lg text-on-surface mb-8">
                     Experience the most complete gym in Portugal with no commitment.
                 </p>
-                <button class="btn btn-primary btn-lg hover-lift">Start Now</button>
+                <button class="btn btn-primary btn-lg hover-lift" onclick="window.location.href='/register.php'">Start Now</button>
             </div>
         </div>
     </section>
