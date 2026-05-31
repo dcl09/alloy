@@ -1,4 +1,3 @@
-// Filters for gym
 document.addEventListener("DOMContentLoaded", () => {
   const filterCategory = document.getElementById("filter-category");
   const filterStatus = document.getElementById("filter-status");
@@ -8,14 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!filterCategory || !filterStatus || !equipmentContainer) return;
 
   const fetchFilteredEquipment = async () => {
-    const url = `/api/api_equipment.php?category=${encodeURIComponent(filterCategory.value)}&status=${encodeURIComponent(filterStatus.value)}`;
+    const url = `/api/equipment?category=${encodeURIComponent(filterCategory.value)}&status=${encodeURIComponent(filterStatus.value)}`;
 
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
 
       const data = await response.json();
-      renderEquipmentDOM(data);
+      renderEquipmentDOM(data.equipment || []);
     } catch (error) {
       console.error("Ajax Error:", error);
       equipmentContainer.innerHTML =
@@ -35,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Event Delegation para validar o limite dos 45 minutos no Client-Side
   document.addEventListener("change", (e) => {
     if (e.target.name === "start_time") {
       const form = e.target.closest("form");
@@ -92,12 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     equipmentData.forEach((eq) => {
       const badgeClass =
-        colorMapping[eq.category_name] || "badge-primary-container";
+        colorMapping[eq.category] || "badge-primary-container";
 
       let statusBadge = "";
       if (eq.status === "Maintenance") {
         statusBadge = `<span class="badge bg-error text-background">Maintenance</span>`;
-      } else if (isProtected && eq.is_currently_in_use) {
+      } else if (isProtected && eq.status === "In Use") {
         statusBadge = `<span class="badge" style="background-color: var(--in-use); color: var(--on-in-use);">In Use</span>`;
       } else {
         statusBadge = `<span class="badge" style="background-color: var(--available); color: var(--on-available);">Available</span>`;
@@ -185,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       article.innerHTML = `
                 <div class="card-image-tall" style="flex-shrink: 0;">
                     <img src="/${eq.image_url}" alt="${eq.identifier}" class="card-img" loading="lazy" />
-                    <span class="badge ${badgeClass} card-badge">${eq.category_name}</span>
+                    <span class="badge ${badgeClass} card-badge">${eq.category}</span>
                     <div class="card-gradient" aria-hidden="true"></div>
                 </div>
                 <div class="card-content flex flex-col flex-1">
@@ -205,7 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// Make cancel and reserve equipment not reload page
 document.addEventListener("submit", async (e) => {
   const form = e.target;
   const action = form.getAttribute("action");

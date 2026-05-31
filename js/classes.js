@@ -6,17 +6,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const classesContainer = document.querySelector(".classes-grid");
   const clearBtn = document.querySelector(".filter-action .btn-ghost");
 
-  // only run filter logic if elements exist
   if (filterActivity && filterInstructor && filterDay && classesContainer) {
     const fetchFilteredClasses = async () => {
-      const url = `../api/api_classes.php?activity=${encodeURIComponent(filterActivity.value)}&instructor=${encodeURIComponent(filterInstructor.value)}&day=${encodeURIComponent(filterDay.value)}`;
+      const url = `/api/classes?activity=${encodeURIComponent(filterActivity.value)}&instructor=${encodeURIComponent(filterInstructor.value)}&day=${encodeURIComponent(filterDay.value)}`;
 
       try {
         const response = await fetch(url);
         if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
 
         const data = await response.json();
-        renderClassesDOM(data);
+        renderClassesDOM(data.classes || []);
       } catch (error) {
         console.error("Falha no AJAX:", error);
         classesContainer.innerHTML =
@@ -81,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex justify-between items-center mt-2">
                         <span class="text-xs text-muted font-semibold flex items-center gap-1">
                             <span class="material-symbols-outlined" style="font-size: 16px;">groups</span>
-                            ${c.current_enrolled} / ${c.capacity} Spots
+                            ${c.enrolled} / ${c.capacity} Spots
                         </span>
                         <form method="POST" action="${actionPath}" class="mb-0">
                             <input type="hidden" name="class_schedule_id" value="${c.id}">
@@ -94,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         article.className = "card shadow hover-zoom-img";
         article.innerHTML = `
                 <div class="card-image-wrapper">
-                    <img src="/${c.image_url}" alt="${c.name}" class="card-img" loading="lazy" />
+                    <img src="${c.image_url}" alt="${c.name}" class="card-img" loading="lazy" />
                     <span class="badge ${badgeClass} card-badge">${c.category}</span>
                     <div class="card-gradient" aria-hidden="true"></div>
                 </div>
@@ -102,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <h3 class="text-lg font-bold text-on-surface mb-1">${c.name}</h3>
-                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${c.date_display}</p>
+                            <p class="text-xs font-semibold text-primary uppercase tracking-wider">${c.day}</p>
                         </div>
                         <div class="flex flex-col items-center minimum-width-hour">
                             <span class="text-lg font-bold text-on-surface leading-tight">${c.hour}</span>
@@ -114,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${c.trainer_name}
                         </p>
                         <div class="flex flex-col items-center minimum-width-hour">
-                            <span class="text-xs text-muted">${c.duration} min</span>
+                            <span class="text-xs text-muted">${c.duration_min} min</span>
                         </div>
                     </div>
                     ${actionsHtml}
@@ -125,10 +124,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // trainer schedule edit modal logic
   const modal = document.getElementById("edit-modal");
 
-  // here we move modal to body to ensure 'fixed' positioning works relative to viewport
   if (modal) {
     document.body.appendChild(modal);
   }
@@ -144,9 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     capacity: document.getElementById("edit-capacity"),
   };
 
-  // only run if modal exists on page (My Schedule page)
   if (modal && form) {
-    // attach global function for PHP onclick
     window.openEditModal = function (id, name, start, end, capacity) {
       modalInputs.id.value = id;
       modalInputs.name.textContent = name;
@@ -187,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* Make book and cancel actions not reload screen*/
 document.addEventListener("submit", async (e) => {
   const form = e.target;
   const action = form.getAttribute("action");
