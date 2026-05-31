@@ -15,7 +15,7 @@ function output_member_support_and_disputes(User $user, array $tickets = [])
     </header>
 
     <?php if (isset($_SESSION['success_message'])): ?>
-        <p style="color: #4caf50; font-size: 14px; margin-bottom: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+        <p style="color: var(--success); font-size: 14px; margin-bottom: 32px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
             <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
             <?= htmlspecialchars($_SESSION['success_message']);
             unset($_SESSION['success_message']); ?>
@@ -30,29 +30,29 @@ function output_member_support_and_disputes(User $user, array $tickets = [])
         </div>
     <?php endif; ?>
 
-    <section class="profile-grid">
+    <section class="profile-grid" style="align-items: flex-start;">
 
-        <article class="card p-6">
+        <article class="card p-8">
             <h2 class="text-lg font-bold text-on-surface mb-6">Report an Issue</h2>
 
-            <form action="../actions/action_create_dispute.php" method="POST" class="flex flex-col gap-4">
+            <form action="../actions/action_create_dispute.php" method="POST" class="flex flex-col gap-6">
                 <input type="hidden" name="csrf_token" value="<?= generate_csrf_token(); ?>">
 
-                <div class="flex flex-col gap-1">
-                    <label class="text-sm font-semibold text-on-surface">Issue Category</label>
-                    <select name="category" required class="input-base" style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface);">
+                <div class="flex flex-col gap-2">
+                    <label class="form-label">Issue Category</label>
+                    <select name="category" required class="input-base w-full">
                         <option value="Equipment">Equipment</option>
                         <option value="Class">Class</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>
 
-                <div class="flex flex-col gap-1">
-                    <label class="text-sm font-semibold text-on-surface">Description</label>
-                    <textarea name="description" rows="5" required class="input-base" style="padding: 8px; border-radius: 6px; border: 1px solid var(--outline); background: var(--surface); color: var(--on-surface); resize: none;"></textarea>
+                <div class="flex flex-col gap-2">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" rows="5" required class="input-base w-full" style="resize: none;" placeholder="Please describe the issue in detail..."></textarea>
                 </div>
 
-                <div class="flex justify-end mt-4">
+                <div class="flex justify-end mt-2">
                     <button type="submit" class="btn btn-primary btn-md">Submit Report</button>
                 </div>
             </form>
@@ -62,27 +62,32 @@ function output_member_support_and_disputes(User $user, array $tickets = [])
             <h2 class="text-lg font-bold text-on-surface mb-6">Past Reports</h2>
 
             <?php if (empty($tickets)): ?>
-                <p class="text-on-surface opacity-70 italic">You haven't submitted any reports yet.</p>
+                <div class="card p-8 text-center bg-surface-container-low border border-outline-variant">
+                    <p class="text-on-surface opacity-70">You haven't submitted any reports yet.</p>
+                </div>
             <?php else: ?>
-                <div class="flex flex-col gap-3">
-                    <?php foreach ($tickets as $ticket): ?>
-                        <div class="list-item-split card p-4">
-                            <div class="flex flex-col gap-1">
-                                <strong class="text-base text-on-surface"><?= htmlspecialchars($ticket->type) ?></strong>
-                                <span class="text-xs text-muted"><?= htmlspecialchars($ticket->created_at) ?></span>
-                                <p class="text-sm text-on-surface mt-2"><?= htmlspecialchars($ticket->description) ?></p>
-                            </div>
+                <div class="flex flex-col gap-4">
+                    <?php foreach ($tickets as $ticket):
+                        $badge_class = 'badge-secondary';
+                        if ($ticket->status === 'In Analysis') $badge_class = 'badge-tertiary';
+                        if ($ticket->status === 'Resolved') $badge_class = 'badge-primary-container';
+                    ?>
+                        <div class="card p-6 flex flex-col gap-4 bg-surface-container-low" style="border: 1px solid var(--outline-variant);">
 
-                            <div class="flex items-center">
-                                <?php
-                                $badge_class = 'badge-secondary';
-                                if ($ticket->status === 'In Analysis') $badge_class = 'badge-tertiary';
-                                if ($ticket->status === 'Resolved') $badge_class = 'badge-success';
-                                ?>
-                                <span class="badge <?= $badge_class ?>">
+                            <div class="flex justify-between items-center">
+                                <div class="flex flex-col gap-1">
+                                    <strong class="text-base text-on-surface"><?= htmlspecialchars($ticket->type) ?></strong>
+                                    <span class="text-xs text-muted"><?= htmlspecialchars($ticket->created_at) ?></span>
+                                </div>
+                                <span class="badge <?= $badge_class ?>" style="white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 12px; line-height: 1; box-sizing: border-box;">
                                     <?= htmlspecialchars($ticket->status) ?>
                                 </span>
                             </div>
+
+                            <p class="text-sm text-on-surface-variant leading-relaxed">
+                                <?= htmlspecialchars($ticket->description) ?>
+                            </p>
+
                         </div>
                     <?php endforeach; ?>
                 </div>
