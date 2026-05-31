@@ -380,4 +380,108 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    const filterForm = document.getElementById("trainer-filter-form");
+    const rosterGrid = document.getElementById("roster-grid-container");
+
+    if (!filterForm || !rosterGrid) return;
+
+    const getOrdinal = (n) => {
+        const s = ["th", "st", "nd", "rd"];
+        const v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    };
+
+    const formatFullDate = (dateStr) => {
+        const date = new Date(dateStr);
+        const month = date.toLocaleDateString('en-US', { month: 'long' });
+        const day = getOrdinal(date.getDate());
+        const year = date.getFullYear();
+        return `${month} ${day} ${year}`;
+    };
+
+    const fetchRoster = async () => {
+        const formData = new FormData(filterForm);
+        const params = new URLSearchParams(formData).toString();
+        
+        try {
+            const response = await fetch(`/api/api_trainer_students.php?${params}`);
+            if (!response.ok) throw new Error("Network response was not ok");
+            
+            const data = await response.json();
+            renderRoster(data);
+        } catch (error) {
+            console.error("Failed to fetch roster:", error);
+            rosterGrid.innerHTML = `<p class="text-error p-4">Failed to load roster data.</p>`;
+        }
+    };
+
+    const renderRoster = (classes) => {
+        rosterGrid.innerHTML = "";
+
+        if (classes.length === 0) {
+            rosterGrid.innerHTML = `
+                <div class="col-span-full text-center p-8">
+                    <p class="text-muted">No classes found matching your filters.</p>
+                </div>
+            `;
+            return;
+        }
+
+        classes.forEach(c => {
+            const studentsHtml = c.students.length > 0 
+                ? c.students.map(s => `
+                    <div class="list-item-split py-1">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+                            <span class="text-sm text-on-surface">
+                                ${s.first_name} ${s.last_name}
+                            </span>
+                        </div>
+                    </div>`).join('')
+                : `<p class="text-sm text-on-surface-variant italic">No members enrolled.</p>`;
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-content p-6 flex flex-col gap-4">
+                    <div>
+                        <div class="text-xs text-muted uppercase tracking-wider mb-2">
+                            ${formatFullDate(c.start_time)}
+                        </div>
+                        <span class="badge badge-tertiary mb-1 inline-block">
+                            ${c.day_name}
+                        </span>
+                        <h3 class="text-on-surface text-xl tracking-tight font-bold">
+                            ${c.class_name}
+                        </h3>
+                        <p class="text-on-surface-variant text-sm mt-1">
+                            ${c.time_range}
+                        </p>
+                    </div>
+
+                    <div class="border-t border-outline-variant pt-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <p class="text-2xl text-primary font-bold">${c.student_count}</p>
+                            <p class="text-xs text-on-surface-variant uppercase tracking-wide">Enrolled</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 mt-2">
+                        ${studentsHtml}
+                    </div>
+                </div>
+            `;
+            rosterGrid.appendChild(card);
+        });
+    };
+
+    const selects = filterForm.querySelectorAll('select');
+    selects.forEach(select => {
+        select.addEventListener('change', fetchRoster);
+    });
+
+    filterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        fetchRoster();
+    });
 });
