@@ -5,12 +5,7 @@
 
 ### Project Preview
 
-<div align="center">
-  <a href="docs/demo.webp">
-    <img src="docs/video-thumbnail.png" alt="Watch Demo Video" width="85%">
-  </a>
-  <p><em>Click above to watch the full walkthrough video</em></p>
-</div>
+https://github.com/user-attachments/assets/c06a2006-f530-4d36-afed-b1e2d265a39d
 
 <br>
 
